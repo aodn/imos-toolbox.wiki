@@ -1,0 +1,26 @@
+
+
+# IMOS Toolbox System Architecture #
+
+## System Flow ##
+
+This diagram provides a high level view of the Toolbox architecture and the normal execution flow.
+
+![http://imos-toolbox.googlecode.com/svn/wiki/images/imos_flow.png](http://imos-toolbox.googlecode.com/svn/wiki/images/imos_flow.png)
+
+## System Architecture ##
+
+This diagram shows the program structure.
+
+The **Flow Manager** controls program flow, for example, ensuring that the user cannot apply manual QC procedures before running automatic QC procedures.
+
+The **Import Manager** manages the import of data into the toolbox; it uses the relevant  **[Parser](ParserSpecification.md)** module to import instrument data from raw files.
+
+The **Display Manager** manages data visualisation and interaction (e.g. GUI logic for manual QC).
+
+The **Auto QC Manager** provides procedures for automatic flagging of suspect data. It uses the **[Automatic QC](AutoQCSpecification.md)** filters.
+
+
+The **Export Manager** exports data to IMOS compliant NetCDF files.
+
+![http://imos-toolbox.googlecode.com/svn/wiki/images/imos_system_arch.png](http://imos-toolbox.googlecode.com/svn/wiki/images/imos_system_arch.png)

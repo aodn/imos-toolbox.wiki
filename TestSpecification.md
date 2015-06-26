@@ -1,0 +1,30 @@
+
+
+# Test Specification #
+
+## Overview ##
+
+Unit tests for the toolbox live in the `Tests` subdirectory. I started out using the [mtest](http://www.mathworks.com/matlabcentral/fileexchange/22846) unit testing framework, but have since written my own driver function (`Tests/imosTests.m`). From the project root:
+```
+>> imosTests
+```
+
+The tests will execute (may take a while), and you will eventually be presented with a summary.
+
+## Function format ##
+
+Test functions should adhere to the following format:
+```
+function testTarget ()
+```
+
+where `Target` is the name of whatever is being tested. For example, the `rangeQC` unit test is called `testRangeQC`. This convention is not necessary; it just makes the test case names less ambiguous.
+
+Unit test functions do not have a return value. The test result is either success or failure, and is determined simply by whether the test function threw an error. Unit test functions may assume that they are being executed from the toolbox root.
+
+In order to make the test output a little clearer, I've been following the convention of inserting the following at the start of every test case:
+```
+disp(' ');
+disp(['-- ' mfilename ' --']);
+disp(' ');
+```
