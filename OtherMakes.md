@@ -48,7 +48,7 @@ Example :
 
 ## Star Oddi - Starmon mini ##
 
-The toolbobx is able to read the data from a .DAT file retrieved from a Starmon mini Temperature Recorder using the **StarmonMini** parser. The supported ASCII file format is the .DAT file described in the [Starmon mini user manual](https://imos-toolbox.googlecode.com/svn/wiki/documents/Instruments/Star_ODDI/StarmonT.pdf). % The files consist of two sections:
+The toolbobx is able to read the data from a .DAT file retrieved from a Starmon mini Temperature Recorder using the **StarmonMini** parser. The supported ASCII file format is the .DAT file described in the [Starmon mini user manual](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/Instruments/Star_ODDI/StarmonT.pdf). % The files consist of two sections:
 
   * file headerContent : Each header item is contained in one line, and all header lines start with a '#' (bookmark) and a number. Then follows a description of the header item, and then 1-4 directives, all separated by tabs. Eventually a comment trails the directives, preceded by a ';' (semicolon).
 
