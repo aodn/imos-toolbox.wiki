@@ -1,6 +1,6 @@
 # IMOS Toolbox #
 
-![http://imos-toolbox.googlecode.com/svn/wiki/images/imos_logo.png](http://imos-toolbox.googlecode.com/svn/wiki/images/imos_logo.png)
+[http://imos-toolbox.googlecode.com/svn/wiki/images/imos_logo.png](http://imos-toolbox.googlecode.com/svn/wiki/images/imos_logo.png)
 
 > _IMOS is an initiative of the Australian Government being conducted as part of the National Collaborative Research Infrastructure Strategy._
 
