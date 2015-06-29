@@ -6,7 +6,7 @@
 
 The IMOS Matlab Toolbox aims to provide an automated, easy to use interface for converting raw [instrument data](SupportedInstruments.md) into [IMOS](http://www.imos.org.au) compatible Quality Controlled NetCDF files, ready for handover to [eMII](http://imos.org.au/emii.html). The toolbox is designed to process data which is manually retrieved from long-term mooring sites.
 
-![http://imos-toolbox.googlecode.com/svn/wiki/images/IMOS-Toolbox_context.png](http://imos-toolbox.googlecode.com/svn/wiki/images/IMOS-Toolbox_context.png)
+![https://github.com/aodn/imos-toolbox/tree/wiki-content/images/IMOS-Toolbox_context.png](https://github.com/aodn/imos-toolbox/tree/wiki-content/images/IMOS-Toolbox_context.png)
 
 Typical usage of the Toolbox would proceed as follows:
 

@@ -6,7 +6,7 @@
 
 This diagram provides a high level view of the Toolbox architecture and the normal execution flow.
 
-![http://imos-toolbox.googlecode.com/svn/wiki/images/imos_flow.png](http://imos-toolbox.googlecode.com/svn/wiki/images/imos_flow.png)
+![https://github.com/aodn/imos-toolbox/tree/wiki-content/images/imos_flow.png](https://github.com/aodn/imos-toolbox/tree/wiki-content/images/imos_flow.png)
 
 ## System Architecture ##
 
@@ -23,4 +23,4 @@ The **Auto QC Manager** provides procedures for automatic flagging of suspect da
 
 The **Export Manager** exports data to IMOS compliant NetCDF files.
 
-![http://imos-toolbox.googlecode.com/svn/wiki/images/imos_system_arch.png](http://imos-toolbox.googlecode.com/svn/wiki/images/imos_system_arch.png)
+![https://github.com/aodn/imos-toolbox/tree/wiki-content/images/imos_system_arch.png](https://github.com/aodn/imos-toolbox/tree/wiki-content/images/imos_system_arch.png)

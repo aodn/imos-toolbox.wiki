@@ -19,7 +19,7 @@ This is because UCanAccess creates a whole image of your deployment database in 
 
 If, while viewing a data set, you enable/disable parameters too quickly, you may be presented with the following dialog:
 
-![http://imos-toolbox.googlecode.com/svn/wiki/images/gui_handle_error.png](http://imos-toolbox.googlecode.com/svn/wiki/images/gui_handle_error.png)
+![https://github.com/aodn/imos-toolbox/tree/wiki-content/images/gui_handle_error.png](https://github.com/aodn/imos-toolbox/tree/wiki-content/images/gui_handle_error.png)
 
 This is a harmless, but unfortunately unavoidable problem with Matlab - it can be safely ignored.
 
@@ -29,7 +29,7 @@ This is a harmless, but unfortunately unavoidable problem with Matlab - it can b
 
 Upon executing the standalone version of the toolbox, you may be presented with the following error dialog:
 
-![http://imos-toolbox.googlecode.com/svn/wiki/images/r6034.png](http://imos-toolbox.googlecode.com/svn/wiki/images/r6034.png)
+![https://github.com/aodn/imos-toolbox/tree/wiki-content/images/r6034.png](https://github.com/aodn/imos-toolbox/tree/wiki-content/images/r6034.png)
 
 This is a Matlab problem, as described in this bug report (Mathworks login required): http://www.mathworks.com/support/bugreports/531531
 
