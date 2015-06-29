@@ -10,7 +10,7 @@ This page provides an overview of the steps required in order to get the IMOS To
 
   * Windows (from XP to Seven either in 32bit or 64bit) or Linux 64bit operating system
   * A relevant Matlab Component Runtime.
-  * A deployment database which contains some data (have a look at the deployment database [guidelines](https://rawgithubusercontent.com/wiki/aodn/imos-toolbox/documents/deployment_database_conventions.pdf))
+  * A deployment database which contains some data (have a look at the deployment database [guidelines](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/deployment_database_conventions.pdf))
   * Java JRE (1.6 or newer) to be able to query the deployment database with the toolbox.
   * Microsoft Access 32bit if you use a 32bit operating system / Matlab, 64bit if you use a 64bit one (Optional, can be bypassed with UCanAccess, especially when using Linux)
 
@@ -100,7 +100,7 @@ Only high level users should be interested in using the source code, for example
 
   * Windows (from XP to Seven either in 32bit or 64bit) or Linux 64bit operating system
   * Matlab (R2010b or newer)
-  * A deployment database which contains some data (have a look at the deployment database [guidelines](https://rawgithubusercontent.com/wiki/aodn/imos-toolbox/documents/deployment_database_conventions.pdf))
+  * A deployment database which contains some data (have a look at the deployment database [guidelines](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/deployment_database_conventions.pdf))
   * Java JRE (1.6 or newer) to be able to query the deployment database with the toolbox.
   * Microsoft Access 32bit if you use a 32bit operating system / Matlab, 64bit if you use a 64bit one (Optional, can be bypassed with UCanAccess, especially when using Linux)
 

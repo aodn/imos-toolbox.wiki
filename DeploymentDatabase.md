@@ -12,7 +12,7 @@ In the toolbox, the `DDB/executeDDBQuery` function acts as a wrapper around the 
 
 The complete MS-Access DDB schema is shown below:
 
-![https://rawgithubusercontent.com/wiki/aodn/imos-toolbox/images/ddb_schema.png](https://rawgithubusercontent.com/wiki/aodn/imos-toolbox/images/ddb_schema.png)
+![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/ddb_schema.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/ddb_schema.png)
 
 ## Interface requirements ##
 

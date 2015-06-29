@@ -32,7 +32,7 @@ imosHistoricalManualSetQC QC procedure reads any existing .mqc file so that any 
 <br>
 <br>
 <br>
--When exporting a NetCDF file, for each ancillary variable for QC, a variable attribute quality_control_global is automatically populated according to the ARGO reference table 2a conventions (<a href='https://rawgithubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/argo-dm-user-manual.pdf'>p.57 in ARGO USER'S MANUAL - Version 2.4, March 30th 2012</a>).<br>
+-When exporting a NetCDF file, for each ancillary variable for QC, a variable attribute quality_control_global is automatically populated according to the ARGO reference table 2a conventions (<a href='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/argo-dm-user-manual.pdf'>p.57 in ARGO USER'S MANUAL - Version 2.4, March 30th 2012</a>).<br>
 <br>
 <Br><br>
 <br>
@@ -87,7 +87,7 @@ In addition to the IMOS <a href='http://imos.org.au/fileadmin/user_upload/shared
 
 <h2>IMOS procedures descriptions</h2>
 
-The basis of most of these tests is described in <a href='https://rawgithubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/CTD/Morello_et_al_2011.pdf'>Morello et al. 2011 paper</a>, <a href='https://rawgithubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/CTD/Morello_et_al_2014_QC_paper_MIO.pdf'>Morello et al. 2014 paper</a> and <a href='https://rawgithubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/CTD/ADCP_report2_26november2014_withpressure_v2.docx'>Mantovanelli report November 2014</a>.<br>
+The basis of most of these tests is described in <a href='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/CTD/Morello_et_al_2011.pdf'>Morello et al. 2011 paper</a>, <a href='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/CTD/Morello_et_al_2014_QC_paper_MIO.pdf'>Morello et al. 2014 paper</a> and <a href='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/CTD/ADCP_report2_26november2014_withpressure_v2.docx'>Mantovanelli report November 2014</a>.<br>
 <br>
 Variables mentioned below are IMOS parameters code and their definition can be found in <a href='http://code.google.com/p/imos-toolbox/source/browse/trunk/IMOS/imosParameters.txt'>IMOS\imosParameters.txt</a>.<br>
 <br>
@@ -188,7 +188,7 @@ imosGlobalRangeQC checks that the parameter's values are within a global valid r
 
 The samples that pass the test are the ones which parameter's values are verifying <code>PARAMETER &gt;= validMin</code> and <code>PARAMETER &lt;= validMax</code>.<br>
 <br>
-The <a href='http://code.google.com/p/imos-toolbox/source/browse/trunk/IMOS/imosParameters.txt'>IMOS\imosParameters.txt</a> file contains validMin and validMax values for each IMOS parameters. The validMin and validMax values of the impacted parameters by this test have been set based on suggested values from the following documents : <a href='https://rawgithubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/argo-quality-control-manual-V2.7.pdf'>Argo quality control manual - Version 2.7, 3 January 2012</a> and <a href='https://rawgithubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/Recommendations_for_RTQC_procedures_V1_2.pdf'>EuroGOOS Recommendations for in-situ data Near Real Time Quality Control - Version 1.2, December 2010</a>.<br>
+The <a href='http://code.google.com/p/imos-toolbox/source/browse/trunk/IMOS/imosParameters.txt'>IMOS\imosParameters.txt</a> file contains validMin and validMax values for each IMOS parameters. The validMin and validMax values of the impacted parameters by this test have been set based on suggested values from the following documents : <a href='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/argo-quality-control-manual-V2.7.pdf'>Argo quality control manual - Version 2.7, 3 January 2012</a> and <a href='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/Recommendations_for_RTQC_procedures_V1_2.pdf'>EuroGOOS Recommendations for in-situ data Near Real Time Quality Control - Version 1.2, December 2010</a>.<br>
 <br>
 See below default list of impacted parameters by this test and their validMin / validMax values from imosParameters.txt file :<br>
 <br>
@@ -265,7 +265,7 @@ The test is not performed and a warning message is displayed if the current proc
 
 <h4>timeSeries mode:</h4>
 
-<img src='https://rawgithubusercontent.com/wiki/aodn/imos-toolbox/images/impossibleDepthIllustration.png' />
+<img src='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/impossibleDepthIllustration.png' />
 
 imosImpossibleDepthQC checks that the pressure/depth data are given within an acceptable range. Basically, the test checks that the instrument is close to its nominal depth, allowing enough flexibility to cope with possible mismatch between nominal and actual depth when deployed, and knock down events related to strong current events.<br>
 <br>
@@ -327,7 +327,7 @@ PABIM is equivalent to the following formula :<br>
 <pre><code>|median(Vn-2,Vn-1,Vn,Vn+1,Vn+2)| + |standard_deviation(Vn-2,Vn-1,Vn,Vn+1,Vn+2)|<br>
 </code></pre>
 
-Threshold values have been set based on suggested values from the following documents : <a href='https://rawgithubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/argo-quality-control-manual-V2.7.pdf'>Argo quality control manual - Version 2.7, 3 January 2012</a>, <a href='https://rawgithubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/Recommendations_for_RTQC_procedures_V1_2.pdf'>EuroGOOS Recommendations for in-situ data Near Real Time Quality Control - Version 1.2, December 2010</a> and <a href='https://rawgithubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/PABIM_white_book_version1.3.pdf'>PABIM White Book on Oceanic Autonomous Platforms for Biogchemical Studies: Instrumentation and Measure - Version 1.3, February 2010</a>.<br>
+Threshold values have been set based on suggested values from the following documents : <a href='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/argo-quality-control-manual-V2.7.pdf'>Argo quality control manual - Version 2.7, 3 January 2012</a>, <a href='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/Recommendations_for_RTQC_procedures_V1_2.pdf'>EuroGOOS Recommendations for in-situ data Near Real Time Quality Control - Version 1.2, December 2010</a> and <a href='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/PABIM_white_book_version1.3.pdf'>PABIM White Book on Oceanic Autonomous Platforms for Biogchemical Studies: Instrumentation and Measure - Version 1.3, February 2010</a>.<br>
 <br>
 <h3>Rate of change test - <a href='http://code.google.com/p/imos-toolbox/source/browse/trunk/AutomaticQC/imosRateOfChangeQC.m'>imosRateOfChangeQC</a> - Optional</h3>
 
@@ -363,7 +363,7 @@ WCUR = 2*stdDev<br>
 CSPD = 2*stdDev<br>
 </code></pre>
 
-Threshold values have been set based on suggested values from the following document : <a href='https://rawgithubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/argo-quality-control-manual-V2.7.pdf'>Argo quality control manual - Version 2.7, 3 January 2012</a> and <a href='https://rawgithubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/Recommendations_for_RTQC_procedures_V1_2.pdf'>EuroGOOS Recommendations for in-situ data Near Real Time Quality Control - Version 1.2, December 2010</a>.<br>
+Threshold values have been set based on suggested values from the following document : <a href='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/argo-quality-control-manual-V2.7.pdf'>Argo quality control manual - Version 2.7, 3 January 2012</a> and <a href='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/Recommendations_for_RTQC_procedures_V1_2.pdf'>EuroGOOS Recommendations for in-situ data Near Real Time Quality Control - Version 1.2, December 2010</a>.<br>
 <br>
 By default, the gradient is compared to 2 times the standard deviation observed on the first month of 'Good' data so far (which means taking into account only the data with flags lower or equal to 2 (Probably good) that have been provided by previously performed QC tests).<br>
 <br>
@@ -398,7 +398,7 @@ In the case of upward looking ADCPs, the measured depth at the instrument is the
 
 The samples that pass the test are the ones with HEIGHT_ABOVE_SENSOR values verifying <code>depth of bin &gt; (instrument depth * cos(beam angle) + 1/2 * bin size)</code>. The following figure illustrates the case of an ADCP set on the sea bottom :<br>
 <br>
-<img src='https://rawgithubusercontent.com/wiki/aodn/imos-toolbox/images/sideLobeEffect.png' />
+<img src='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/sideLobeEffect.png' />
 
 Adding 1/2 of the size of a bin to the theoretical contaminated depth enables us to be conservative in order to make sure that the data in the first bin below the contaminated depth hasn't been computed from any contaminated signal.<br>
 <br>
@@ -437,9 +437,9 @@ Samples that pass the test are the ones verifying <code>|UCUR + i*VCUR| &lt;= hv
 <br>
 With <b><code>hvel</code> default value of 2.0m.s-1</b> stored in imosHorizontalVelocitySetQC.txt.<br>
 <br>
-This test is part of a procedure implemented by the U.S. National Data Buoy Center, MI, and detailed in <a href='https://rawgithubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/ADCP/adcp_qc.pdf'>Crout et al. (2005)</a>.<br>
+This test is part of a procedure implemented by the U.S. National Data Buoy Center, MI, and detailed in <a href='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/ADCP/adcp_qc.pdf'>Crout et al. (2005)</a>.<br>
 <br>
-This same methodology has been applied for the Quality Control of the mooring data collected during the INSTANT (International Nusantara STratification ANd Transport program) deployments in the outflow straits - Lombok Strait and Timor Passage. In addition, the determination of the parameters used in this methodology has been described by Janet Sprintal (2007) in this <a href='https://rawgithubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/ADCP/INSTANTdataQC_v5.pdf'>document</a> (see Appendix 2). Its result specified the default parameters values used in the QC procedure.<br>
+This same methodology has been applied for the Quality Control of the mooring data collected during the INSTANT (International Nusantara STratification ANd Transport program) deployments in the outflow straits - Lombok Strait and Timor Passage. In addition, the determination of the parameters used in this methodology has been described by Janet Sprintal (2007) in this <a href='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/ADCP/INSTANTdataQC_v5.pdf'>document</a> (see Appendix 2). Its result specified the default parameters values used in the QC procedure.<br>
 <br>
 <h3>Vertical velocity test - <a href='http://code.google.com/p/imos-toolbox/source/browse/trunk/AutomaticQC/imosVerticalVelocityQC.m'>imosVerticalVelocityQC</a> - Compulsory</h3>
 
@@ -452,9 +452,9 @@ Samples that pass the test are the ones verifying <code>|WCUR| &lt;= vvel</code>
 <br>
 With <b><code>vvel</code> default value of 0.2m.s-1</b> stored in imosVerticalVelocityQC.txt.<br>
 <br>
-This test is part of a procedure implemented by the U.S. National Data Buoy Center, MI, and detailed in <a href='https://rawgithubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/ADCP/adcp_qc.pdf'>Crout et al. (2005)</a>.<br>
+This test is part of a procedure implemented by the U.S. National Data Buoy Center, MI, and detailed in <a href='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/ADCP/adcp_qc.pdf'>Crout et al. (2005)</a>.<br>
 <br>
-This same methodology has been applied for the Quality Control of the mooring data collected during the INSTANT (International Nusantara STratification ANd Transport program) deployments in the outflow straits - Lombok Strait and Timor Passage. In addition, the determination of the parameters used in this methodology has been described by Janet Sprintal (2007) in this <a href='https://rawgithubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/ADCP/INSTANTdataQC_v5.pdf'>document</a> (see Appendix 2). Its result specified the default parameters values used in the QC procedure.<br>
+This same methodology has been applied for the Quality Control of the mooring data collected during the INSTANT (International Nusantara STratification ANd Transport program) deployments in the outflow straits - Lombok Strait and Timor Passage. In addition, the determination of the parameters used in this methodology has been described by Janet Sprintal (2007) in this <a href='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/ADCP/INSTANTdataQC_v5.pdf'>document</a> (see Appendix 2). Its result specified the default parameters values used in the QC procedure.<br>
 <br>
 <h3>ADCP echo intensity test - <a href='http://code.google.com/p/imos-toolbox/source/browse/trunk/AutomaticQC/imosEchoIntensityVelocitySetQC.m'>imosEchoIntensityVelocitySetQC</a> - Optional</h3>
 
@@ -469,9 +469,9 @@ This test raises a warning if applied without ABSIn being vertically bin-mapped.
 
 With <b><code>ea_thresh</code> default value of 30 counts</b> suggested by Janet Sprintal for the RDI Workhorse Quatermaster ADCP 300kHz. <b>However relevant threshold value needs to be set for each dataset!</b> It is stored in imosEchoIntensityVelocitySetQC.txt.<br>
 <br>
-This test is part of a procedure implemented by the U.S. National Data Buoy Center, MI, and detailed in <a href='https://rawgithubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/ADCP/adcp_qc.pdf'>Crout et al. (2005)</a>.<br>
+This test is part of a procedure implemented by the U.S. National Data Buoy Center, MI, and detailed in <a href='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/ADCP/adcp_qc.pdf'>Crout et al. (2005)</a>.<br>
 <br>
-This same methodology has been applied for the Quality Control of the mooring data collected during the INSTANT (International Nusantara STratification ANd Transport program) deployments in the outflow straits - Lombok Strait and Timor Passage. In addition, the determination of the parameters used in this methodology has been described by Janet Sprintal (2007) in this <a href='https://rawgithubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/ADCP/INSTANTdataQC_v5.pdf'>document</a> (see Appendix 2). Its result specified the default parameters values used in the QC procedure.<br>
+This same methodology has been applied for the Quality Control of the mooring data collected during the INSTANT (International Nusantara STratification ANd Transport program) deployments in the outflow straits - Lombok Strait and Timor Passage. In addition, the determination of the parameters used in this methodology has been described by Janet Sprintal (2007) in this <a href='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/ADCP/INSTANTdataQC_v5.pdf'>document</a> (see Appendix 2). Its result specified the default parameters values used in the QC procedure.<br>
 <br>
 <h3>ADCP correlation magnitude test - <a href='http://code.google.com/p/imos-toolbox/source/browse/trunk/AutomaticQC/imosCorrMagVelocitySetQC.m'>imosCorrMagVelocitySetQC</a> - Compulsory</h3>
 
@@ -484,11 +484,11 @@ This test raises a warning if applied without CMAGn being vertically bin-mapped.
 
 <ol><li><code>CMAGn 								&gt;  cmag</code> (performed on the 4 beams, at least 2 must be greater than cmag in order to pass to the test)</li></ol>
 
-With <b><code>cmag</code> default value of 64</b> suggested by <a href='https://rawgithubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/ADCP/Alessandra_Mantovanelli/ADCP_report2_26november2014_withpressure_v2.docx'>Alessandra Mantovanelli's report</a>. <b>However, relevant threshold value might need to be set for each dataset.</b> It is stored in imosCorrMagVelocitySetQC.txt.<br>
+With <b><code>cmag</code> default value of 64</b> suggested by <a href='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/ADCP/Alessandra_Mantovanelli/ADCP_report2_26november2014_withpressure_v2.docx'>Alessandra Mantovanelli's report</a>. <b>However, relevant threshold value might need to be set for each dataset.</b> It is stored in imosCorrMagVelocitySetQC.txt.<br>
 <br>
-This test is part of a procedure implemented by the U.S. National Data Buoy Center, MI, and detailed in <a href='https://rawgithubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/ADCP/adcp_qc.pdf'>Crout et al. (2005)</a>.<br>
+This test is part of a procedure implemented by the U.S. National Data Buoy Center, MI, and detailed in <a href='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/ADCP/adcp_qc.pdf'>Crout et al. (2005)</a>.<br>
 <br>
-This same methodology has been applied for the Quality Control of the mooring data collected during the INSTANT (International Nusantara STratification ANd Transport program) deployments in the outflow straits - Lombok Strait and Timor Passage. In addition, the determination of the parameters used in this methodology has been described by Janet Sprintal (2007) in this <a href='https://rawgithubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/ADCP/INSTANTdataQC_v5.pdf'>document</a> (see Appendix 2). Its result specified the default parameters values used in the QC procedure.<br>
+This same methodology has been applied for the Quality Control of the mooring data collected during the INSTANT (International Nusantara STratification ANd Transport program) deployments in the outflow straits - Lombok Strait and Timor Passage. In addition, the determination of the parameters used in this methodology has been described by Janet Sprintal (2007) in this <a href='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/ADCP/INSTANTdataQC_v5.pdf'>document</a> (see Appendix 2). Its result specified the default parameters values used in the QC procedure.<br>
 <br>
 <h3>ADCP percent good test - <a href='http://code.google.com/p/imos-toolbox/source/browse/trunk/AutomaticQC/imosPercentGoodVelocitySetQC.m'>imosPercentGoodVelocitySetQC</a> - Optional</h3>
 
@@ -501,9 +501,9 @@ imosPercentGoodVelocitySetQC test checks that the percentage of good 3 beams and
 
 With <b><code>pgood</code> default value of 50%</b> suggested Janet Sprintal for the RDI Workhorse Quatermaster ADCP 300kHz. <b>However relevant threshold value needs to be set for each dataset!</b> It is stored in imosPercentGoodVelocitySetQC.txt.<br>
 <br>
-This test is part of a procedure implemented by the U.S. National Data Buoy Center, MI, and detailed in <a href='https://rawgithubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/ADCP/adcp_qc.pdf'>Crout et al. (2005)</a>. Thanks to Rebecca Cowley (CSIRO Hobart) this procedure has been corrected from a mis-interpretation, putting more faith into the original document from RDI <a href='https://rawgithubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/ADCP/ADCP_Data_QA-QC_App_Note.pdf'>Darryl R Symonds (2006)</a>.<br>
+This test is part of a procedure implemented by the U.S. National Data Buoy Center, MI, and detailed in <a href='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/ADCP/adcp_qc.pdf'>Crout et al. (2005)</a>. Thanks to Rebecca Cowley (CSIRO Hobart) this procedure has been corrected from a mis-interpretation, putting more faith into the original document from RDI <a href='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/ADCP/ADCP_Data_QA-QC_App_Note.pdf'>Darryl R Symonds (2006)</a>.<br>
 <br>
-This same methodology has been applied for the Quality Control of the mooring data collected during the INSTANT (International Nusantara STratification ANd Transport program) deployments in the outflow straits - Lombok Strait and Timor Passage. In addition, the determination of the parameters used in this methodology has been described by Janet Sprintal (2007) in this <a href='https://rawgithubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/ADCP/INSTANTdataQC_v5.pdf'>document</a> (see Appendix 2). Its result specified the default parameters values used in the QC procedure.<br>
+This same methodology has been applied for the Quality Control of the mooring data collected during the INSTANT (International Nusantara STratification ANd Transport program) deployments in the outflow straits - Lombok Strait and Timor Passage. In addition, the determination of the parameters used in this methodology has been described by Janet Sprintal (2007) in this <a href='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/ADCP/INSTANTdataQC_v5.pdf'>document</a> (see Appendix 2). Its result specified the default parameters values used in the QC procedure.<br>
 <br>
 <h3>ADCP error velocity test - <a href='http://code.google.com/p/imos-toolbox/source/browse/trunk/AutomaticQC/imosErrorVelocitySetQC.m'>imosErrorVelocitySetQC</a> - Optional</h3>
 
@@ -516,9 +516,9 @@ imosErrorVelocitySetQC test checks that the horizontal error velocity (differenc
 
 With <b><code>err_vel</code> default value of 0.15m.s-1</b> suggested Janet Sprintal for the RDI Workhorse Quatermaster ADCP 300kHz. <b>However relevant threshold value needs to be set for each dataset!</b> It is stored in imosErrorVelocitySetQC.txt.<br>
 <br>
-This test is part of a procedure implemented by the U.S. National Data Buoy Center, MI, and detailed in <a href='https://rawgithubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/ADCP/adcp_qc.pdf'>Crout et al. (2005)</a>.<br>
+This test is part of a procedure implemented by the U.S. National Data Buoy Center, MI, and detailed in <a href='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/ADCP/adcp_qc.pdf'>Crout et al. (2005)</a>.<br>
 <br>
-This same methodology has been applied for the Quality Control of the mooring data collected during the INSTANT (International Nusantara STratification ANd Transport program) deployments in the outflow straits - Lombok Strait and Timor Passage. In addition, the determination of the parameters used in this methodology has been described by Janet Sprintal (2007) in this <a href='https://rawgithubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/ADCP/INSTANTdataQC_v5.pdf'>document</a> (see Appendix 2). Its result specified the default parameters values used in the QC procedure.<br>
+This same methodology has been applied for the Quality Control of the mooring data collected during the INSTANT (International Nusantara STratification ANd Transport program) deployments in the outflow straits - Lombok Strait and Timor Passage. In addition, the determination of the parameters used in this methodology has been described by Janet Sprintal (2007) in this <a href='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/ADCP/INSTANTdataQC_v5.pdf'>document</a> (see Appendix 2). Its result specified the default parameters values used in the QC procedure.<br>
 <br>
 <h3>ADCP tier 2 profile test - <a href='http://code.google.com/p/imos-toolbox/source/browse/trunk/AutomaticQC/imosTier2ProfileVelocitySetQC.m'>imosTier2ProfileVelocitySetQC</a> - Optional</h3>
 
@@ -535,7 +535,7 @@ The bin samples that pass the test are the ones passing the 5 sub-tests and whic
 </li><li>imosPercentGoodVelocitySetQC<br>
 </li><li>imosCorrMagVelocitySetQC</li></ol>
 
-This test is part of a procedure implemented by the U.S. National Data Buoy Center, MI, and detailed in <a href='https://rawgithubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/ADCP/adcp_qc.pdf'>Crout et al. (2005)</a>. Thanks to Rebecca Cowley (CSIRO Hobart) this procedure has been corrected from a mis-interpretation, putting more faith into the original document from RDI <a href='https://rawgithubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/ADCP/ADCP_Data_QA-QC_App_Note.pdf'>Darryl R Symonds (2006)</a>.<br>
+This test is part of a procedure implemented by the U.S. National Data Buoy Center, MI, and detailed in <a href='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/ADCP/adcp_qc.pdf'>Crout et al. (2005)</a>. Thanks to Rebecca Cowley (CSIRO Hobart) this procedure has been corrected from a mis-interpretation, putting more faith into the original document from RDI <a href='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/ADCP/ADCP_Data_QA-QC_App_Note.pdf'>Darryl R Symonds (2006)</a>.<br>
 <br>
 <h3>Historical manual QC test - <a href='http://code.google.com/p/imos-toolbox/source/browse/trunk/AutomaticQC/imosHistoricalManualSetQC.m'>imosHistoricalManualSetQC</a> - Compulsory</h3>
 
@@ -558,7 +558,7 @@ climatologyRangeQC checks parameter's values against a climatology. In order to 
 importManager.climDir = E:\Documents and Settings\ggalibert\My Documents\IMOS_toolbox\data_files_examples\CLIMATOLOGIES\<br>
 </code></pre>
 
-Examples of climatology files and documents detailing the methodology applied to create them can be found <a href='https://rawgithubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/climatologyRange'>here</a>.<br>
+Examples of climatology files and documents detailing the methodology applied to create them can be found <a href='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/climatologyRange'>here</a>.<br>
 <br>
 <table><thead><th> <b>Parameters checked</b> </th><th> <b>Pass test flag</b> </th><th> <b>Fail test flag</b> </th></thead><tbody>
 <tr><td>Any parameter found in the climatology file</td><td>1-Good data            </td><td>3-Bad data that are potentially correctable</td></tr></tbody></table>
@@ -598,13 +598,13 @@ The bin samples that pass the test are the ones passing the 6 sub-tests and whic
 </li><li><code>|UCUR + i*VCUR| 							&lt;  hvel</code> (NaNs are not failing this test, they should be flagged anyway by the global range test)<br>
 </li><li><code>ABSIn(current bin)-ABSIn(previous bin) 	&lt;= ea_thresh</code> (performed on the 4 beams, we look at the difference in amplitude between vertically consecutive pair of bins. At least 3 beams differences must be less than ea_thresh in order to pass the test. When a bin is flagged bad, then all the bins above it are flagged bad as well.).</li></ol>
 
-It is based on a procedure implemented by the U.S. National Data Buoy Center, MI, and detailed in <a href='https://rawgithubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/ADCP/adcp_qc.pdf'>Crout et al. (2005)</a>.<br>
+It is based on a procedure implemented by the U.S. National Data Buoy Center, MI, and detailed in <a href='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/ADCP/adcp_qc.pdf'>Crout et al. (2005)</a>.<br>
 <br>
-However, thanks to Rebecca Cowley (CSIRO Hobart) this procedure has been corrected from a mis-interpretation, putting more faith into the original document from RDI <a href='https://rawgithubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/ADCP/ADCP_Data_QA-QC_App_Note.pdf'>Darryl R Symonds (2006)</a>.<br>
+However, thanks to Rebecca Cowley (CSIRO Hobart) this procedure has been corrected from a mis-interpretation, putting more faith into the original document from RDI <a href='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/ADCP/ADCP_Data_QA-QC_App_Note.pdf'>Darryl R Symonds (2006)</a>.<br>
 <br>
-This same methodology has been applied for the Quality Control of the mooring data collected during the INSTANT (International Nusantara STratification ANd Transport program) deployments in the outflow straits - Lombok Strait and Timor Passage. In addition, the determination of the parameters used in this methodology has been described by Janet Sprintal (2007) in this <a href='https://rawgithubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/ADCP/INSTANTdataQC_v5.pdf'>document</a> (see Appendix 2). The result is as follow and specifies the default parameters values used in the QC procedure :<br>
+This same methodology has been applied for the Quality Control of the mooring data collected during the INSTANT (International Nusantara STratification ANd Transport program) deployments in the outflow straits - Lombok Strait and Timor Passage. In addition, the determination of the parameters used in this methodology has been described by Janet Sprintal (2007) in this <a href='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/ADCP/INSTANTdataQC_v5.pdf'>document</a> (see Appendix 2). The result is as follow and specifies the default parameters values used in the QC procedure :<br>
 <br>
-<img src='https://rawgithubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/ADCP/QC_tests_RDI.png' />
+<img src='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/ADCP/QC_tests_RDI.png' />
 
 The teledyneSetQC.txt parameter file allows the user to change these parameters (speeds are in m/s). By default, chosen parameters are those which have been determined by Janet Sprintal for the RDI Workhorse Quatermaster ADCP 300kHz. See example below :<br>
 <br>

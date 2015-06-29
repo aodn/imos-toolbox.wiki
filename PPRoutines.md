@@ -125,7 +125,7 @@ Here, the default value -10.1325 is the actual value applied by Seabird on all t
 
 depthPP adds a DEPTH variable to the given data sets, if not already exist. Useful as during strong current event, an instrument on a mooring is not likely to stay at its nominal depth but may record data at lower depth as the mooring is laying down.
 
-![https://rawgithubusercontent.com/wiki/aodn/imos-toolbox/images/Mooring_knocked_down3.png](https://rawgithubusercontent.com/wiki/aodn/imos-toolbox/images/Mooring_knocked_down3.png)
+![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/Mooring_knocked_down3.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/Mooring_knocked_down3.png)
 
 This function uses the [Gibbs-SeaWater toolbox (TEOS-10)](http://www.teos-10.org/) to derive depth data from pressure and latitude.
 

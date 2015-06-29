@@ -14,7 +14,7 @@ This file contains general toolbox configuration settings. Many of the settings 
 
 ## imosParameters [IMOS/imosParameters.txt](http://code.google.com/p/imos-toolbox/source/browse/trunk/IMOS/imosParameters.txt) ##
 
-This file contains specifications for all of the IMOS parameters (see the [IMOS NetCDF User Manual](https://rawgithubusercontent.com/wiki/aodn/imos-toolbox/documents/IMOS_netCDF_usermanual_v1.3.pdf)). For each parameter (e.g. 'TEMP'), the file contains the IMOS standard name, units of measurement, NetCDF fill value, valid minimum/maximum values and the required data type to be used in the NetCDF file. All of these fields are used to populate the NetCDF metadata. Additionally, the minimum/maximum values are used by the [imosGlobalRangeQC](http://code.google.com/p/imos-toolbox/wiki/QCProcedures#Global_range_test_-_imosGlobalRangeQC) procedure to flag outliers.
+This file contains specifications for all of the IMOS parameters (see the [IMOS NetCDF User Manual](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/IMOS_netCDF_usermanual_v1.3.pdf)). For each parameter (e.g. 'TEMP'), the file contains the IMOS standard name, units of measurement, NetCDF fill value, valid minimum/maximum values and the required data type to be used in the NetCDF file. All of these fields are used to populate the NetCDF metadata. Additionally, the minimum/maximum values are used by the [imosGlobalRangeQC](http://code.google.com/p/imos-toolbox/wiki/QCProcedures#Global_range_test_-_imosGlobalRangeQC) procedure to flag outliers.
 
 ## imosQCFlag [IMOS/imosQCFlag.txt](http://code.google.com/p/imos-toolbox/source/browse/trunk/IMOS/imosQCFlag.txt) ##
 
@@ -26,7 +26,7 @@ This file contains definitions for the IMOS file versions (e.g. level 0 - non QC
 
 ## imosFileName [IMOS/imosFileName.txt](http://code.google.com/p/imos-toolbox/source/browse/trunk/IMOS/imosFileName.txt) ##
 
-This file allows customisation of NetCDF filenames; it contains definitions for the fields which make up an IMOS file name (see the [IMOS File Naming Convention](https://rawgithubusercontent.com/wiki/aodn/imos-toolbox/documents/IMOS_netCDF_filenaming_convention_v1.4.pdf)).
+This file allows customisation of NetCDF filenames; it contains definitions for the fields which make up an IMOS file name (see the [IMOS File Naming Convention](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/IMOS_netCDF_filenaming_convention_v1.4.pdf)).
 
 ## instruments [Parser/instruments.txt](http://code.google.com/p/imos-toolbox/source/browse/trunk/Parser/instruments.txt) ##
 
