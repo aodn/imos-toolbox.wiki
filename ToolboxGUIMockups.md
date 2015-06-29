@@ -8,17 +8,17 @@ If you have any thoughts, comments, opinions or suggestions on the mockups, plea
 
 # Load input file #
 
-![https://github.com/aodn/imos-toolbox/tree/wiki-content/images/gui_mockup_start.png](https://github.com/aodn/imos-toolbox/tree/wiki-content/images/gui_mockup_start.png)
+![https://github.com/aodn/imos-toolbox/blob/wiki-content/images/gui_mockup_start.png](https://github.com/aodn/imos-toolbox/blob/wiki-content/images/gui_mockup_start.png)
 
 This is the first screen that will be displayed to users, prompting them to provide a a directory containing input files  and a field trip identifier (the list of possible field trip identifiers is retrieved from the deployment database).
 
 Upon providing the requested information, the user will be presented with a simple 'Loading' dialog:
 
-![https://github.com/aodn/imos-toolbox/tree/wiki-content/images/gui_mockup_load.png](https://github.com/aodn/imos-toolbox/tree/wiki-content/images/gui_mockup_load.png)
+![https://github.com/aodn/imos-toolbox/blob/wiki-content/images/gui_mockup_load.png](https://github.com/aodn/imos-toolbox/blob/wiki-content/images/gui_mockup_load.png)
 
 # View Raw Data #
 
-![https://github.com/aodn/imos-toolbox/tree/wiki-content/images/gui_mockup_level_0.png](https://github.com/aodn/imos-toolbox/tree/wiki-content/images/gui_mockup_level_0.png)
+![https://github.com/aodn/imos-toolbox/blob/wiki-content/images/gui_mockup_level_0.png](https://github.com/aodn/imos-toolbox/blob/wiki-content/images/gui_mockup_level_0.png)
 
 Once the data file has been loaded, the user will be presented with the main application window, which provides the ability to view the data in a number of different ways (customised to the type of data being viewed), and to further process the data.
 
@@ -29,13 +29,13 @@ The main window consists of the following areas:
 
 # View Metadata #
 
-![https://github.com/aodn/imos-toolbox/tree/wiki-content/images/gui_mockup_meta.png](https://github.com/aodn/imos-toolbox/tree/wiki-content/images/gui_mockup_meta.png)
+![https://github.com/aodn/imos-toolbox/blob/wiki-content/images/gui_mockup_meta.png](https://github.com/aodn/imos-toolbox/blob/wiki-content/images/gui_mockup_meta.png)
 
 At any time, the user is able to view the metadata associated with the data set. The intent is to allow the user to edit each of the fields present in this section, and for the user to add new fields.
 
 # Configure Automatic QC process #
 
-![https://github.com/aodn/imos-toolbox/tree/wiki-content/images/gui_mockup_auto_qc.png](https://github.com/aodn/imos-toolbox/tree/wiki-content/images/gui_mockup_auto_qc.png)
+![https://github.com/aodn/imos-toolbox/blob/wiki-content/images/gui_mockup_auto_qc.png](https://github.com/aodn/imos-toolbox/blob/wiki-content/images/gui_mockup_auto_qc.png)
 
 When the user clicks on the 'Auto QC' button in the navigation pane, he/she will be presented with the dialog above, allowing them to select which automatic QC procedures to execute over the data. The intent is that there will be a standard set of auto-QC procedures, so unless there is a special reason for customisation, the user will simply need to click the 'Apply' button.
 
@@ -43,14 +43,14 @@ When the user clicks on the 'Auto QC' button in the navigation pane, he/she will
 
 When the data has passed through the automatic QC procedures, the user will be able to perform manual QC, and comment/flag data regions via an interactive graph, as demonstrated in the examples below:
 
-![https://github.com/aodn/imos-toolbox/tree/wiki-content/images/gui_mockup_level_2_1.png](https://github.com/aodn/imos-toolbox/tree/wiki-content/images/gui_mockup_level_2_1.png)
+![https://github.com/aodn/imos-toolbox/blob/wiki-content/images/gui_mockup_level_2_1.png](https://github.com/aodn/imos-toolbox/blob/wiki-content/images/gui_mockup_level_2_1.png)
 
-![https://github.com/aodn/imos-toolbox/tree/wiki-content/images/gui_mockup_level_2_2.png](https://github.com/aodn/imos-toolbox/tree/wiki-content/images/gui_mockup_level_2_2.png)
+![https://github.com/aodn/imos-toolbox/blob/wiki-content/images/gui_mockup_level_2_2.png](https://github.com/aodn/imos-toolbox/blob/wiki-content/images/gui_mockup_level_2_2.png)
 
 # Export to NetCDF #
 
 When the user is happy with the data set, he/she can export the data to a set of IMOS-compliant NetCDF files (one per process level). When the 'NetCDF' button is clicked, the user will be presented with the following dialog:
 
-![https://github.com/aodn/imos-toolbox/tree/wiki-content/images/gui_mockup_export.png](https://github.com/aodn/imos-toolbox/tree/wiki-content/images/gui_mockup_export.png)
+![https://github.com/aodn/imos-toolbox/blob/wiki-content/images/gui_mockup_export.png](https://github.com/aodn/imos-toolbox/blob/wiki-content/images/gui_mockup_export.png)
 
 The file name format is mandated by IMOS, so cannot be customised; the user can, however, choose which process levels to export.

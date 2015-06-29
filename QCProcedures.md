@@ -265,7 +265,7 @@ The test is not performed and a warning message is displayed if the current proc
 
 <h4>timeSeries mode:</h4>
 
-<img src='https://github.com/aodn/imos-toolbox/tree/wiki-content/images/impossibleDepthIllustration.png' />
+<img src='https://github.com/aodn/imos-toolbox/blob/wiki-content/images/impossibleDepthIllustration.png' />
 
 imosImpossibleDepthQC checks that the pressure/depth data are given within an acceptable range. Basically, the test checks that the instrument is close to its nominal depth, allowing enough flexibility to cope with possible mismatch between nominal and actual depth when deployed, and knock down events related to strong current events.<br>
 <br>
@@ -398,7 +398,7 @@ In the case of upward looking ADCPs, the measured depth at the instrument is the
 
 The samples that pass the test are the ones with HEIGHT_ABOVE_SENSOR values verifying <code>depth of bin &gt; (instrument depth * cos(beam angle) + 1/2 * bin size)</code>. The following figure illustrates the case of an ADCP set on the sea bottom :<br>
 <br>
-<img src='https://github.com/aodn/imos-toolbox/tree/wiki-content/images/sideLobeEffect.png' />
+<img src='https://github.com/aodn/imos-toolbox/blob/wiki-content/images/sideLobeEffect.png' />
 
 Adding 1/2 of the size of a bin to the theoretical contaminated depth enables us to be conservative in order to make sure that the data in the first bin below the contaminated depth hasn't been computed from any contaminated signal.<br>
 <br>
