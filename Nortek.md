@@ -6,7 +6,7 @@ This page lists the Nortek instrument Models which are supported by the toolbox,
 
 ## Nortek ADCP ##
 
-The toolbox is able to parse raw binary data from the following Nortek instruments. The binary format for these instruments is specified in the Nortek System Integrator Manual, available for download [here](http://imos-toolbox.googlecode.com/svn/wiki/documents/Instruments/Nortek/system-integrator-manual.pdf) or on [Nortek website](http://www.nortek-as.com/en/library/rep-room/application-development/system-integrator-manual).
+The toolbox is able to parse raw binary data from the following Nortek instruments. The binary format for these instruments is specified in the Nortek System Integrator Manual, available for download [here](https://rawgithubusercontent.com/wiki/aodn/imos-toolbox/documents/Instruments/Nortek/system-integrator-manual.pdf) or on [Nortek website](http://www.nortek-as.com/en/library/rep-room/application-development/system-integrator-manual).
 
 **IMPORTANT:** It is assumed that the data is referring to magnetic North by default and that no magnetic declination correction has been applied.
 

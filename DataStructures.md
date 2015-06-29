@@ -60,4 +60,4 @@ A `sample_data` struct contains data corresponding to one physical instrument, e
 
 A `sample_data` struct maps directly to one entry in the FieldTrip table in the [DDB](DeploymentDatabase.md), and one entry in the DeploymentData table. There will likely be multiple instruments per field trip, so multiple `sample_data` structs may map to the same field trip. These structs may be passed around within the toolbox as a cell array.
 
-![https://github.com/aodn/imos-toolbox/blob/wiki-content/images/data_structure_relationship.png](https://github.com/aodn/imos-toolbox/blob/wiki-content/images/data_structure_relationship.png)
+![https://rawgithubusercontent.com/wiki/aodn/imos-toolbox/images/data_structure_relationship.png](https://rawgithubusercontent.com/wiki/aodn/imos-toolbox/images/data_structure_relationship.png)

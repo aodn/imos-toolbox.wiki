@@ -40,7 +40,7 @@ See how to [install](ToolboxInstallation.md), [configure](ToolboxConfiguration.m
 
 The deployment database is a MS Access database which is local to each site, and which conforms to the deployment database schema developed at AIMS. The deployment database is used to store metadata for every deployment of interest to the site. The toolbox should always be used with a deployment database. Otherwise more work is required by the user in filling out metadata for each data set and some important pre-processing/quality control procedures won't be available.
 
-The deployment database contains metadata for all aspects of a deployment, including instrument/sensor/platform model, calibration information, and deployment location/depth. This information is used by the Toolbox for the generation of MEST compatible metadata documents, and metadata fields in the NetCDF files. See [deployment database conventions](http://imos-toolbox.googlecode.com/svn/wiki/documents/deployment_database_conventions.pdf) to have an idea on how to document your local deployment database.
+The deployment database contains metadata for all aspects of a deployment, including instrument/sensor/platform model, calibration information, and deployment location/depth. This information is used by the Toolbox for the generation of MEST compatible metadata documents, and metadata fields in the NetCDF files. See [deployment database conventions](https://rawgithubusercontent.com/wiki/aodn/imos-toolbox/documents/deployment_database_conventions.pdf) to have an idea on how to document your local deployment database.
 
 ## Supported instruments ##
 
@@ -60,7 +60,7 @@ IMOS quantitative scale flag follows the IOC scale flag. See description [here](
 
 ## Output format ##
 
-The Toolbox generates NetCDF4 files according to the [IMOS NetCDF User's Manual](http://imos-toolbox.googlecode.com/svn/wiki/documents/IMOS_netCDF_usermanual_v1.3.pdf) and the [IMOS file naming convention](http://imos-toolbox.googlecode.com/svn/wiki/documents/IMOS_netCDF_filenaming_convention_v1.4.pdf).
+The Toolbox generates NetCDF4 files according to the [IMOS NetCDF User's Manual](https://rawgithubusercontent.com/wiki/aodn/imos-toolbox/documents/IMOS_netCDF_usermanual_v1.3.pdf) and the [IMOS file naming convention](https://rawgithubusercontent.com/wiki/aodn/imos-toolbox/documents/IMOS_netCDF_filenaming_convention_v1.4.pdf).
 
 Global and variables attributes can be automatically documented via [configurable template files](NetCDFTemplates.md).
 
@@ -71,4 +71,4 @@ The following levels of processed data will be saved as separate NetCDF files:
   * Level 0: Unmodified (except TIME fom local time to UTC) data without any QC flag
   * Level 1: Possibly added and/or modified data with QC flags
 
-These [levels](ProcessLevelsAndQC#ProcessLevels.md) (and the output files) map directly to the Processed Data levels defined in the [IMOS NetCDF User's Manual](http://imos-toolbox.googlecode.com/svn/wiki/documents/IMOS_netCDF_usermanual_v1.3.pdf).
+These [levels](ProcessLevelsAndQC#ProcessLevels.md) (and the output files) map directly to the Processed Data levels defined in the [IMOS NetCDF User's Manual](https://rawgithubusercontent.com/wiki/aodn/imos-toolbox/documents/IMOS_netCDF_usermanual_v1.3.pdf).
