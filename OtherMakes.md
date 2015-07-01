@@ -126,13 +126,13 @@ Pressure values equal to 65535bar are ignored (happens when a T logger feeds its
 
 ## FSI NXIC CTD ##
 
-The toolbox is able to import raw (.ctd) files retrieved from an NXIC CTD instrument, and parse the conductivity, temperature and depth data contained within it using the **NXICBinary** parser. A specification for the .ctd file format is not available, so the toolbox relies upon [reverse engineering](NXICBinaryFormat.md) efforts which may not be reliable. I am unsure as to whether data retrieved from instruments with a firmware version older than 4.42 can be imported into the toolbox.
+The toolbox is able to import raw (.ctd) files retrieved from an NXIC CTD instrument, and parse the conductivity, temperature and depth data contained within it using the **NXICBinary** parser. A specification for the .ctd file format is not available, so the toolbox relies upon [[reverse engineering|NXICBinaryFormat]] efforts which may not be reliable. I am unsure as to whether data retrieved from instruments with a firmware version older than 4.42 can be imported into the toolbox.
 
 Currently, the parser only provides conductivity, temperature and pressure data. I am in contact with FSI regarding access to the file format specification, and hope to provide auxillary sensor data in the near future.
 
 ## YSI 6-Series ##
 
-The toolbox is able to read in files retrieved from YSI 6-series data loggers (only the 6600 v2.4 has been tested) using the **YSI6Series** parser. YSI have not published details of the binary file format, so the toolbox relies upon [reverse engineering efforts](YSIBinaryFormat.md) which may not be completely reliable.
+The toolbox is able to read in files retrieved from YSI 6-series data loggers (only the 6600 v2.4 has been tested) using the **YSI6Series** parser. YSI have not published details of the binary file format, so the toolbox relies upon [[reverse engineering efforts|YSIBinaryFormat]] which may not be completely reliable.
 
 ## EchoView ##
 

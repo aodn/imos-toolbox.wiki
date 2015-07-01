@@ -157,11 +157,11 @@ Output file formats from Seaterm v2 and firmware v1.4 are also supported for SBE
 
 ### HEX file format ###
 
-In order to read in CTD data from [OOI](http://www.oceanobservatories.org/), SBE37-IM hex format is also supported. See SBE19+ [.hex](#.hex.md) below for details on this format.
+In order to read in CTD data from [OOI](http://www.oceanobservatories.org/), SBE37-IM hex format is also supported. See SBE19+ [[.hex|Seabird#.hex]] below for details on this format.
 
 ## SBE16+ ##
 
-The toolbox is able to read converted (.cnv) data files retrieved from a Seabird SBE16plus CTD recorder using the **SBE19** parser. See SBE19+ [.cnv](#.cnv.md) below for details on this format.
+The toolbox is able to read converted (.cnv) data files retrieved from a Seabird SBE16plus CTD recorder using the **SBE19** parser. See SBE19+ [[.cnv|Seabird#.cnv]] below for details on this format.
 
 ## SBE19+ ##
 

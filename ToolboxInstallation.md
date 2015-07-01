@@ -80,7 +80,7 @@ The main drawback here is the amount of Java Heap memory needed by the Java Virt
 
 #### Other database ####
 
-Your deployment database architecture has to follow a [minimum interface requirements](DeploymentDatabase#Interface_requirements.md) to prevent the toolbox from crashing. Then to be able to query it through the toolbox, you must put the driver (.jar file) used to connect to it in the Java directory and set the relevant `toolbox.ddb.*` properties (in `toolboxProperties.txt`) properly.
+Your deployment database architecture has to follow a [[minimum interface requirements|DeploymentDatabase#interface-requirements]] to prevent the toolbox from crashing. Then to be able to query it through the toolbox, you must put the driver (.jar file) used to connect to it in the Java directory and set the relevant `toolbox.ddb.*` properties (in `toolboxProperties.txt`) properly.
 
 ### Startup ###
 
@@ -136,7 +136,7 @@ Be carefull not to keep links to several different toolbox versions in your Matl
 
 ### Deployment Database ###
 
-As with a standalone installation, you must [configure your database](#Configure_Deployment_Database.md).
+As with a standalone installation, you must [[configure your database|ToolboxInstallation#configure-deployment-database]].
 
 Since version 2.3, it is not necessary to edit your Matlab `classpath.txt`. Any jar file in the Java directory and sub-directories is dynamically added to the matlab classpath whether the application is standalone or within matlab.
 
@@ -149,4 +149,4 @@ You should now be able to start Matlab and run the toolbox from any directory wi
 
 This doesn't work for standalone though.
 
-See the [overview](UsingTheToolboxOverview.md) on using the toolbox to get started.
+See the [[overview|UsingTheToolboxOverview]] on using the toolbox to get started.

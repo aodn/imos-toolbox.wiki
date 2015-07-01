@@ -2,11 +2,11 @@
 
 # Using the Toolbox #
 
-This page gives a brief overview on how to use the toolbox. You are encouraged to provide feedback on any aspect of the toolbox (e.g. is the user interface intuitive, easy to use?). Check out the [installation](ToolboxInstallation.md) instructions for details on how to get the toolbox up and running.
+This page gives a brief overview on how to use the toolbox. You are encouraged to provide feedback on any aspect of the toolbox (e.g. is the user interface intuitive, easy to use?). Check out the [[installation|ToolboxInstallation]] instructions for details on how to get the toolbox up and running.
 
 ## Starting the toolbox ##
 
-Before starting the toolbox, keep in mind that you will need to [configure](ToolboxConfiguration.md) it first, especially by setting your deployment database, your use mode timeSeries or profile and your NetCDF templates.
+Before starting the toolbox, keep in mind that you will need to [[configure|ToolboxConfiguration]] it first, especially by setting your deployment database, your use mode timeSeries or profile and your NetCDF templates.
 
 ### Interactive execution ###
 

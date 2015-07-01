@@ -41,7 +41,7 @@ The `sample_data` struct must contain at least the following fields:
   * The contents of the name fields in both the `dimensions` and `variables` structs must follow the naming conventions outlined in the IMOS NetCDF User's Manual.
   * All data must be in the corresponding IMOS unit of measurement for the parameter.
   * The order of the `variables.dimensions` array must be the same as the order of the indices into the `variables.data` matrix.
-  * See the [data structures spec](DataStructures.md) for more information.
+  * See the [[data structures spec|DataStructures]] for more information.
 
 ### Example ###
 

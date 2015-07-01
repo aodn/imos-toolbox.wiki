@@ -65,7 +65,7 @@ timeMetaOffsetPP prompts the user to provide a time offset value (in hours) in o
 
 As for time data, all IMOS time metadata should be provided in UTC time. Metadata in deployment database may not necessarily have been documented in UTC time, so a correction must be made before the metadata can be considered to be in an IMOS compatible format.
 
-Again, the local time zone information associated to the metadata is retrieved from the field TimeZone in the table DeploymentData from the deployment database and then converted into an offset in hours via the configuration file timeOffsetPP.txt. See configuration file example [above](#Data_time_offset_-_timeOffsetPP.md).
+Again, the local time zone information associated to the metadata is retrieved from the field TimeZone in the table DeploymentData from the deployment database and then converted into an offset in hours via the configuration file timeOffsetPP.txt. See configuration file example [[above|PPRoutines#data-time-offset---timeoffsetpp]].
 
 Eventually, do not forget to document the global attribute local\_time\_zone so that users easily know which offset to apply to be back in local time.
 

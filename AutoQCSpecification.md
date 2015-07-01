@@ -13,7 +13,7 @@ Two different types of QC filters exist:
   * **QC filters** are passed a single column vector of a data set. If the data set is single dimensional (e.g. temperature at a fixed location), the filter is passed the entire data set. If the data set is multidimensional, however (e.g. temperature at a set of depths), the time series data from a single point in the dimensions (e.g. temperature at one of the depths) is passed to the filter.
   * **Set QC filters** are passed a complete data set; these filters QC all variables in the given data set.
 
-Filter procedures are able to modify/remove data, or simply flag regions of data which do not pass through the filter. (see the [data structures spec](DataStructures.md) for information on flagged data).
+Filter procedures are able to modify/remove data, or simply flag regions of data which do not pass through the filter. (see the [[data structures spec|DataStructures]] for information on flagged data).
 
 ## Function format ##
 

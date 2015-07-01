@@ -4,7 +4,7 @@
 
 Data from one deployment is passed around the Toolbox in a matlab struct called `sample_data`. This struct contains all of the data and metadata associated with a deployment; it is more or less in the same structure as the resulting NetCDF file.
 
-The `sample_data` struct originates in the [Parser](ParserSpecification.md) module, when the input data is first loaded. When data from multiple deployments are passed around, they are passed in a cell array.
+The `sample_data` struct originates in the [[Parser|ParserSpecification]] module, when the input data is first loaded. When data from multiple deployments are passed around, they are passed in a cell array.
 
 The following sections define scalar instances of `sample_data` structs.
 
@@ -58,6 +58,6 @@ The flag values are defined in Section 6.2 of the IMOS NetCDF User's Manual. The
 
 A `sample_data` struct contains data corresponding to one physical instrument, e.g. an SBE37. One instrument may have multiple sensors; each element in the `variables` array corresponds to one sensor.
 
-A `sample_data` struct maps directly to one entry in the FieldTrip table in the [DDB](DeploymentDatabase.md), and one entry in the DeploymentData table. There will likely be multiple instruments per field trip, so multiple `sample_data` structs may map to the same field trip. These structs may be passed around within the toolbox as a cell array.
+A `sample_data` struct maps directly to one entry in the FieldTrip table in the [[DDB|DeploymentDatabase]], and one entry in the DeploymentData table. There will likely be multiple instruments per field trip, so multiple `sample_data` structs may map to the same field trip. These structs may be passed around within the toolbox as a cell array.
 
 ![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/data_structure_relationship.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/data_structure_relationship.png)

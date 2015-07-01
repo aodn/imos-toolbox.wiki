@@ -36,4 +36,4 @@ If a parser mapping for a given instrument does not exist, upon import you will 
 
 ## NetCDF templates [NetCDF/template/\*.txt](http://code.google.com/p/imos-toolbox/source/browse/trunk/NetCDF/template/) ##
 
-NetCDF attributes are automatically generated from a set of template files, which live in the `NetCDF/template/` subdirectory. See [here](NetCDFTemplates.md) for an overview on how to configure the NetCDF template files.
+NetCDF attributes are automatically generated from a set of template files, which live in the `NetCDF/template/` subdirectory. See [[here|NetCDFTemplates]] for an overview on how to configure the NetCDF template files.

@@ -4,7 +4,7 @@
 
 ## Overview ##
 
-The original Deployment Database (DDB) is an MS-Access database which contains information about all deployments, instruments, personnel and sites for a specific location. Other specific-user database can be used if a [minimum interface requirements](#Interface_requirements.md) are met.
+The original Deployment Database (DDB) is an MS-Access database which contains information about all deployments, instruments, personnel and sites for a specific location. Other specific-user database can be used if a [[minimum interface requirements|DeploymentDatabase#interface-requirements]] are met.
 
 In the toolbox, the `DDB/executeDDBQuery` function acts as a wrapper around the DDB, and returns query results as vectors of matlab structs. This means that no conversion between Java-Matlab types is necessary.
 

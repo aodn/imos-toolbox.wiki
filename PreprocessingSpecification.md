@@ -15,4 +15,4 @@ All preprocessing functions must adhere to the following format:
 
 where:
 
-  * `sample_data` is a cell array of structs containing the sample data that is to be preprocessed. See the [data structures spec](DataStructures.md) for details on these structs.
+  * `sample_data` is a cell array of structs containing the sample data that is to be preprocessed. See the [[data structures spec|DataStructures]] for details on these structs.
