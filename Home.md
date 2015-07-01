@@ -18,7 +18,7 @@ Typical usage of the Toolbox would proceed as follows:
 
 It makes use of the [Gibbs-SeaWater toolbox (TEOS-10)](http://www.teos-10.org/).
 
-See the [[overview|ToolboxOverview]] for more details and then browse the whole Wiki through the [[sidebar|Sidebar.md]] on the left.
+See the [[overview|ToolboxOverview]] for more details and then browse the whole Wiki through the [[sidebar|Sidebar]] on the left.
 
 ### Getting started ###
 
