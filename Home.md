@@ -29,6 +29,6 @@ See the [[overview|ToolboxOverview]] for more details and then browse the whole 
   * Grab the latest toolbox from [the Downloads page](http://data.aodn.org.au/IMOS/public/eMII/softwares/imos-toolbox/).
   * If you're using the toolbox as a standalone, [[install the proper Matlab Runtime|ToolboxInstallation#install-matlab-component-runtime]]. A new Matlab runtime is required for toolbox versions 2.3 and above.
   * Optionally, download the [deployment database template](http://data.aodn.org.au/IMOS/public/eMII/softwares/imos-toolbox/OceanDB2015.mdb.zip), and populate it with some metadata. Ask me if you wish to migrate from one version to another.
-  * Check the [wiki pages](http://code.google.com/p/imos-toolbox/wiki/ToolboxOverview?tm=6) for using and configuring the toolbox.
+  * Check the wiki pages for [[installing|ToolboxInstallation]], [[configuring|ToolboxConfiguration]] and [[using|UsingTheToolboxOverview]] the toolbox.
   * If you're using a deployment database, have a look at the [guidelines](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/deployment_database_conventions.pdf) for deployment database metadata entry. The latest IMOS NetCDF User's manual, containing a list of IMOS facility and platform codes, is available [here](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/IMOS_netCDF_usermanual_v1.3.pdf).
-  * If something goes wrong, send me an [email](guillaume.galibert@utas.edu.au), or submit an [issue](http://code.google.com/p/imos-toolbox/issues/list).
+  * If something goes wrong, send me an [email](mailto:guillaume.galibert@utas.edu.au), or submit an [issue](https://github.com/aodn/imos-toolbox/issues).
