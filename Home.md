@@ -29,16 +29,16 @@ Typical usage of the Toolbox would proceed as follows:
 See the [[overview|ToolboxOverview]] for more details or navigate through the following links.
 
   * Specifications
-    * [[DeploymentDatabase]]
+    * [[Deployment database|DeploymentDatabase]]
+    * [[Supported instruments|SupportedInstruments]]
+    * [[Available pre-processing routines|PPRoutines]]
+    * [[Available quality control procedures|QCProcedures]]
   * Help
     * [[Installation|ToolboxInstallation]]
     * [[Configuration|ToolboxConfiguration]]
     * [[Use|UsingTheToolboxOverview]]
-    * [[Supported Instruments|SupportedInstruments]]
-    * [[Available pre-processing routines|PPRoutines]]
-    * [[Available quality control procedures|QCProcedures]]
     * [[Troubleshooting|Troubleshooting]]
-    * [[NetCDF Templates|NetCDFTemplates]]
-    * [[Contribute to the code|ContributeToTheCode]]
+    * [[NetCDF templates|NetCDFTemplates]]
   * Other
-    * [[ProcessLevelsAndQC|ProcessLevelsAndQC]]
+    * [[Processing levels and QC|ProcessLevelsAndQC]]
+    * [[Contribute to the code|ContributeToTheCode]]
