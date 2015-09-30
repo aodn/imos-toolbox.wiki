@@ -14,7 +14,7 @@ This file contains general toolbox configuration settings. Many of the settings 
 
 ## imosParameters [IMOS/imosParameters.txt](https://github.com/aodn/imos-toolbox/tree/v2.4/IMOS/imosParameters.txt) ##
 
-This file contains specifications for all of the IMOS parameters (see the [IMOS NetCDF User Manual](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/IMOS_netCDF_usermanual_v1.3.pdf)). For each parameter (e.g. 'TEMP'), the file contains the IMOS standard name, units of measurement, NetCDF fill value, valid minimum/maximum values and the required data type to be used in the NetCDF file. All of these fields are used to populate the NetCDF metadata. Additionally, the minimum/maximum values are used by the [imosGlobalRangeQC](http://code.google.com/p/imos-toolbox/wiki/QCProcedures#Global_range_test_-_imosGlobalRangeQC) procedure to flag outliers.
+This file contains specifications for all of the IMOS parameters (see the [IMOS NetCDF User Manual](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/IMOS_netCDF_usermanual_v1.3.pdf)). For each parameter (e.g. 'TEMP'), the file contains the IMOS standard name, units of measurement, NetCDF fill value, valid minimum/maximum values and the required data type to be used in the NetCDF file. All of these fields are used to populate the NetCDF metadata. Additionally, the minimum/maximum values are used by the [imosGlobalRangeQC](https://github.com/aodn/imos-toolbox/wiki/QCProcedures#global-range-test---imosglobalrangeqc---compulsory) procedure to flag outliers.
 
 ## imosQCFlag [IMOS/imosQCFlag.txt](https://github.com/aodn/imos-toolbox/tree/v2.4/IMOS/imosQCFlag.txt) ##
 

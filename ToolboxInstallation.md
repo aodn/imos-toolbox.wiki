@@ -94,7 +94,7 @@ This is basically executing the relevant `imosToolbox.exe` but then will pause i
 
 ## Source installation ##
 
-Only high level users should be interested in using the source code, for example users who would like to contribute to the development of the code. See [how to contribute to the code](http://code.google.com/p/imos-toolbox/wiki/ContributeToTheCode) part.
+Only high level users should be interested in using the source code, for example users who would like to contribute to the development of the code. See [how to contribute to the code](https://github.com/aodn/imos-toolbox/wiki/ContributeToTheCode) part.
 
 ### Requirements ###
 

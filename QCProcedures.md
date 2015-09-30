@@ -51,39 +51,39 @@ In order to have consistency over processed data files and to make results easie
 <br>
 <h3>Moored time series</h3>
 
-<ol><li><a href='http://code.google.com/p/imos-toolbox/wiki/QCProcedures#Impossible_date_test_-_imosImpossibleDateQC'>*imosImpossibleDateQC*</a> (compulsory)<br>
-</li><li><a href='http://code.google.com/p/imos-toolbox/wiki/QCProcedures#Impossible_location_test_-_imosImpossibleLocationSetQC'>*imosImpossibleLocationSetQC)</a> (compulsory)<br>
-</li><li><a href='http://code.google.com/p/imos-toolbox/wiki/QCProcedures#In/Out_water_test_-_imosInOutWaterQC'>*imosInOutWaterQC*</a> (compulsory)<br>
-</li><li><a href='http://code.google.com/p/imos-toolbox/wiki/QCProcedures#Global_range_test_-_imosGlobalRangeQC'>*imosGlobalRangeQC*</a> (compulsory)<br>
-</li><li><a href='http://code.google.com/p/imos-toolbox/wiki/QCProcedures#Regional_range_test_-_imosRegionalRangeQC'>imosRegionalRangeQC</a> (optional)<br>
-</li><li><a href='http://code.google.com/p/imos-toolbox/wiki/QCProcedures#Impossible_depth_test_-_imosImpossibleDepthQC'>*imosImpossibleDepthQC*</a> (compulsory)<br>
-</li><li><a href='http://code.google.com/p/imos-toolbox/wiki/QCProcedures#Rate_of_change_test_-_imosRateOfChangeQC'>imosRateOfChangeQC</a> (optional)<br>
-</li><li><a href='http://code.google.com/p/imos-toolbox/wiki/QCProcedures#Stationarity_test_-_imosStationarityQC'>imosStationarityQC</a> (optional)<br>
-</li><li><a href='http://code.google.com/p/imos-toolbox/wiki/QCProcedures#flag_inheritance_test_on_Salinity_-_imosSalinityFromPTQC'>*imosSalinityFromPTQC*</a> (compulsory)<br>
-</li><li><a href='http://code.google.com/p/imos-toolbox/wiki/QCProcedures#ADCP_side_lobe_contamination_test_-_imosSideLobeVelocitySetQC'>*imosSideLobeVelocitySetQC*</a> (compulsory)<br>
-</li><li><a href='http://code.google.com/p/imos-toolbox/wiki/QCProcedures#ADCP_tilt_test_-_imosTiltVelocitySetQC'>*imosTiltVelocitySetQC*</a> (compulsory)<br>
-</li><li><a href='http://code.google.com/p/imos-toolbox/wiki/QCProcedures#Horizontal_velocity_test_-_imosHorizontalVelocitySetQC'>*imosHorizontalVelocitySetQC*</a> (compulsory)<br>
-</li><li><a href='http://code.google.com/p/imos-toolbox/wiki/QCProcedures#Vertical_velocity_test_-_imosVerticalVelocityQC'>*imosVerticalVelocityQC*</a> (compulsory)<br>
-</li><li><a href='http://code.google.com/p/imos-toolbox/wiki/QCProcedures#ADCP_echo_intensity_vertical_difference_test_-_imosEchoIntensityVelocitySetQC'>imosEchoIntensityVelocitySetQC</a> (optional)<br>
-</li><li><a href='http://code.google.com/p/imos-toolbox/wiki/QCProcedures#ADCP_correlation_magnitude_test_-_imosCorrMagVelocitySetQC'>*imosCorrMagVelocitySetQC*</a> (compulsory)<br>
-</li><li><a href='http://code.google.com/p/imos-toolbox/wiki/QCProcedures#ADCP_percent_good_velocity_test_-_imosPercentGoodVelocitySetQC'>imosPercentGoodVelocitySetQC</a> (optional)<br>
-</li><li><a href='http://code.google.com/p/imos-toolbox/wiki/QCProcedures#ADCP_error_velocity_test_-_imosErrorVelocitySetQC'>imosErrorVelocitySetQC</a> (optional)<br>
-</li><li><a href='http://code.google.com/p/imos-toolbox/wiki/QCProcedures#ADCP_tier_2_profile_test_-_imosTier2ProfileVelocitySetQC'>imosTier2ProfileVelocitySetQC</a> (optional)<br>
-</li><li><a href='http://code.google.com/p/imos-toolbox/wiki/QCProcedures#Historical_manual_QC_test_-_imosHistoricalManualSetQC'>*imosHistoricalManualSetQC*</a> (compulsory)</li></ol>
+<ol><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#impossible-date-test---imosimpossibledateqc---compulsory'>*imosImpossibleDateQC*</a> (compulsory)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#impossible-location-test---imosimpossiblelocationsetqc---compulsory'>*imosImpossibleLocationSetQC)</a> (compulsory)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#inout-water-test---imosinoutwaterqc---compulsory'>*imosInOutWaterQC*</a> (compulsory)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#global_range_test_-_imosGlobalRangeQC'>*imosGlobalRangeQC*</a> (compulsory)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#regional-range-test---imosregionalrangeqc---optional'>imosRegionalRangeQC</a> (optional)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#impossible-depth-test---imosimpossibledepthqc---compulsory'>*imosImpossibleDepthQC*</a> (compulsory)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#rate-of-change-test---imosrateofchangeqc---optional'>imosRateOfChangeQC</a> (optional)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#stationarity-test---imosstationarityqc---optional'>imosStationarityQC</a> (optional)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#flag-inheritance-test-on-salinity---imossalinityfromptqc---compulsory'>*imosSalinityFromPTQC*</a> (compulsory)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#adcp-side-lobe-contamination-test---imossidelobevelocitysetqc---compulsory'>*imosSideLobeVelocitySetQC*</a> (compulsory)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#adcp-tilt-test---imostiltvelocitysetqc---compulsory'>*imosTiltVelocitySetQC*</a> (compulsory)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#horizontal-velocity-test---imoshorizontalvelocitysetqc---compulsory'>*imosHorizontalVelocitySetQC*</a> (compulsory)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#vertical-velocity-test---imosverticalvelocityqc---compulsory'>*imosVerticalVelocityQC*</a> (compulsory)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#adcp-echo-intensity-test---imosechointensityvelocitysetqc---optional'>imosEchoIntensityVelocitySetQC</a> (optional)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#adcp-correlation-magnitude-test---imoscorrmagvelocitysetqc---compulsory'>*imosCorrMagVelocitySetQC*</a> (compulsory)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#adcp-percent-good-test---imospercentgoodvelocitysetqc---optional'>imosPercentGoodVelocitySetQC</a> (optional)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#adcp-error-velocity-test---imoserrorvelocitysetqc---optional'>imosErrorVelocitySetQC</a> (optional)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#adcp-tier-2-profile-test---imostier2profilevelocitysetqc---optional'>imosTier2ProfileVelocitySetQC</a> (optional)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#historical-manual-qc-test---imoshistoricalmanualsetqc---compulsory'>*imosHistoricalManualSetQC*</a> (compulsory)</li></ol>
 
 <h3>Profiles</h3>
 
 In addition to the IMOS <a href='http://imos.org.au/fileadmin/user_upload/shared/IMOS%20General/documents/Facility_manuals/NRS_sampling_Manual_Data_Processing_Guide_Draftv1_5b_IngletonMorris.pdf'>ANMN standardised profiling CTD data post-processing procedures</a>, IMOS recommends applying the following tests to any CTD profile data which is imported in the toolbox:<br>
 <br>
-<ol><li><a href='http://code.google.com/p/imos-toolbox/wiki/QCProcedures#Impossible_date_test_-_imosImpossibleDateQC'>*imosImpossibleDateQC*</a> (compulsory)<br>
-</li><li><a href='http://code.google.com/p/imos-toolbox/wiki/QCProcedures#Impossible_location_test_-_imosImpossibleLocationSetQC'>*imosImpossibleLocationSetQC*</a> (compulsory)<br>
-</li><li><a href='http://code.google.com/p/imos-toolbox/wiki/QCProcedures#In/Out_water_test_-_imosInOutWaterQC'>*imosInOutWaterQC*</a> (compulsory)<br>
-</li><li><a href='http://code.google.com/p/imos-toolbox/wiki/QCProcedures#Global_range_test_-_imosGlobalRangeQC'>*imosGlobalRangeQC*</a> (compulsory)<br>
-</li><li><a href='http://code.google.com/p/imos-toolbox/wiki/QCProcedures#Impossible_depth_test_-_imosImpossibleDepthQC'>*imosImpossibleDepthQC*</a> (compulsory)<br>
-</li><li><a href='http://code.google.com/p/imos-toolbox/wiki/QCProcedures#Regional_range_test_-_imosRegionalRangeQC'>imosRegionalRangeQC</a> (optional)<br>
-</li><li><a href='http://code.google.com/p/imos-toolbox/wiki/QCProcedures#Vertical_spike_test_-_imosVerticalSpikeQC'>imosVerticalSpikeQC</a> (optional)<br>
-</li><li><a href='http://code.google.com/p/imos-toolbox/wiki/QCProcedures#flag_inheritance_test_on_Salinity_-_imosSalinityFromPTQC'>*imosSalinityFromPTQC*</a> (compulsory)<br>
-</li><li><a href='http://code.google.com/p/imos-toolbox/wiki/QCProcedures#Historical_manual_QC_test_-_imosHistoricalManualSetQC'>*imosHistoricalManualSetQC*</a> (compulsory)</li></ol>
+<ol><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#impossible-date-test---imosimpossibledateqc---compulsory'>*imosImpossibleDateQC*</a> (compulsory)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#impossible-location-test---imosimpossiblelocationsetqc---compulsory'>*imosImpossibleLocationSetQC*</a> (compulsory)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#inout-water-test---imosinoutwaterqc---compulsory'>*imosInOutWaterQC*</a> (compulsory)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#global-range-test---imosglobalrangeqc---compulsory'>*imosGlobalRangeQC*</a> (compulsory)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#impossible-depth-test---imosimpossibledepthqc---compulsory'>*imosImpossibleDepthQC*</a> (compulsory)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#regional-range-test---imosregionalrangeqc---optional'>imosRegionalRangeQC</a> (optional)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#vertical-spike-test---imosverticalspikeqc---optional'>imosVerticalSpikeQC</a> (optional)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#flag-inheritance-test-on-salinity---imossalinityfromptqc---compulsory'>*imosSalinityFromPTQC*</a> (compulsory)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#historical-manual-qc-test---imoshistoricalmanualsetqc---compulsory'>*imosHistoricalManualSetQC*</a> (compulsory)</li></ol>
 
 <h2>IMOS procedures descriptions</h2>
 
