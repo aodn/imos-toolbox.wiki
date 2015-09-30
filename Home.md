@@ -22,7 +22,7 @@ Typical usage of the Toolbox would proceed as follows:
   * Grab the latest toolbox from [the Downloads page](http://data.aodn.org.au/IMOS/public/eMII/softwares/imos-toolbox/).
   * Optionally, download the [deployment database template](http://data.aodn.org.au/IMOS/public/eMII/softwares/imos-toolbox/OceanDB2015.mdb.zip), and populate it with some metadata following these [guidelines](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/deployment_database_conventions.pdf). The IMOS [NetCDF User's manual](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/IMOS_netCDF_usermanual_v1.3.pdf) includes a list of IMOS facility and platform codes.
   * Read the wiki pages for [[installing|ToolboxInstallation]], [[configuring|ToolboxConfiguration]] and [[using|UsingTheToolboxOverview]] the toolbox.
-  * If something goes wrong, send me an [email](mailto:guillaume.galibert@utas.edu.au), or submit an [issue](https://github.com/aodn/imos-toolbox/issues).
+  * If something goes wrong, send me an [email](mailto:guillaume.galibert@utas.edu.au), or [submit an issue](https://github.com/aodn/imos-toolbox/issues).
 
 ## Going further ##
 

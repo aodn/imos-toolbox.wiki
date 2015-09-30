@@ -2,7 +2,7 @@
 
 # Seabird supported instruments #
 
-This page lists the Seabird instrument Models which are supported by the toolbox, and the data formats required for each of them. If you have some data from an unsupported instrument or format, send me an [email](http://code.google.com/u/guillaume.galibert/), or leave a comment on this page with files examples, and I'll look into adding support for this new instrument/format.
+This page lists the Seabird instrument Models which are supported by the toolbox, and the data formats required for each of them. If you have some data from an unsupported instrument or format, [submit an issue](https://github.com/aodn/imos-toolbox/issues) with details and files examples, and I'll look into adding support for this new instrument/format.
 
 ## SBE37/SBE39/SBE56 ##
 
