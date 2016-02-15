@@ -10,4 +10,5 @@ The development schedule is as follows:
 | November 9<sup>th</sup> 2011 | Toolbox version 2.1b released to community. |                  |
 | December 20<sup>th</sup> 2012 | Toolbox version 2.2 released to community. |                  |
 | November 6<sup>th</sup> 2013 | Toolbox version 2.3b released to community. |                  |
-| February 10<sup>th</sup> 2015 | [Toolbox version 2.4](http://data.aodn.org.au/IMOS/public/eMII/softwares/imos-toolbox/) released to community. |                  |
+| February 10<sup>th</sup> 2015 | Toolbox version 2.4 released to community. |                  |
+| February 5<sup>th</sup> 2016 | Toolbox version 2.5 released to community. |                  |

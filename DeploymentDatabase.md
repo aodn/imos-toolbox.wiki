@@ -16,7 +16,7 @@ The complete MS-Access DDB schema is shown below:
 
 ## Interface requirements ##
 
-If one is willing to build its own deployment database, there is a minimum list of requirements to respect in order to prevent the current version of imos-toolbox from crashing (only for versions strictly above 1.5.5).
+If one is willing to build its own deployment database, there is a minimum list of requirements to respect in order to prevent the current version of imos-toolbox from crashing.
 
 The following subsection details these requirements:
   * All of these tables and fields must be present

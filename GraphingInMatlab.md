@@ -2,7 +2,7 @@
 
 # Graphing in Matlab #
 
-I'm surprised at Matlab's poor support for the graphing of multiple parameters on the same set of axes. It is possible to do so without a great deal of work, but getting other functionality such as zooming, selecting etc seems to be an intractable problem. The main purpose of this page is simply as a place to store the code that I've written to graph multiple paramaters on the one axes; it doesn't exist in SVN, and I'm hesitant to throw it away, as it may come in handy in the future.
+The main purpose of this page is simply as a place to store the code that I've written to graph multiple paramaters on the one axes; it doesn't exist in github, and I'm hesitant to throw it away, as it may come in handy in the future.
 
 ## Lining up time series data ##
 

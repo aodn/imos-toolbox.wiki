@@ -115,7 +115,19 @@ bad			: 'bad_flag = (.*)$';
 start		: 'start_time = (.+)';
 ```
 
-#### Data ####
+#### SBE56 .csv Header ####
+
+Seaterm (v2.4.1, SeatermUSB SBE56 v1.8) does not correctly export the time string in CNV format if you have a non integer sampling period (for example an SBE56 set to sample at it's fastest setting of 0.5 seconds). Confirmed by email with Seabird Tech support on 02-Jun-2015. They pointed out that the CSV export does maintain correct seconds value.
+
+The following fields from the header are parsed by the toolbox:
+
+```
+% Instrument type = SBE56
+% Serial Number = 05600674
+% Firmware Version = SBE56 V0.96
+```
+
+#### .asc / .cnv Data ####
 
 The toolbox will then parse sample data which is in the following ASCII format ('.asc' or '.cnv' files, order of fields doesn't matter):
 
@@ -130,7 +142,7 @@ where
   * `salinity`: floating point, PSU, optional (may be present on SBE37 instruments with firmware >= 3.0)
   * `fluorescence`: integers, counts, optional (only on SBE37)
   * `chlorophyll`: floating point, mg/m3, optional (only on SBE37)
-  * `oxygen`: floating point, mg/l or umol/kg, optional (only on SBE37)
+  * `oxygen`: floating point, mg/l, umol/kg, % saturation, optional (only on SBE37, SBE64)
   * `turbidity`: floating point, NTU, optional (only on SBE37)
   * `depth`: floating point, m, optional (only on SBE37)
   * `date`: dd mmm yyyy (e.g. 01 Jan 2008), optional
@@ -154,6 +166,26 @@ OutputTime=Y    (if sensor supports this command)
 ```
 
 Output file formats from Seaterm v2 and firmware v1.4 are also supported for SBE37-SM.
+
+#### SBE56 .csv Data ####
+
+Seaterm (v2.4.1, SeatermUSB SBE56 v1.8) does not correctly export the time string in CNV format if you have a non integer sampling period (for example an SBE56 set to sample at it's fastest setting of 0.5 seconds). Confirmed by email with Seabird Tech support on 02-Jun-2015. They pointed out that the CSV export does maintain correct seconds value.
+
+```
+"Sample Number","Date","Time","Temperature"
+"1","2015-04-10","14:00:00","23.3373"
+"2","2015-04-10","14:00:00.5","23.3341"
+"3","2015-04-10","14:00:01","23.3281"
+"4","2015-04-10","14:00:01.5","23.3229"
+"5","2015-04-10","14:00:02","23.3197"
+"6","2015-04-10","14:00:02.5","23.3193"
+"7","2015-04-10","14:00:03","23.3206"
+"8","2015-04-10","14:00:03.5","23.3239"
+"9","2015-04-10","14:00:04","23.3268"
+"10","2015-04-10","14:00:04.5","23.3280"
+```
+
+Columns Date, Time and Temperature are read by SBE56Parse.m.
 
 ### HEX file format ###
 

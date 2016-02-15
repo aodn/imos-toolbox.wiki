@@ -6,7 +6,7 @@ This page lists the Nortek instrument Models which are supported by the toolbox,
 
 ## Nortek ADCP ##
 
-The toolbox is able to parse raw binary data from the following Nortek instruments. The binary format for these instruments is specified in the Nortek System Integrator Manual, available for download [here](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/Instruments/Nortek/system-integrator-manual.pdf) or on [Nortek website](http://www.nortek-as.com/en/library/rep-room/application-development/system-integrator-manual).
+The toolbox is able to parse raw binary data from the following formats: PD0 and AD2CP. These binary formats are specified in the [Nortek System Integrator Manual](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/Instruments/Nortek/system-integrator-manual.pdf) and the [Integrator's Guide AD2CP](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/Instruments/Nortek/Integrators_Guide_AD2CP_A.pdf).
 
 **IMPORTANT:** It is assumed that the data is referring to magnetic North by default and that no magnetic declination correction has been applied.
 
@@ -14,8 +14,9 @@ The toolbox is able to parse raw binary data from the following Nortek instrumen
   * Aquadopp Velocity current metre (`.aqd` files) using the **aquadoppVelocity** parser.
   * Continental (`.cpr` files) using the **continental** parser.
   * AWAC (`.wpr` files) using the **awac** parser.
+  * Signature (`.ad2cp` files) using the **signature** parser.
 
-For the Aquadopp Profiler and Continental, only the raw binary file is required. For reading wave data from an AWAC/AWACAST, use the AWAC/AWACAST program to perform a data conversion and select "wave" output to create .whd and .wad file. Then use QuickWave or Storm software to generate the processed wave data files (.wap, .wdr, .was and .wds).
+### Velocity ###
 
 For the Aquadopp Profiler, Continental and AWAC, the following data is extracted:
 
@@ -31,9 +32,39 @@ For the Aquadopp Profiler, Continental and AWAC, the following data is extracted
   * Roll (at each time)
   * Heading (at each time)
 
-For the Aquadopp Velocity current metre the same data as above is extracted except that is only at one depth.
+If the file has been processed by the Storm software then the extra fields can be read:
 
-For the AWAC, if wave data is present, the following data is extracted. The AWAC wave data is loaded separately from the profile data, as it is on a different time scale:
+  * Northward, Eastward and Upward velocity corrected from tilt (at each time and depth)
+  * signal to noise ratio (at each time and depth)
+  * error code (at each time and depth)
+  * current speed and direction (at each time and depth)
+  * profile error code (at each time)
+  * qc flag (at each time and depth)
+
+For the Aquadopp Velocity current metre the same data as above is extracted except that it is only at one depth.
+
+For the Signature ADCPs, the following data is extracted:
+
+  * Time
+  * Northward velocity (at each time and depth)
+  * Eastward velocity (at each time and depth)
+  * Upward velocity (at each time and depth)
+  * Upward velocity from vertical beam (at each time and depth)
+  * Acoustic backscatter (at each time and depth)
+  * Correlation magnitude (at each time and depth)
+  * Battery voltage (at each time)
+  * Temperature (at each time)
+  * Relative pressure (at each time)
+  * Speed of sound (at each time)
+  * Pitch (at each time)
+  * Roll (at each time)
+  * Heading (at each time)
+
+### Wave ###
+
+In order to read wave data from an AWAC/AWACAST, you can use the AWAC/AWACAST program to perform a data conversion and select "wave" output to create .whd and .wad file. Then use QuickWave or Storm software to generate the processed wave data files (.wap, .wdr, .was and .wds).
+
+If these files are presents, the following data is extracted. The AWAC wave data is loaded separately from the profile data, as it is on a different time scale:
 
   * Time
   * Frequency
@@ -58,7 +89,7 @@ For the AWAC, if wave data is present, the following data is extracted. The AWAC
   * the .wds file contains 90 rows per frequency.
   * the files adhere to the layouts as follow.
 
-### `.whd` file format ###
+#### `.whd` file format ####
 
 The toolbox currently assumes that the wave data `.whd` file columns adhere to the following format:
 
@@ -88,7 +119,7 @@ The toolbox currently assumes that the wave data `.whd` file columns adhere to t
 |22          |Noise amplitude beam 4   |counts     |
 |23          |AST window start         |m          |
 
-### `.wap` file format ###
+#### `.wap` file format ####
 
 The toolbox currently assumes that the wave data `.wap` file columns adhere to the following format:
 
@@ -126,7 +157,7 @@ The toolbox currently assumes that the wave data `.wap` file columns adhere to t
 |30  		      |Current direction (wave cell)    |(deg)     |
 |31          |Error Code                       |          |
 
-### `.wdr` file format ###
+#### `.wdr` file format ####
 
 The toolbox currently assumes that the wave data `.wdr` file columns adhere to the format listed below. The first line in the file gives frequency vector values for 1-n in Hz:
 
@@ -137,7 +168,7 @@ The toolbox currently assumes that the wave data `.wdr` file columns adhere to t
 |.           |.                     |.         |
 |n           |Directional Spectrum  |Deg       |
 
-### `.was` file format ###
+#### `.was` file format ####
 
 The toolbox currently assumes that the wave data `.was` file columns adhere to the format listed below. The first line in the file gives frequency vector values for 1-n in Hz:
 
@@ -148,7 +179,7 @@ The toolbox currently assumes that the wave data `.was` file columns adhere to t
 |.           |.               |.         |
 |n           |Power Spectrum  |m^2/Hz    |
 
-### `.wds` file format ###
+#### `.wds` file format ####
 
 The toolbox currently assumes that the wave data `.wds` file adheres to the following format:
 

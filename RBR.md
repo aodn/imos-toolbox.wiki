@@ -44,17 +44,22 @@ The supported file formats so far are as follow :
 
 Supported date format are either 'yy/mm/dd HH:MM:SS.FFF' or 'yyyy/mmm/dd HH:MM:SS.FFF'. Date format 'dd-mmm-yyyy HH:MM:SS.FFF' is also supported for Ruskin software v1.7.
 
-The file format consists of a header section, and a list of data samples of conductivity, temperature, pressure, fluorometry-chlorophyll, etc... when those variables are present.
+The file format consists of a header section, and a list of data samples of conductivity, temperature, pressure, fluorometry-chlorophyll, etc... when those variables are present. String values 'null' are treated as empty.
 
 Supported variable titles in file are as follow :
 
   * Cond
+  * Depth
+  * dpth01
   * Temp
   * temp02
   * Pres
+  * pres20
+  * pres08
   * FlCa
   * FlC
   * Turb
+  * Turba
   * R\_Temp
   * R\_D\_O2
   * Depth

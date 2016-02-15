@@ -20,15 +20,15 @@ Typical usage of the Toolbox would proceed as follows:
   1. User performs manual QC over data via interactive display.
   1. Toolbox generates eMII/IMOS compatible NetCDF files containing metadata and data at non QC'd and QC'd levels, along with plots of the data in png format.
 
-While the Toolbox will be designed to execute with minimal user intervention (apart from semi-automatic QC procedures configuration and manual quality control), the Matlab source will be available for users who wish to [[contribute|ContributeToTheCode]] to the existing code with new features, have more fine grained control over the execution flow, or who wish to integrate the Toolbox into an existing Matlab codebase. The Toolbox will be made available to all.
+While the Toolbox will be designed to execute with minimal user intervention (apart from semi-automatic QC procedures configuration and manual quality control), the Matlab source will be available for users who wish to contribute to the existing code with new features, have more fine grained control over the execution flow, or who wish to integrate the Toolbox into an existing Matlab codebase. The Toolbox will be made available to all.
 
 ## System requirements ##
 
 System requirements for using the Toolbox are as follows:
 
-  * Windows (XP from Seven either in 32bit or 64bit) or Linux 64bit operating system
+  * Windows (either in 32bit or 64bit) or Linux 64bit operating system
   * Java Runtime Environment 1.6
-  * Matlab from R2012b (Optional, a self-contained executable version is available but requires installing the Matlab Component Runtime)
+  * Matlab from R2012b (Optional, a self-contained executable version is available but requires installing the relevant Matlab Component Runtime)
   * A local deployment database (Optional)
   * Microsoft Access 32bit if you use a 32bit operating system / Matlab, 64bit if you use a 64bit one (Optional, can be bypassed with UCanAccess, especially when using Linux)
 
@@ -38,9 +38,9 @@ See how to [[install|ToolboxInstallation]], [[configure|ToolboxConfiguration]] a
 
 ## Deployment database ##
 
-The deployment database is a MS Access database which is local to each site, and which conforms to the deployment database schema developed at AIMS. The deployment database is used to store metadata for every deployment of interest to the site. The toolbox should always be used with a deployment database. Otherwise more work is required by the user in filling out metadata for each data set and some important pre-processing/quality control procedures won't be available.
+The provided deployment database is a MS Access database which is local to each ANMN regional node, and which conforms to the deployment database schema developed at AIMS. The deployment database is used to store metadata for every deployment of interest to the site. The toolbox should always be used with a deployment database, otherwise more work is required by the user in filling out metadata for each data set and some important pre-processing/quality control procedures won't be available.
 
-The deployment database contains metadata for all aspects of a deployment, including instrument/sensor/platform model, calibration information, and deployment location/depth. This information is used by the Toolbox for the generation of MEST compatible metadata documents, and metadata fields in the NetCDF files. See [deployment database conventions](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/deployment_database_conventions.pdf) to have an idea on how to document your local deployment database.
+The deployment database contains metadata for all aspects of a deployment, including instrument/sensor/platform model and serial number, and deployment location/depth. This information is used by the Toolbox for the generation of MEST compatible metadata documents, and metadata fields in the NetCDF files. See [deployment database conventions](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/deployment_database_conventions.pdf) to have an idea on how to document your local deployment database.
 
 ## Supported instruments ##
 
@@ -56,11 +56,11 @@ See the current [[pre-processing routines|PPRoutines]] list.
 
 See the current [[quality control procedures|QCProcedures]] list.
 
-IMOS quantitative scale flag follows the IOC scale flag. See description [[here|ProcessLevelsAndQC#quality-control]].
+IMOS quantitative scale flag is described [[here|ProcessLevelsAndQC#quality-control]].
 
 ## Output format ##
 
-The Toolbox generates NetCDF4 files according to the [IMOS NetCDF User's Manual](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/IMOS_netCDF_usermanual_v1.3.pdf) and the [IMOS file naming convention](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/IMOS_netCDF_filenaming_convention_v1.4.pdf).
+The Toolbox generates NetCDF4 files according to the [IMOS NetCDF Conventions](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/IMOS_netCDF-usermanual_current/IMOS_NetCDF_Conventions.pdf) and the [IMOS NetCDF File Naming Convention](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/IMOS_netCDF-filenaming_convention/IMOS_NetCDF_File_Naming_Convention.pdf).
 
 Global and variables attributes can be automatically documented via [[configurable template files|NetCDFTemplates]].
 
@@ -71,4 +71,4 @@ The following levels of processed data will be saved as separate NetCDF files:
   * Level 0: Unmodified (except TIME fom local time to UTC) data without any QC flag
   * Level 1: Possibly added and/or modified data with QC flags
 
-These [[levels|ProcessLevelsAndQC#processlevels]] (and the output files) map directly to the Processed Data levels defined in the [IMOS NetCDF User's Manual](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/IMOS_netCDF_usermanual_v1.3.pdf).
+These [[levels|ProcessLevelsAndQC#processlevels]] (and the output files) map directly to the Processed Data levels defined in the [IMOS NetCDF Conventions](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/IMOS_netCDF-usermanual_current/IMOS_NetCDF_Conventions.pdf).

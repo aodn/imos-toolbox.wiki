@@ -2,7 +2,25 @@
 
 # Pre-processing routines #
 
-The following routines are available in the Toolbox since version 2.4 :
+The following routines are available in the Toolbox version 2.5:
+
+<ol><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#data-time-start-redefinition---timestartpp'>*timeStartPP*</a> (optional)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#data-time-offset---timeoffsetpp'>*timeoffsetpp</a> (optional)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#metadata-time-offset---timemetaoffsetpp'>*timemetaoffsetpp*</a> (optional)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#variable-scaleoffset---variableoffsetpp'>*variableoffsetpp*</a> (optional)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#relative-pressure-calculation---pressurerelpp'>pressurerelpp</a> (optional)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#depth-calculation---depthpp'>*depthpp*</a> (compulsory)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#salinity-calculation---salinitypp'>salinitypp</a> (compulsory)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#assess-ctd-cast-surface-soak---soakstatuspp'>*soakstatuspp*</a> (optional)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#ctd-cast-vertical-binning---ctddepthbinpp'>*ctddepthbinpp*</a> (optional)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#rinko-dissolved-oxygen-conversion-from-analog-to-si-units---rinkodopp'>*rinkodopp*</a> (optional)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#aquatracka-parameters-conversion-from-analog-to-si-units---aquatrackapp'>*aquatrackapp*</a> (optional)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#variable-transformation---transformpp'>*transformpp*</a> (optional)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#correction-for-magnetic-declination---magneticdeclinationpp'>magneticdeclinationpp</a> (compulsory)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#basic-acoustic-backscatter-intensity-calculation---absidecibelbasicpp'>*absidecibelbasicpp*</a> (compulsory)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#vertical-bin-mapping-(tilt-correction)-of-adcp-data-in-beam-coordinates---adcpbinmappingpp'>*adcpbinmappingpp*</a> (compulsory)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#coordinate-transformation-from-enu-to-beam-of-nortek-adcp-velocity-data---adcpnortekvelocityenu2beampp'>*adcpnortekvelocityenu2beampp*</a> (compulsory)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#coordinate-transformation-from-beam-to-enu-of-nortek-adcp-velocity-data---adcpnortekvelocitybeam2enupp'>*adcpnortekvelocitybeam2enupp*</a> (compulsory)</li></ol>
 
 ## Data time start redefinition - timeStartPP ##
 
@@ -22,32 +40,32 @@ The local time zone information associated to the data set is retrieved from the
 % This file specifies default time offset values as used by the timeOffsetPP
 % function. Each line is of the format:
 %
-%   timezone, offset
+%   timezone = offset
 %
 % where timezone is the time zone code, and offset is the value to be used to
 % convert from that time zone to UTC/GMT, in hours.
 
-UTC,      0.0
-GMT,      0.0
-UTC/GMT,  0.0
+UTC     = 0.0
+GMT     = 0.0
+UTC/GMT = 0.0
 
-WST,     -8.0
-AWST,    -8.0
-WDT,     -9.0
-AWDT,    -9.0
+WST     =-8.0
+AWST    =-8.0
+WDT     =-9.0
+AWDT    =-9.0
 
-CST,     -9.5
-ACST,    -9.5
-CDT,     -10.5
-ACDT,    -10.5
+CST     =-9.5
+ACST    =-9.5
+CDT     =-10.5
+ACDT    =-10.5
 
-EST,     -10.0
-AEST,    -10.0
-EDT,     -11.0
-AEDT,    -11.0
+EST     =-10.0
+AEST    =-10.0
+EDT     =-11.0
+AEDT    =-11.0
 
-NZST,    -12.0
-NZDT,    -13.0
+NZST    =-12.0
+NZDT    =-13.0
 ```
 
 timeOffsetPP also supports any timezone with the following notation : UTC+4, UTC-10, etc...
@@ -55,7 +73,7 @@ timeOffsetPP also supports any timezone with the following notation : UTC+4, UTC
 In addition, do not forget to document the global attribute local\_time\_zone (= +10 for EST timezone for example) so that users easily know which offset to apply to be back in local time. Actually if your data is in local time and consistent with the local time where the instrument is deployed, then you can even use the deployment database field TimeZone in the table DeploymentData to automatically document this attribute in your global\_atributes.txt configuration file :
 
 ```
-N, local_time_zone     		= [mat (-1)*str2double(readProperty('[ddb TimeZone]', ['Preprocessing' filesep 'timeOffsetPP.txt'], ','))]
+N, local_time_zone     		= [mat (-1)*str2double(readProperty('[ddb TimeZone]', ['Preprocessing' filesep 'timeOffsetPP.txt']))]
 ```
 
 
@@ -112,11 +130,11 @@ A pressureRelPP.txt configuration file allows the user to define default offset 
 %
 % Each line is of the format:
 %
-%   source, offset
+%   source = offset
 %
 
-default,									-10.1325
-RBR,										-10.2
+default = -10.1325
+mySpecificInstrument = -10.13
 ```
 
 Here, the default value -10.1325 is the actual value applied by Seabird on all their pressure sensor before outputting data in ASCII file format (.cnv).
@@ -176,15 +194,7 @@ exclude,       ADCP
 
 salinityPP adds a salinity variable to the given data sets, if they contain conductivity, temperature and pressure/depth variables.
 
-This function uses the [Gibbs-SeaWater toolbox (TEOS-10)](http://www.teos-10.org/) to derive salinity data from conductivity, temperature and pressure. It adds the salinity data as a new variable in the data sets. Data sets which do not contain conductivity, temperature and pressure/depth variables or which already contain a salinity variable are left unmodified.
-
-## Correction for magnetic declination - magneticDeclinationPP ##
-
-magneticDeclinationPP computes a theoretical magnetic declination, for any data set relying on a magnetic compass, using NOAA's [Geomag](http://www.ngdc.noaa.gov/geomag/models.shtml) v7.0 software and the [IGRF11](http://www.ngdc.noaa.gov/IAGA/vmod/igrf.html) model. The actual location of the mooring, the instrument nominal depth (if deeper than 1000m, 1000m depth is considereed instead) and the date in the middle of the time\_coverage\_start and time\_coverage\_end of the dataset (it is assumed that the declination variation which occurs during the deployment time period is negligeable compared to the angular resolution of the data) are considered as inputs for Geomag. This computed magnetic declination is documented in a global attribute and a correction from it is applied to any data relying on a magnetic compass when it still refers to magnetic North so that it finally refers to true North.
-
-## vertical bin mapping of ADCP data - binMappingVelocityPP ##
-
-binMappingVelocityPP performs a vertical bin-mapping on any ADCP variable that is a function of DIST\_ALONG\_BEAM so that it becomes a function of HEIGHT\_ABOVE\_SENSOR. Tilt information is computed from pitch and roll measurements and used to map bins along the beams towards vertical bins (case when tilt is 0). When more than one bin is mapped to the same bin then the mean is computed over those bins.
+This function uses the [Gibbs-SeaWater toolbox (TEOS-10)](http://www.teos-10.org/) to derive salinity data from conductivity, temperature and pressure/depth. It adds the salinity data as a new variable in the data sets. Data sets which do not contain conductivity, temperature and pressure/depth variables or which already contain a salinity variable are left unmodified.
 
 ## Assess CTD cast surface soak - soakStatusPP ##
 
@@ -210,6 +220,18 @@ The following default minimum and optimal soak time values for each parameter ca
 ## CTD cast vertical binning - CTDDepthBinPP ##
 
 CTDDepthBinPP averages the data which lies on vertical bins of size 1m (default value configurable via the CTDDepthBinPP.txt file). Only data with previous surface soak diagnostic variables of values >= 1 and SBE flag 'good' are considered during the averaging process. Diagnostic variables are also binned by considering the worst value in the bin.
+
+## Rinko Dissolved Oxygen conversion from analog to SI units - rinkoDoPP ##
+
+This routine adds disolved oxygen variables DOXS, DOXY_TEMP and DOX1 to the given dataset if they contain pressure/depth information and analog voltages from Rinko temperature and DO sensors. It uses the [RINKO III Correction method](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/Instruments/Rinko/RINKO3_correction_formulae.pdf) on Temperature and Pressure with instrument and calibration coefficients as well as atmospheric pressure at the time of calibration. These instrument and coefficients calibaration should be documented in rinkoDoPP.txt.
+
+## Aquatracka parameters conversion from analog to SI units - aquatrackaPP ##
+
+This routine transforms Aquatracka analog output into SI units for the following parameters CHLF, TURBF, CHR and CHC. It uses the following formula:
+
+```PARAM = scale_factor*10^(PARAM_analog) + offset```
+
+Variables ```scale_factor``` and ```offset``` are taken from calibration sheets and should be documented in aquatrackaPP.txt.
 
 ## Variable transformation - transformPP ##
 
@@ -237,3 +259,59 @@ The following variable transformation is available in the toolbox:
 sbe43OxygenTransform is an implementation of SBE43 oxygen voltage to concentration data transformation, specified in [Seabird Application Note 64](http://www.seabird.com/application_notes/AN64.htm):
 
 In order to derive oxygen, the provided data set must contain TEMP, PRES and PSAL variables.
+
+## Correction for magnetic declination - magneticDeclinationPP ##
+
+magneticDeclinationPP computes a theoretical magnetic declination, for any data set relying on a magnetic compass, using NOAA's [Geomag](http://www.ngdc.noaa.gov/geomag/models.shtml) v7.0 software and the [IGRF12](http://www.ngdc.noaa.gov/IAGA/vmod/igrf.html) model. A different version of IGRF can be used if the relevant .COF file is in Geomag directory and the geomag.txt entry 'model' is documented properly. The actual location of the mooring, the instrument nominal depth (if deeper than 1000m, 1000m depth is considereed instead) and the date in the middle of the time\_coverage\_start and time\_coverage\_end of the dataset (it is assumed that the declination variation which occurs during the deployment time period is negligeable compared to the angular resolution of the data) are given as inputs for Geomag when using a deployment database. When not using any deployment database, a window prompts the user for this information. This computed magnetic declination is documented in a global attribute and a correction from it is applied to any data relying on a magnetic compass when it still refers to magnetic North so that it finally refers to true North.
+
+## Basic acoustic backscatter intensity calculation - absiDecibelBasicPP ##
+
+This routine derives acoustic backscatter intensity values in dB from values in counts by multiplying by a coeficient that can be set in absiDecibelBasicPP.txt (default value is 0.45).
+
+See this [discussion](http://www.nortek-as.com/en/knowledge-center/forum/velocimeters/577870840) on Nortek's forum and this [document](http://www.nortek-as.com/lib/technical-notes/seditments).
+
+## vertical bin mapping (tilt correction) of ADCP data in beam coordinates - adcpBinMappingPP ##
+
+This routine performs a vertical bin-mapping (tilt correction) on any supported RDI or Nortek adcp (except Signature) variable expressed in beams coordinates and which is function of DIST_ALONG_BEAMS into a HEIGHT_ABOVE_SENSOR dimension if the velocity data found in this dataset is already a function of HEIGHT_ABOVE_SENSOR or if there is some velocity data in beam coordinates.
+
+For every beam, each bin has its vertical height above sensor inferred from the tilt information. Data values are then interpolated at the nominal vertical bin heights (which is when tilt is 0).
+
+![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/bin-mapping.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/bin-mapping.png)
+
+For RDI 4 beams ADCPs it is assumed that the beams are in a convex configuration such as beam 1 and 2 (respectively 3 and 4) are aligned on the pitch (respectively roll) axis. For an upward looking ADCP, when pitch is positive beam 3 is closer to the surface while beam 4 gets further away. When roll is positive beam 2 is closer to the surface while beam 1 gets further away.
+
+![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/RDI_ADCP_beams.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/RDI_ADCP_beams.png)
+
+Pitch impact on beams 3 and 4:
+![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/RDI_pitch.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/RDI_pitch.png)
+Pitch corrected:
+![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/RDI_pitch_bin-mapped.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/RDI_pitch_bin-mapped.png)
+
+Roll impact on beams 1 and 2:
+![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/RDI_roll.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/RDI_roll.png)
+Roll corrected:
+![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/RDI_roll_bin-mapped.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/RDI_roll_bin-mapped.png)
+
+Nortek 3 beams ADCPs:
+It is assumed that the beams are in a convex configuration such as beam 1 and the centre of the ADCP are aligned on the roll axis. Beams 2 and 3 are symetrical against the roll axis. Each beam is 120deg apart from each other. For an upward looking ADCP, when pitch is positive beam 1 is closer to the surface while beams 2 and 3 get further away. When roll is positive beam 3 is closer to the surface while beam 2 gets further away.
+
+![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/Nortek_AWAC_beams.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/Nortek_AWAC_beams.png)
+
+Pitch and roll impact on all beams:
+![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/Nortek.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/Nortek.png)
+Pitch and roll corrected:
+![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/Nortek_bin-mapped.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/Nortek_bin-mapped.png)
+
+In combination with [[dcpNortekVelocityEnu2BeamPP|PPRoutines#coordinate-transformation-from-enu-to-beam-of-nortek-adcp-velocity-data---adcpnortekvelocityenu2beampp]] and [[adcpNortekVelocityBeam2EnuPP|PPRoutines#coordinate-transformation-from-beam-to-enu-of-nortek-adcp-velocity-data---adcpnortekvelocitybeam2enupp]], it is possible to perform bin-mapping on Nortek velocity data comparatively as with Nortek Storm software:
+
+![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/bin-mapping_comparison-UCUR.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/bin-mapping_comparison-UCUR.png)
+
+![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/bin-mapping_comparison-VCUR.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/bin-mapping_comparison-VCUR.png)
+
+## Coordinate transformation from ENU to Beam of Nortek ADCP velocity data - adcpNortekVelocityEnu2BeamPP ##
+
+This routine transforms Nortek velocity data (except for Signature ADCPs) expressed in Easting Northing Up (ENU) coordinates to Beam coordinates. Parameters VEL1, VEL2 and VEL3 are added to the FV01 dataset. Following [Nortek's documentation on coordinate transforms](http://www.nortek-as.com/lib/forum-attachments/coordinate-transformation/view), we remove the ADCP attitude information (upward/downward looking, heading, pitch and roll) and then apply the provided XYZ to Beam matrix transformation.
+
+## Coordinate transformation from Beam to ENU of Nortek ADCP velocity data - adcpNortekVelocityBeam2EnuPP ##
+
+This routine transforms Nortek velocity data (except for Signature ADCPs) expressed in Beam coordinates to Easting Northing Up (ENU) coordinates. Parameters UCUR, VCUR and WCUR are updated in the FV01 dataset. Following [Nortek's documentation on coordinate transforms](http://www.nortek-as.com/lib/forum-attachments/coordinate-transformation/view), we apply the provided Beam to XYZ matrix transformation to which we add the ADCP attitude information (upward/downward looking, heading, pitch and roll).

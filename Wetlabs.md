@@ -36,6 +36,7 @@ The '.dat' data file format, i.e. raw data which has been processed by the WQM H
   * `CHLa(Counts)`        (integer fluorescence in raw counts)
   * `NTU`                 (floating point turbidity, NTU)
   * `NTU(NTU)`            (floating point turbidity, NTU)
+  * `Turbidity(NTU)`      (floating point turbidity, NTU)
   * `rho`                 (floating point density, kg/metre^3)
   * `PAR(umol_phtn/m2/s)` (floating point photosynthetically active radiation, micromole of photon/m2/s)
 

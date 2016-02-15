@@ -10,16 +10,18 @@ Before starting the toolbox, keep in mind that you will need to [[configure|Tool
 
 ### Interactive execution ###
 
-  * The standalone version of the toolbox is started by double clicking on the relevant `.bat` or `.sh` file depending on your operating system. These files are preferred to the `.exe` or `.bin` since they will keep the console open at the end of any crash so that you can read any error message.
+  * The standalone version of the toolbox is started by running the relevant `.bat` or `.sh` file depending on your operating system. These files are preferred to the `.exe` or `.bin` since they will keep the console open at the end of any crash so that you can read any error message.
+    * On Windows you can just double click on the relevant `.bat` file. 
+    * On Linux you need to run `./imosToolbox.sh $MCR` in a terminal where `$MCR` is your Matlab Component Runtime root directory (e.g. `/home/ggalibert/Matlab/MATLAB_Compiler_Runtime/v80/`).
 
-  * If you are using the toolbox within Matlab, the toolbox is started via the `imosToolbox` function:
+  * If you are using the toolbox within Matlab, the toolbox is started via the `imosToolbox` function when positioned in the toolbox root directory:
 ```
 >> imosToolbox
 ```
 
 ### Automated/Batch execution ###
 
-The toolbox can be executed in a fully automated manner, by passing some arguments to the `imosToolbox` function. A deployment database must be present in order to run the toolbox automatically. When you pass the string `'auto'` to the `imosToolbox` function, the toolbox will import all of the files specified in the deployment database, using the field trip and data directory specified in `toolboxProperties.txt` for its current mode (profile or timeSeries), run the data sets through the default set of pre-processing and QC routines, and export the data sets as NetCDF to the default export directory :
+The toolbox can be executed in a fully automated manner, by passing some arguments to the `imosToolbox` function. A deployment database must be present in order to run the toolbox automatically. When you pass the string `'auto'` to the `imosToolbox` function, the toolbox will import all of the files specified in the deployment database, using the field trip and data directory last specified in `toolboxProperties.txt` for its current mode (profile or timeSeries), run the data sets through the last chosen set of pre-processing and QC routines, and export the data sets as NetCDF to the last specified export directory :
 
   * For example using the standalone Windows 32bit version, you can use the `imosToolboxBatch_Win32.bat` file which contains the default following code :
 ```
@@ -38,7 +40,7 @@ Alternatively, you can specify the field trip, data directory, pre-processing ro
   * For example using the standalone Windows 32bit version, edit the `imosToolboxBatch_Win32.bat` file so that it includes something like :
 
 ```
-imosToolbox_Win32.exe auto "4788" "C:\Raw Data\4788\" "{'depthPP' 'salinityPP' 'magneticDeclinationPP'}" "{'imosImpossibleDateQC' 'imosImpossibleLocationSetQC' 'imosInOutWaterQC' 'imosGlobalRangeQC' 'imosImpossibleDepthQC' 'imosSalinityFromPTQC' 'imosSideLobeVelocitySetQC' 'imosTiltVelocitySetQC' 'imosHorizontalVelocitySetQC' 'imosVerticalVelocityQC' 'imosCorrMagVelocitySetQC' 'imosHistoricalManualSetQC'}" "C:\NetCDF\4788\"
+imosToolbox_Win32.exe auto "4788" "C:\Raw Data\4788\" "{'depthPP' 'salinityPP' 'magneticDeclinationPP' 'absiDecibelBasicPP' 'adcpNortekVelocityEnu2BeamPP' 'adcpBinMappingPP' 'adcpNortekVelocityBeam2EnuPP'}" "{'imosImpossibleDateQC' 'imosImpossibleLocationSetQC' 'imosInOutWaterQC' 'imosGlobalRangeQC' 'imosImpossibleDepthQC' 'imosSalinityFromPTQC' 'imosSideLobeVelocitySetQC' 'imosTiltVelocitySetQC' 'imosHorizontalVelocitySetQC' 'imosVerticalVelocityQC' 'imosCorrMagVelocitySetQC' 'imosHistoricalManualSetQC'}" "C:\NetCDF\4788\"
 pause
 ```
 
@@ -47,7 +49,7 @@ You can add as many lines in this `imosToolboxBatch_Win32.bat` file as mooring d
   * Using the source code within MATLAB just type as follow :
 
 ```
->> imosToolbox auto '4788' 'C:\Raw Data\4788\' {'depthPP' 'salinityPP' 'magneticDeclinationPP'} {'imosImpossibleDateQC' 'imosImpossibleLocationSetQC' 'imosInOutWaterQC' 'imosGlobalRangeQC' 'imosImpossibleDepthQC' 'imosSalinityFromPTQC' 'imosSideLobeVelocitySetQC' 'imosTiltVelocitySetQC' 'imosHorizontalVelocitySetQC' 'imosVerticalVelocityQC' 'imosCorrMagVelocitySetQC' 'imosHistoricalManualSetQC'} 'C:\NetCDF\4788\'
+>> imosToolbox auto '4788' 'C:\Raw Data\4788\' {'depthPP' 'salinityPP' 'magneticDeclinationPP' 'absiDecibelBasicPP' 'adcpNortekVelocityEnu2BeamPP' 'adcpBinMappingPP' 'adcpNortekVelocityBeam2EnuPP'} {'imosImpossibleDateQC' 'imosImpossibleLocationSetQC' 'imosInOutWaterQC' 'imosGlobalRangeQC' 'imosImpossibleDepthQC' 'imosSalinityFromPTQC' 'imosSideLobeVelocitySetQC' 'imosTiltVelocitySetQC' 'imosHorizontalVelocitySetQC' 'imosVerticalVelocityQC' 'imosCorrMagVelocitySetQC' 'imosHistoricalManualSetQC'} 'C:\NetCDF\4788\'
 ```
 
 If no pre-processing or quality control routine should be performed then provide an empty cell array `{}`.
@@ -105,6 +107,12 @@ After import, you may be presented with a dialog allowing you to choose from a l
 
 ![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_preprocess.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_preprocess.png)
 
+A set of routines is already selected by default in the right list. Some can be added/removed from/to the left list. Finally, their order matters and they can be re-arranged as desired. To reset the list of pre-processing routines to a default list, just hit the 'Default set' button. The default list of routines is stored in the toolboxProperties.txt file. 
+
+Some of these PP routines can be parameterised by modifying their associated parameter .txt file either manually (open the parameter file with a text editor) or for some directly via the GUI by clicking on the 'Configure routine' button. Below is an example on how to modify the depthPP.txt parameter file via the GUI:
+
+![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_configureDepthPpDialog.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_configureDepthPpDialog.png)
+
 ## Viewing data ##
 
 When the data has been imported, you will be presented with the main window, which allows you to view the sample data, data set by data set. You can use zoom in zoom out and pan functions. With the panel at the bottom left you can choose to omit parameters. Below is the TimSeries view which is the default view in timeSeris mode :
@@ -115,6 +123,10 @@ Use the drop down menu at the top left window to select the data set to view.
 
 ![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_list_datasets.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_list_datasets.png)
 
+You can use MATLAB's data cursor feature to click and display data values at any spot on a plot. A data cursor can be panned and displays the time and data value where you clicked on a graph as well as the data values at the same time for any other graph plotted on the main window:
+
+![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_main_window_data_cursor.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_main_window_data_cursor.png)
+
 You can tune the colorbar colormap and color range settings by right-clicking on the colorbar and using the context menu. Each family of parameters has it own context menu with different default settings:
 
 ![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_colorbar_colormap.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_colorbar_colormap.png)
@@ -123,17 +135,13 @@ You can tune the colorbar colormap and color range settings by right-clicking on
 
 ![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_colorbar_ranges_dialog.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_colorbar_ranges_dialog.png)
 
-If one of the displayed parameter has 2 dimensions (like UCUR) then after you ran the QC procedures you can left-click anywhere on the 2D plot so that it will generate in a new window a cross section plot over the 2nd dimension at the TIME value you clicked:
+If one of the displayed parameter has 2 dimensions (like UCUR) then you can left-click anywhere on the 2D plot so that it will generate in a new window a cross section plot over the 2nd dimension at the TIME value you clicked:
 
 ![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/2DVarSectionPlot.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/2DVarSectionPlot.png)
 
 If your data set has a depth dimension or variable, you can view the data as a depth profile, by selecting 'DepthProfile' (default view in profile mode) from the graph list at the top right of the window:
 
 ![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_depth_profile.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_depth_profile.png)
-
-Similarly, for data with latitude/longitude variables, you can view the data as transects:
-
-![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_transect.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_transect.png)
 
 ## Metadata ##
 
@@ -149,23 +157,27 @@ This is possible for global attributes as well as any variable attribute by usin
 
 ### Semi-automated ###
 
-By clicking on the 'QC data' button, you can choose to run the data through a set of automatic QC filters, which will automatically flag the data sets. Some of these QC tests can be parameterised by modifying their associated parameter .txt file either manually (open the parameter file with a text editor) or for some directly via the GUI by clicking on the 'Configure' button. Below is n example on how to modify the imosImpossibleDepthSetQC.txt parameter file via the GUI:
+By clicking on the 'QC data' button, you can choose to run the data through a set of automatic QC filters, which will automatically flag the data sets. 
+
+![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_qc_dialog.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_qc_dialog.png)
+
+To reset the list of pre-processing routines to a default list, just hit the 'Default set' button. The default list of routines is stored in the toolboxProperties.txt file.
+
+Some of these QC tests can be parameterised by modifying their associated parameter .txt file either manually (open the parameter file with a text editor) or for some directly via the GUI by clicking on the 'Configure routine' button. Below is an example on how to modify the imosImpossibleDepthSetQC.txt parameter file via the GUI:
 
 ![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_configureImpossibleDepthQcDialog.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_configureImpossibleDepthQcDialog.png)
 
 Then the data plotted is the one that has been potentially modified by any pre-processing routine (unlike the data plotted when clicking on the 'Raw data' button) and the QC flags will be overlaid on the graphs:
 
-![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_qc_dialog.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_qc_dialog.png)
+![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_main_window_QC.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_main_window_QC.png)
 
 You can see that a few data points have been flagged.
-
-![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_main_window_QC.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_main_window_QC.png)
 
 You can display the actual label associated with the overlaying color of the flag by right-clicking on it.
 
 ![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_main_window_QC_labels.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_main_window_QC_labels.png)
 
-By clicking on the 'QC stats' button, you can access the details of each QC procedure result on each parameter data set per dataset:
+By clicking on the 'QC stats' button, you can access the details of each QC procedure result on each parameter dataset per dataset:
 
 ![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_main_window_QC_stats.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_main_window_QC_stats.png)
 
@@ -199,7 +211,7 @@ The flags for each set of points are recorded for each dataset in a .mqc file cr
 
 ## Menu features ##
 
-The menu panel can give you access to this google wiki page to look for help:
+The menu panel can send you to this wiki for help:
 
 ![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_menu_help.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_menu_help.png)
 
@@ -219,7 +231,7 @@ useful to monitor instruments measurements against each others:
 
 ## Export ##
 
-Ay any time, you can click the 'Export NetCDF' button to export the data sets to IMOS compliant NetCDF files. You can choose to omit specific variables, and to export non QC'd data, QC'd data or both:
+At any time, you can click the 'Export NetCDF' button to export the data sets to IMOS compliant NetCDF files. You can choose to omit specific variables, and to export non QC'd data, QC'd data or both:
 
 ![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_export.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_export.png)
 

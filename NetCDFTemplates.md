@@ -17,9 +17,10 @@ NetCDF metadata attributes are automatically populated from a set of template fi
 |`nominal_depth_attributes.txt`|NOMINAL\_DEPTH scalar variable attributes|
 |`dist_along_beams_attributes.txt`|DIST\_ALONG\_BEAMS coordinate variable attributes|
 |`height_above_sensor_attributes.txt`|HEIGHT\_ABOVE\_SENSOR coordinate variable attributes|
-|`instance_attributes.txt`|INSTANCE coordinate variable attributes|
-|`maxz_attributes.txt`|MAXZ coordinate variable attributes|
-|`direction_attributes.txt`|DIRECTION coordinate variable attributes|
+|`profile_attributes.txt`|PROFILE scalar variable attributes|
+|`timeseries_attributes.txt`|TIMESERIES scalar variable attributes|
+|`trajectory_attributes.txt`|TRAJECTORY scalar variable attributes|
+|`direction_attributes.txt`|DIRECTION variable attributes|
 |`spct_attributes.txt`|SPCT variable attributes|
 |`qc_coord_attributes.txt`|Quality control attributes for coordinate variables|
 |`qc_attributes.txt`|Quality control attributes|
@@ -112,7 +113,7 @@ the attribute value will be the value of the matlab statment:
 
 ## Combinations ##
 
-You can combine each method of defining values, as shown in the following examples. Version 1.0 of the toolbox imposes a few restrictions upon the use of tokens; these restrictions are not present in version 1.5 and above:
+You can combine each method of defining values, as shown in the following examples:
   * Tokens may not be repeated
   * Tokens may not contain other tokens
 
@@ -120,16 +121,16 @@ You can combine each method of defining values, as shown in the following exampl
 ```
 qc_param_name = [mat sample_data.variables{k}.name]_QC
 ```
-  1. 
+  2. 
 ```
 author = [ddb PersonnelDownload Personnel StaffID FirstName] \
          [ddb PersonnelDownload Personnel StaffID LastName]
 ```
-  1. 
+  3. 
 ```
 title = [mat sample_data.field_trip_id]: [ddb Site Sites ResearchActivity]
 ```
-  1. 
+  4. 
 ```
 platform = [mat ['Platform ' '[ddb Site]']]
 ```

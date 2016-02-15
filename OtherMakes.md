@@ -4,6 +4,63 @@
 
 This page lists the rest of the instrument Makes and Models which are supported by the toolbox, and the data formats required for each of them. If you have some data from an unsupported instrument or format, [submit an issue](https://github.com/aodn/imos-toolbox/issues) with details and files examples, and I'll look into adding support for this new instrument/format.
 
+## JFE Infinity logger model ACLW2-USB ##
+
+The toolbox is able to parse a .csv ASCII file from a JFE Infinity logger model ACLW2-USB. The file looks like:
+```
+//Infinity SDlogger
+//Ver1.57
+[Head]
+SondeName=ACLW-USB
+SondeNo=0341
+SensorType=T0K0U3B0
+Channel=4
+DelayTime=0
+PreHeat=10000
+MeasMode=0
+BurstTime=1
+BurstCnt=1
+Interval=1000
+WiperInterval=0
+SampleCnt=168       
+StartTime=2016/01/12 04:19:00
+EndTime=2016/01/12 04:21:47
+CHLA=0
+CHLB=1
+CoefDate=2015/08/24
+Ch1=-6.844049e+00,+1.098076e-03,-9.044546e-09,+1.195099e-13,+0.000000e+00,+0.000000e+00,+0.000000e+00,+0.000000e+00,
+Ch2=-5.783819e+00,+8.066693e-03,+0.000000e+00,+0.000000e+00,+0.000000e+00,+0.000000e+00,+0.000000e+00,+0.000000e+00,
+Ch3=-8.747382e+00,+1.326119e-02,+8.063878e-08,-9.240077e-14,+0.000000e+00,+0.000000e+00,+0.000000e+00,+0.000000e+00,
+Ch4=0.000000000e00,1.152000000e-04,0.000000000e00,0.000000000e00,0.000000000e00,0.000000000e00,0.000000000e00,0.000000000e00,
+BuzzerEN=0
+BuzzerInterval=1
+COMMENT=eyer
+SensorType2=03020202
+BuzzerNumber=3
+[Item]
+Date,Temp.[deg C],Chl-Flu.[ppb],Chl-a[ug/l],Turb. -M[FTU],Batt.[V],
+2016/01/12 04:19:00,23.418,18.75,18.75,0.45,3.27,
+2016/01/12 04:19:01,23.418,18.72,18.72,0.48,3.27,
+2016/01/12 04:19:02,23.419,18.73,18.73,0.48,3.27,
+2016/01/12 04:19:03,23.420,18.71,18.71,0.47,3.27,
+2016/01/12 04:19:04,23.420,18.71,18.71,0.48,3.27,
+2016/01/12 04:19:05,23.421,18.73,18.73,0.45,3.27,
+2016/01/12 04:19:06,23.422,18.72,18.72,0.47,3.27,
+2016/01/12 04:19:07,23.422,18.71,18.71,0.48,3.27,
+2016/01/12 04:19:08,23.423,18.73,18.73,0.47,3.27,
+2016/01/12 04:19:09,23.423,18.69,18.69,0.45,3.27,
+2016/01/12 04:19:10,23.424,18.71,18.71,0.45,3.27,
+2016/01/12 04:19:11,23.425,18.72,18.72,0.47,3.27,
+```
+
+All of the entries in the header starting from [head] are read as well as the data starting from [item]. So far the following data columns are supported:
+
+  * Date
+  * Temp.[deg C]
+  * Chl-a[ug/l]
+  * Turb. -M[FTU]
+  * Batt.[V]
+
 ## VEMCO - Minilog-II-T ##
 
 The toolbox is able to read the data from a .csv file retrieved from a VEMCO Minilog-II-T Temperature Recorder using the **Vemco** parser. The supported .csv format is produced via an export option of the Vemco Logger Vue software. The parser reads specific instrument header format and converts the data. The files consist of two sections:

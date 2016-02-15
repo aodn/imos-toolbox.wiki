@@ -8,7 +8,7 @@ This page provides an overview of the steps required in order to get the IMOS To
 
 ### Requirements ###
 
-  * Windows (from XP to Seven either in 32bit or 64bit) or Linux 64bit operating system
+  * Windows (either in 32bit or 64bit) or Linux 64bit operating system
   * A relevant Matlab Component Runtime.
   * A deployment database which contains some data (have a look at the deployment database [guidelines](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/deployment_database_conventions.pdf))
   * Java JRE (1.6 or newer) to be able to query the deployment database with the toolbox.
@@ -18,9 +18,6 @@ This page provides an overview of the steps required in order to get the IMOS To
 
 In order to run the standalone version of the Toolbox, you must first install the Matlab Component Runtime (MCR). You can download the proper MCR installer [here](http://data.aodn.org.au/IMOS/public/eMII/softwares/MCRInstaller/) :
 
-  * imos-toolbox version 1.5 : MCRInstaller\_7.10
-  * imos-toolbox version 1.5.5 : MCRInstaller\_7.12
-  * imos-toolbox >= version 2.0 : MCRInstaller\_7.14
   * imos-toolbox >= version 2.3 : MCRInstaller\_8.0, choose according to your operating system.
 
 You only need to run the installer once. For Windows, it comes as a straightforward executable, for Linux you need to unzip the archive, give executable permissions to the 'install' file and then execute it with root credentials. Then simply follow the instructions. During installation, you might be warned about requiring the .NET Framework - you may safely ignore this warning.
@@ -75,12 +72,12 @@ Simply set the `toolbox.ddb` property (in `toolboxProperties.txt`) to your MS Ac
 
 The main drawback here is the amount of Java Heap memory needed by the Java Virtual Machine and one may face a `java.lang.OutOfMemoryError: Java heap space` error message. The easiest fix is to tell Java to allocate sufficient heap space memory when the Java Virtual Machine starts up and this can be done in two ways:
 
-  * In Matlab, via Preferences, in General -> Java Heap Memory and then set it to the maximum (2Gb is a minimum for AIMS database for example).
-  * Add a java.opts file in the root directory of the toolbox, that is to say next to imosToolbox.m, which includes (without the double quotes) : "-Xmx2g". This way we're telling Java to allocate 2Gb of Heap memory. Then start either Matlab or any standalone binary executable from the root directory of the toolbox. This is the preferred method for use in standalone.
+  * Add a java.opts file in the root directory of the toolbox, that is to say next to imosToolbox.m, which includes (without the double quotes) : "-Xmx2g". This way we're telling Java to allocate 2Gb of Heap memory. Then start either Matlab or any standalone binary executable from the root directory of the toolbox. This is the preferred method and only available one for use in standalone.
+  * For non standalone instalation, in Matlab, via Preferences, in General -> Java Heap Memory and then set it to the maximum (2Gb is a minimum for AIMS database for example).
 
 #### Other database ####
 
-Your deployment database architecture has to follow a [[minimum interface requirements|DeploymentDatabase#interface-requirements]] to prevent the toolbox from crashing. Then to be able to query it through the toolbox, you must put the driver (.jar file) used to connect to it in the Java directory and set the relevant `toolbox.ddb.*` properties (in `toolboxProperties.txt`) properly.
+Your deployment database architecture has to follow a [[minimum interface requirements|DeploymentDatabase#interface-requirements]] to prevent the toolbox from crashing. Then to be able to query it through the toolbox, you must put the driver (.jar file) used to connect to it in the Java directory and set the relevant `toolbox.ddb.*` properties (in `toolboxProperties.txt`) properly. Since version 2.5, postgresql-9.4-1201.jdbc4.jar is included by default since Posgresql is used by CSIRO for their deployment database.
 
 ### Startup ###
 
@@ -88,18 +85,18 @@ Start the toolbox by double clicking on the relevant executable according to you
 
   * `imosToolbox_Win32.bat`  for Windows 32bit
   * `imosToolbox_Win64.bat`  for Windows 64bit
-  * `imosToolbox_Linux64.sh` for Linux 64bit
+  * run `./imosToolbox_Linux64.sh $MCR` for Linux 64bit, where $MCR is the deployed MCR root path (e.g. /home/ggalibert/Matlab/MATLAB_Compiler_Runtime/v80/)
 
-This is basically executing the relevant `imosToolbox.exe` but then will pause in the command window after exiting the toolbox so that you can have a look at any output message.
+This is basically executing the relevant binary for your operating system but then will pause in the command window after exiting the toolbox so that you can have a look at any output message (info, warning or error).
 
 ## Source installation ##
 
-Only high level users should be interested in using the source code, for example users who would like to contribute to the development of the code. See [how to contribute to the code](https://github.com/aodn/imos-toolbox/wiki/ContributeToTheCode) part.
+Only high level users should be interested in using the source code, for example users who would like to contribute to the development of the code. Users familiar with Git may also be interested in cloning the [github repo](https://github.com/aodn/imos-toolbox), this makes contribution to the code easier and it enables them to checkout the current stable version branch and benefit from its maintainance by pulling critical fixes when necessary.
 
 ### Requirements ###
 
-  * Windows (from XP to Seven either in 32bit or 64bit) or Linux 64bit operating system
-  * Matlab (R2010b or newer)
+  * Windows (either in 32bit or 64bit) or Linux 64bit operating system
+  * Matlab (R2012b or newer)
   * A deployment database which contains some data (have a look at the deployment database [guidelines](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/deployment_database_conventions.pdf))
   * Java JRE (1.6 or newer) to be able to query the deployment database with the toolbox.
   * Microsoft Access 32bit if you use a 32bit operating system / Matlab, 64bit if you use a 64bit one (Optional, can be bypassed with UCanAccess, especially when using Linux)
@@ -108,9 +105,13 @@ Only high level users should be interested in using the source code, for example
 
 Download an archive from the [downloads](http://data.aodn.org.au/IMOS/public/eMII/softwares/imos-toolbox/) page. Most of the users should only use the last stable version : imos-toolbox-X.XX.zip. Unstable versions YY-MM-DD\_unstable\_snapshot.zip should be used for test purpose only and not in any case to deliver data to eMII. Extract the archive to a directory of your choice.
 
-Before you can use the toolbox, you must configure the matlab path and deployment database.
+Before you can use the toolbox, you must configure the deployment database. Since version 2.5 there is no need to add the toolbox directory and it sub-directories to the Matlab path. This is automatically done every time you run the toolbox for the current Matlab session. If you plan to change from one toolbox version to another, you will have to restart Matlab though.
 
 ### Matlab path ###
+
+Since version 2.5 there is no need to add the toolbox directory and it sub-directories to the Matlab path. This is automatically done every time you run the toolbox for the current Matlab session. If you plan to switch from one toolbox version to another, you will have to restart Matlab though.
+
+Notes below are for information only, regarding previous versions:
 
 The toolbox root, and every subdirectory within the toolbox root must be on the matlab path. In other words, you must add the following list of directories to your matlab path, either by setting the `MATLABPATH` environment variable, or, within matlab, using the 'Set Path' dialog, which is accessed via 'File'->'Set Path'.
 
@@ -138,15 +139,13 @@ Be carefull not to keep links to several different toolbox versions in your Matl
 
 As with a standalone installation, you must [[configure your database|ToolboxInstallation#configure-deployment-database]].
 
-Since version 2.3, it is not necessary to edit your Matlab `classpath.txt`. Any jar file in the Java directory and sub-directories is dynamically added to the matlab classpath whether the application is standalone or within matlab.
-
 ### Startup ###
 
-You should now be able to start Matlab and run the toolbox from any directory within Matlab and not necessarily the top level hierarchy of where the imosToolbox.m is, as long as the toolbox has been properly configured in the Matlab Path :
+You should now be able to start Matlab and run the toolbox from its root directory :
 ```
 >> imosToolbox
 ```
 
-This doesn't work for standalone though.
+You could run it from any directory within Matlab as long as the toolbox's root directory has been added to the Matlab Path. This doesn't work for standalone though.
 
 See the [[overview|UsingTheToolboxOverview]] on using the toolbox to get started.

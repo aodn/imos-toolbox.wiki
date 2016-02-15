@@ -24,9 +24,9 @@ Prior to submit a snapshot or official release, the different standalone binarie
 
   * Windows Seven 32bit with Matlab R2012b 32bit
   * Windows Seven 64bit with Matlab R2012b 64bit
-  * Linux Ubuntu 12.04 64bit with Matlab R2012b 64bit
+  * Linux Ubuntu 14.04 64bit with Matlab R2012b 64bit
 
-My native operating system is the Ubuntu 12.04. I run the others in VMs with Virtualbox.
+My native operating system is the Ubuntu 14.04. I run the others in VMs with Virtualbox.
 
 The binary is created when executing buildBinaries.bat or buildBinaries.sh which runs a Python buidBinaries.py script:
 
@@ -42,10 +42,10 @@ import shutil
 # Exports the IMOS Toolbox from SVN and
 #
 #   - Runs Util/imosCompile.m to create a ddb.jar and imosToolbox executables
-#
+# 
 # Both of these files are copied to the relevant directory and commited to SVN.
 #
-# python, svn (SlikSvn), javac, ant and matlab must be on PATH
+# python, git, javac, ant and matlab must be on PATH
 # JAVA_HOME must be set
 #
 
@@ -53,7 +53,9 @@ lt = time.localtime()
 
 project = 'imos-toolbox'
 
-url        = 'http://%s.googlecode.com/svn/trunk' % project
+version    = '2.5'
+
+url        = 'https://github.com/aodn/%s.git' % project
 exportDir  = 'export'
 
 compilerLog = '.\%s\log.txt' % exportDir
@@ -62,13 +64,13 @@ compilerLog = '.\%s\log.txt' % exportDir
 # export from SVN
 #
 print('\n--exporting tree from %s to %s' % (url, exportDir))
-os.system('svn export %s %s' % (url, exportDir))
+os.system('git clone %s %s' % (url, exportDir))
+os.system('cd %s && git checkout %s' % (exportDir, version))
 
 #
-# remove Tests and snapshot directories
+# remove snapshot directory
 #
-print('\n--removing Tests and snapshot')
-shutil.rmtree('%s/Tests' % exportDir)
+print('\n--removing snapshot')
 shutil.rmtree('%s/snapshot' % exportDir)
 
 #
@@ -89,7 +91,7 @@ matlabOpts = '-nodisplay -nojvm -wait -logfile "%s"' % compilerLog
 matlabCmd = "addpath('Util'); try, imosCompile(); exit(); catch e, disp(e.message); end;"
 os.system('cd %s && matlab %s -r "%s"' % (exportDir, matlabOpts, matlabCmd))
 
-print('\n--removing local SVN tree')
+print('\n--removing local git tree')
 shutil.rmtree('%s' % exportDir)
 ```
 
@@ -99,7 +101,7 @@ Finally the newly created binary has to be commited in SVN.
 
 A snapshot can be created after all binaries have been updated and commited to SVN. It is created by executing snapshot.bat or snapshot.sh which runs snapshot.py script.
 
-The snapshot.py python script exports the SVN trunk, creates the snapshot, and finally calls scp to upload it to the [IMOS/public/eMII/softwares/imos-toolbox](http://data.aodn.org.au/IMOS/public/eMII/softwares/imos-toolbox/) directory on 5-nsp-mel.
+The snapshot.py python script exports the SVN trunk, creates the snapshot, and finally calls scp to upload it to the [IMOS/public/eMII/softwares/imos-toolbox](http://data.aodn.org.au/IMOS/public/eMII/softwares/imos-toolbox/) directory on 10-nsp-mel.
 
 ```
 #!/usr/bin/python
@@ -129,7 +131,7 @@ project = 'imos-toolbox'
 def submit(archive):
 
   user     = 'ggalibert'
-  server   = '5-nsp-mel.emii.org.au'
+  server   = '10-nsp-mel.emii.org.au'
   dir      = '/mnt/imos-t4/IMOS/public/eMII/softwares/imos-toolbox'
   http_url = 'http://data.aodn.org.au/IMOS/public/eMII/softwares/imos-toolbox/'
 
@@ -138,23 +140,22 @@ def submit(archive):
   
   os.system(cmd)
 
-url        = 'http://%s.googlecode.com/svn/trunk' % project
+url        = 'https://github.com/aodn/%s.git' % project
 exportDir  = 'export'
 stdArchive = '%04i-%02i-%02i_unstable_snapshot.zip' % (lt[0], lt[1], lt[2])
 
 compilerLog = './%s/log.txt' % exportDir
 
 #
-# export from SVN
+# export from git
 #
 print('\n--exporting tree from %s to %s' % (url, exportDir))
-os.system('svn export %s %s' % (url, exportDir))
+os.system('git clone %s %s' % (url, exportDir))
 
 #
-# remove Tests and snapshot directories
+# remove snapshot directory
 #
-print('\n--removing Tests and snapshot')
-shutil.rmtree('%s/Tests' % exportDir)
+print('\n--removing snapshot')
 shutil.rmtree('%s/snapshot' % exportDir)
 
 #
@@ -172,7 +173,7 @@ try:
 except:
   print('\n--Snapshot upload error. Check script, fix and then delete previous files before running new snapshot')
 
-print('\n--removing local SVN tree and archives')
+print('\n--removing local git tree and archives')
 shutil.rmtree('%s' % exportDir)
 os.remove(stdArchive)
 ```
@@ -207,7 +208,7 @@ project = 'imos-toolbox'
 def submit(archive):
 
   user     = 'ggalibert'
-  server   = '5-nsp-mel.emii.org.au'
+  server   = '10-nsp-mel.emii.org.au'
   dir      = '/mnt/imos-t4/IMOS/public/eMII/softwares/imos-toolbox'
   http_url = 'http://data.aodn.org.au/IMOS/public/eMII/softwares/imos-toolbox/'
 
@@ -216,9 +217,9 @@ def submit(archive):
   
   os.system(cmd)
 
-version    = '2.4'
+version    = '2.5'
   
-url        = 'http://%s.googlecode.com/svn/trunk' % project
+url        = 'https://github.com/aodn/%s.git' % project
 exportDir  = 'export'
 stdArchive = 'imos-toolbox-%s.zip' % version
 
@@ -228,13 +229,13 @@ compilerLog = './%s/log.txt' % exportDir
 # export from SVN
 #
 print('\n--exporting tree from %s to %s' % (url, exportDir))
-os.system('svn export %s %s' % (url, exportDir))
+os.system('git clone %s %s' % (url, exportDir))
+os.system('cd %s && git checkout %s' % (exportDir, version))
 
 #
-# remove Tests and snapshot directories
+# remove snapshot directory
 #
-print('\n--removing Tests and snapshot')
-shutil.rmtree('%s/Tests' % exportDir)
+print('\n--removing snapshot')
 shutil.rmtree('%s/snapshot' % exportDir)
 
 #
@@ -252,7 +253,7 @@ try:
 except:
   print('\n--Snapshot upload error. Check script, fix and then delete previous files before running new snapshot')
 
-print('\n--removing local SVN tree and archives')
+print('\n--removing local git tree and archives')
 shutil.rmtree('%s' % exportDir)
 os.remove(stdArchive)
 ```
