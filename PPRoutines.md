@@ -9,7 +9,7 @@ The following routines are available in the Toolbox version 2.5:
 </li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#metadata-time-offset---timemetaoffsetpp'>timemetaoffsetpp</a> (optional)<br>
 </li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#variable-scaleoffset---variableoffsetpp'>variableoffsetpp</a> (optional)<br>
 </li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#relative-pressure-calculation---pressurerelpp'>pressurerelpp</a> (optional)<br>
-</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#depth-calculation---depthpp'>**depthpp**</a> (compulsory)<br>
+</li><li>**<a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#depth-calculation---depthpp'>depthpp</a>** (compulsory)<br>
 </li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#salinity-calculation---salinitypp'>**salinitypp**</a> (compulsory)<br>
 </li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#assess-ctd-cast-surface-soak---soakstatuspp'>soakstatuspp</a> (optional)<br>
 </li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#ctd-cast-vertical-binning---ctddepthbinpp'>ctddepthbinpp</a> (optional)<br>
@@ -276,7 +276,7 @@ This routine performs a vertical bin-mapping (tilt correction) on any supported 
 
 For every beam, each bin has its vertical height above sensor inferred from the tilt information. Data values are then interpolated at the nominal vertical bin heights (which is when tilt is 0).
 
-![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/bin-mapping.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/bin-mapping.png)
+![bin-mapping.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/bin-mapping.png)
 
 For RDI 4 beams ADCPs it is assumed that the beams are in a convex configuration such as beam 1 and 2 (respectively 3 and 4) are aligned on the pitch (respectively roll) axis. For an upward looking ADCP, when pitch is positive beam 3 is closer to the surface while beam 4 gets further away. When roll is positive beam 2 is closer to the surface while beam 1 gets further away.
 
@@ -299,13 +299,15 @@ For Nortek 3 beams ADCPs, it is assumed that the beams are in a convex configura
 Pitch and roll impact on all beams:
 [![Nortek.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/Nortek.png)](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/Nortek.png)
 Pitch and roll corrected:
-[![Nortek_bin-mapped.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/Nortek_bin-mapped.png)](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/Nortek.png)
+[![Nortek_bin-mapped.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/Nortek_bin-mapped.png)](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/Nortek_bin-mapped.png)
 
 In combination with [[adcpNortekVelocityEnu2BeamPP|PPRoutines#coordinate-transformation-from-enu-to-beam-of-nortek-adcp-velocity-data---adcpnortekvelocityenu2beampp]] and [[adcpNortekVelocityBeam2EnuPP|PPRoutines#coordinate-transformation-from-beam-to-enu-of-nortek-adcp-velocity-data---adcpnortekvelocitybeam2enupp]], it is possible to perform bin-mapping on Nortek velocity data comparatively as with Nortek Storm software:
 
 [![bin-mapping_comparison-UCUR.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/bin-mapping_comparison-UCUR.png)](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/bin-mapping_comparison-UCUR.png)
 
 [![bin-mapping_comparison-VCUR.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/bin-mapping_comparison-VCUR.png)](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/bin-mapping_comparison-VCUR.png)
+
+With increasing tilts, one of the ADCP beam is looking more and more horizontally through the water. Because the range is limited, then we will have less and less chance to 3 beams available for bin-mapping on the vertical axis (see [bin-mapping](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/bin-mapping.png) above), hence we loose range on the vertical axis. The bin mapping performed by Nortek doesn't display such a behaviour and looks suspect for the furthest bins during important tilt.
 
 ## Coordinate transformation from ENU to Beam of Nortek ADCP velocity data - adcpNortekVelocityEnu2BeamPP ##
 
