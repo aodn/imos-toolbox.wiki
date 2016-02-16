@@ -288,24 +288,24 @@ Pitch corrected:
 [![RDI_pitch_bin-mapped.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/RDI_pitch_bin-mapped.png)](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/RDI_pitch_bin-mapped.png)
 
 Roll impact on beams 1 and 2:
-![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/RDI_roll.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/RDI_roll.png)
+[![RDI_roll.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/RDI_roll.png)](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/RDI_roll.png)
 Roll corrected:
-![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/RDI_roll_bin-mapped.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/RDI_roll_bin-mapped.png)
+[![RDI_roll_bin-mapped.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/RDI_roll_bin-mapped.png)](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/RDI_roll_bin-mapped.png)
 
 For Nortek 3 beams ADCPs, it is assumed that the beams are in a convex configuration such as beam 1 and the centre of the ADCP are aligned on the roll axis. Beams 2 and 3 are symetrical against the roll axis. Each beam is 120deg apart from each other. For an upward looking ADCP, when pitch is positive beam 1 is closer to the surface while beams 2 and 3 get further away. When roll is positive beam 3 is closer to the surface while beam 2 gets further away.
 
-![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/Nortek_AWAC_beams.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/Nortek_AWAC_beams.png)
+![Nortek_AWAC_beams.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/Nortek_AWAC_beams.png)
 
 Pitch and roll impact on all beams:
-![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/Nortek.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/Nortek.png)
+[![Nortek.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/Nortek.png)](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/Nortek.png)
 Pitch and roll corrected:
-![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/Nortek_bin-mapped.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/Nortek_bin-mapped.png)
+[![Nortek_bin-mapped.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/Nortek_bin-mapped.png)](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/Nortek.png)
 
 In combination with [[adcpNortekVelocityEnu2BeamPP|PPRoutines#coordinate-transformation-from-enu-to-beam-of-nortek-adcp-velocity-data---adcpnortekvelocityenu2beampp]] and [[adcpNortekVelocityBeam2EnuPP|PPRoutines#coordinate-transformation-from-beam-to-enu-of-nortek-adcp-velocity-data---adcpnortekvelocitybeam2enupp]], it is possible to perform bin-mapping on Nortek velocity data comparatively as with Nortek Storm software:
 
-![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/bin-mapping_comparison-UCUR.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/bin-mapping_comparison-UCUR.png)
+[![bin-mapping_comparison-UCUR.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/bin-mapping_comparison-UCUR.png)](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/bin-mapping_comparison-UCUR.png)
 
-![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/bin-mapping_comparison-VCUR.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/bin-mapping_comparison-VCUR.png)
+[![bin-mapping_comparison-VCUR.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/bin-mapping_comparison-VCUR.png)](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/bin-mapping_comparison-VCUR.png)
 
 ## Coordinate transformation from ENU to Beam of Nortek ADCP velocity data - adcpNortekVelocityEnu2BeamPP ##
 
