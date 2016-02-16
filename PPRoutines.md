@@ -4,23 +4,23 @@
 
 The following routines are available in the Toolbox version 2.5:
 
-<ol><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#data-time-start-redefinition---timestartpp'>*timeStartPP*</a> (optional)<br>
-</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#data-time-offset---timeoffsetpp'>*timeoffsetpp</a> (optional)<br>
-</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#metadata-time-offset---timemetaoffsetpp'>*timemetaoffsetpp*</a> (optional)<br>
-</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#variable-scaleoffset---variableoffsetpp'>*variableoffsetpp*</a> (optional)<br>
+<ol><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#data-time-start-redefinition---timestartpp'>timeStartPP</a> (optional)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#data-time-offset---timeoffsetpp'>timeoffsetpp</a> (optional)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#metadata-time-offset---timemetaoffsetpp'>timemetaoffsetpp</a> (optional)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#variable-scaleoffset---variableoffsetpp'>variableoffsetpp</a> (optional)<br>
 </li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#relative-pressure-calculation---pressurerelpp'>pressurerelpp</a> (optional)<br>
-</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#depth-calculation---depthpp'>*depthpp*</a> (compulsory)<br>
-</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#salinity-calculation---salinitypp'>salinitypp</a> (compulsory)<br>
-</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#assess-ctd-cast-surface-soak---soakstatuspp'>*soakstatuspp*</a> (optional)<br>
-</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#ctd-cast-vertical-binning---ctddepthbinpp'>*ctddepthbinpp*</a> (optional)<br>
-</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#rinko-dissolved-oxygen-conversion-from-analog-to-si-units---rinkodopp'>*rinkodopp*</a> (optional)<br>
-</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#aquatracka-parameters-conversion-from-analog-to-si-units---aquatrackapp'>*aquatrackapp*</a> (optional)<br>
-</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#variable-transformation---transformpp'>*transformpp*</a> (optional)<br>
-</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#correction-for-magnetic-declination---magneticdeclinationpp'>magneticdeclinationpp</a> (compulsory)<br>
-</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#basic-acoustic-backscatter-intensity-calculation---absidecibelbasicpp'>*absidecibelbasicpp*</a> (compulsory)<br>
-</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#vertical-bin-mapping-(tilt-correction)-of-adcp-data-in-beam-coordinates---adcpbinmappingpp'>*adcpbinmappingpp*</a> (compulsory)<br>
-</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#coordinate-transformation-from-enu-to-beam-of-nortek-adcp-velocity-data---adcpnortekvelocityenu2beampp'>*adcpnortekvelocityenu2beampp*</a> (compulsory)<br>
-</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#coordinate-transformation-from-beam-to-enu-of-nortek-adcp-velocity-data---adcpnortekvelocitybeam2enupp'>*adcpnortekvelocitybeam2enupp*</a> (compulsory)</li></ol>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#depth-calculation---depthpp'>**depthpp**</a> (compulsory)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#salinity-calculation---salinitypp'>**salinitypp**</a> (compulsory)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#assess-ctd-cast-surface-soak---soakstatuspp'>soakstatuspp</a> (optional)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#ctd-cast-vertical-binning---ctddepthbinpp'>ctddepthbinpp</a> (optional)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#rinko-dissolved-oxygen-conversion-from-analog-to-si-units---rinkodopp'>rinkodopp</a> (optional)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#aquatracka-parameters-conversion-from-analog-to-si-units---aquatrackapp'>aquatrackapp</a> (optional)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#variable-transformation---transformpp'>transformpp</a> (optional)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#correction-for-magnetic-declination---magneticdeclinationpp'>**magneticdeclinationpp**</a> (compulsory)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#basic-acoustic-backscatter-intensity-calculation---absidecibelbasicpp'>**absidecibelbasicpp**</a> (compulsory)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#vertical-bin-mapping-(tilt-correction)-of-adcp-data-in-beam-coordinates---adcpbinmappingpp'>**adcpbinmappingpp**</a> (compulsory)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#coordinate-transformation-from-enu-to-beam-of-nortek-adcp-velocity-data---adcpnortekvelocityenu2beampp'>**adcpnortekvelocityenu2beampp**</a> (compulsory)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#coordinate-transformation-from-beam-to-enu-of-nortek-adcp-velocity-data---adcpnortekvelocitybeam2enupp'>**adcpnortekvelocitybeam2enupp**</a> (compulsory)</li></ol>
 
 ## Data time start redefinition - timeStartPP ##
 
@@ -280,20 +280,19 @@ For every beam, each bin has its vertical height above sensor inferred from the 
 
 For RDI 4 beams ADCPs it is assumed that the beams are in a convex configuration such as beam 1 and 2 (respectively 3 and 4) are aligned on the pitch (respectively roll) axis. For an upward looking ADCP, when pitch is positive beam 3 is closer to the surface while beam 4 gets further away. When roll is positive beam 2 is closer to the surface while beam 1 gets further away.
 
-![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/RDI_ADCP_beams.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/RDI_ADCP_beams.png)
+![RDI_ADCP_beams.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/RDI_ADCP_beams.png)
 
 Pitch impact on beams 3 and 4:
-![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/RDI_pitch.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/RDI_pitch.png)
+[![RDI_pitch.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/RDI_pitch.png)](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/RDI_pitch.png)
 Pitch corrected:
-![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/RDI_pitch_bin-mapped.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/RDI_pitch_bin-mapped.png)
+[![RDI_pitch_bin-mapped.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/RDI_pitch_bin-mapped.png)](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/RDI_pitch_bin-mapped.png)
 
 Roll impact on beams 1 and 2:
 ![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/RDI_roll.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/RDI_roll.png)
 Roll corrected:
 ![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/RDI_roll_bin-mapped.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/RDI_roll_bin-mapped.png)
 
-Nortek 3 beams ADCPs:
-It is assumed that the beams are in a convex configuration such as beam 1 and the centre of the ADCP are aligned on the roll axis. Beams 2 and 3 are symetrical against the roll axis. Each beam is 120deg apart from each other. For an upward looking ADCP, when pitch is positive beam 1 is closer to the surface while beams 2 and 3 get further away. When roll is positive beam 3 is closer to the surface while beam 2 gets further away.
+For Nortek 3 beams ADCPs, it is assumed that the beams are in a convex configuration such as beam 1 and the centre of the ADCP are aligned on the roll axis. Beams 2 and 3 are symetrical against the roll axis. Each beam is 120deg apart from each other. For an upward looking ADCP, when pitch is positive beam 1 is closer to the surface while beams 2 and 3 get further away. When roll is positive beam 3 is closer to the surface while beam 2 gets further away.
 
 ![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/Nortek_AWAC_beams.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/Nortek_AWAC_beams.png)
 
@@ -302,7 +301,7 @@ Pitch and roll impact on all beams:
 Pitch and roll corrected:
 ![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/Nortek_bin-mapped.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/Nortek_bin-mapped.png)
 
-In combination with [[dcpNortekVelocityEnu2BeamPP|PPRoutines#coordinate-transformation-from-enu-to-beam-of-nortek-adcp-velocity-data---adcpnortekvelocityenu2beampp]] and [[adcpNortekVelocityBeam2EnuPP|PPRoutines#coordinate-transformation-from-beam-to-enu-of-nortek-adcp-velocity-data---adcpnortekvelocitybeam2enupp]], it is possible to perform bin-mapping on Nortek velocity data comparatively as with Nortek Storm software:
+In combination with [[adcpNortekVelocityEnu2BeamPP|PPRoutines#coordinate-transformation-from-enu-to-beam-of-nortek-adcp-velocity-data---adcpnortekvelocityenu2beampp]] and [[adcpNortekVelocityBeam2EnuPP|PPRoutines#coordinate-transformation-from-beam-to-enu-of-nortek-adcp-velocity-data---adcpnortekvelocitybeam2enupp]], it is possible to perform bin-mapping on Nortek velocity data comparatively as with Nortek Storm software:
 
 ![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/bin-mapping_comparison-UCUR.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/bin-mapping_comparison-UCUR.png)
 
