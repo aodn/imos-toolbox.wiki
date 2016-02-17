@@ -41,4 +41,3 @@ See the [[overview|ToolboxOverview]] for more details or navigate through the fo
     * [[Available quality control procedures|QCProcedures]]
   * Other
     * [[Processing levels and QC|ProcessLevelsAndQC]]
-    * [[Contribute to the code|ContributeToTheCode]]

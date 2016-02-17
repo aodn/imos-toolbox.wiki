@@ -24,7 +24,7 @@ You only need to run the installer once. For Windows, it comes as a straightforw
 
 ### Install IMOS Toolbox ###
 
-Download an archive from the [downloads](http://data.aodn.org.au/IMOS/public/eMII/softwares/imos-toolbox/) page. Most of the users should only use the last stable version : imos-toolbox-X.XX.zip. Unstable versions YY-MM-DD\_unstable\_snapshot.zip should be used for test purpose only and not in any case to deliver data to eMII. Extract the archive to a directory of your choice.
+Download an archive from the [downloads](http://data.aodn.org.au/IMOS/public/eMII/softwares/imos-toolbox/) page. Most of the users should only use the last stable version : imos-toolbox-X.X.X.zip. Unstable versions YY-MM-DD\_unstable\_snapshot.zip should be used for test purpose only and not in any case to deliver data to eMII. Extract the archive to a directory of your choice.
 
 ### Configure Deployment Database ###
 
@@ -103,9 +103,9 @@ Only high level users should be interested in using the source code, for example
 
 ### Download and install ###
 
-Download an archive from the [downloads](http://data.aodn.org.au/IMOS/public/eMII/softwares/imos-toolbox/) page. Most of the users should only use the last stable version : imos-toolbox-X.XX.zip. Unstable versions YY-MM-DD\_unstable\_snapshot.zip should be used for test purpose only and not in any case to deliver data to eMII. Extract the archive to a directory of your choice.
+Download an archive from the [downloads](http://data.aodn.org.au/IMOS/public/eMII/softwares/imos-toolbox/) page. Most of the users should only use the last stable version : imos-toolbox-X.X.X.zip. Unstable versions YY-MM-DD\_unstable\_snapshot.zip should be used for test purpose only and not in any case to deliver data to eMII. Extract the archive to a directory of your choice.
 
-Before you can use the toolbox, you must configure the deployment database. Since version 2.5 there is no need to add the toolbox directory and it sub-directories to the Matlab path. This is automatically done every time you run the toolbox for the current Matlab session. If you plan to change from one toolbox version to another, you will have to restart Matlab though.
+Before you can use the toolbox, you must configure the deployment database.
 
 ### Matlab path ###
 

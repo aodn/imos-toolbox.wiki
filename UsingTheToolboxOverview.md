@@ -115,7 +115,7 @@ Some of these PP routines can be parameterised by modifying their associated par
 
 ## Viewing data ##
 
-When the data has been imported, you will be presented with the main window, which allows you to view the sample data, data set by data set. You can use zoom in zoom out and pan functions. With the panel at the bottom left you can choose to omit parameters. Below is the TimSeries view which is the default view in timeSeris mode :
+When the data has been imported, you will be presented with the main window, which allows you to view the sample data, data set by data set. You can use zoom in zoom out and pan functions. With the panel at the bottom left you can choose to omit parameters. Below is the timeseries view which is the default view in timeSeries mode :
 
 ![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_main_window.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_main_window.png)
 
@@ -123,7 +123,7 @@ Use the drop down menu at the top left window to select the data set to view.
 
 ![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_list_datasets.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_list_datasets.png)
 
-You can use MATLAB's data cursor feature to click and display data values at any spot on a plot. A data cursor can be panned and displays the time and data value where you clicked on a graph as well as the data values at the same time for any other graph plotted on the main window:
+You can use MATLAB's data cursor feature in the up-left corner of the main window (next to the pan button) to click and display data values at any spot on a plot. A data cursor can be panned and displays the time and data value where you clicked on a graph as well as the data values at the same time for any other graph plotted on the main window:
 
 ![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_main_window_data_cursor.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_main_window_data_cursor.png)
 

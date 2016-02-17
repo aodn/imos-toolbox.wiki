@@ -6,7 +6,7 @@ This page lists the rest of the instrument Makes and Models which are supported 
 
 ## JFE Infinity logger model ACLW2-USB ##
 
-The toolbox is able to parse a .csv ASCII file from a JFE Infinity logger model ACLW2-USB. The file looks like:
+The toolbox is able to parse a .csv ASCII file from a JFE Infinity logger model ACLW2-USB using the **infinitySDLogger** parser. The file looks like:
 ```
 //Infinity SDlogger
 //Ver1.57
@@ -53,7 +53,7 @@ Date,Temp.[deg C],Chl-Flu.[ppb],Chl-a[ug/l],Turb. -M[FTU],Batt.[V],
 2016/01/12 04:19:11,23.425,18.72,18.72,0.47,3.27,
 ```
 
-All of the entries in the header starting from [head] are read as well as the data starting from [item]. So far the following data columns are supported:
+All of the entries in the header starting from [Head] are read as well as the data starting from [Item]. So far the following data columns are supported:
 
   * Date
   * Temp.[deg C]

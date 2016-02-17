@@ -14,7 +14,7 @@ The toolbox is able to parse current and wave data files retrieved from a Teledy
 
 ### Current data ###
 
-Current data raw files are read in the PD0 format (see the Workhorse H-ADCP Operation manual available [here](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/Instruments/RDI/Workhorse_Quartermaster_ADCP/WorkHorse_Commands_and_Output_Data_Format_Nov07.pdf) for a description of the format as it stands at November 2007). As the toolbox works from raw binary files, pre-processing with RDI software is not required.
+Current data raw files are read in the PD0 format (see the [Workhorse H-ADCP Operation manual](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/Instruments/RDI/Workhorse_Quartermaster_ADCP/WorkHorse_Commands_and_Output_Data_Format_Nov07.pdf) for a description of the format as it stands at November 2007). As the toolbox works from raw binary files, pre-processing with RDI software is not required.
 
 A raw Workhorse current data file consists of a set of 'ensembles'. Each ensemble contains data for one sample period. An ensemble is made up of a number of sections, the last five of which may or may not be present:
 
@@ -50,7 +50,7 @@ The conversion from the ADCP velocity values currently assumes that the ADCP is 
 
 ### Wave data ###
 
-Wave data raw files in the WVS format is not supported since there is no specifiation available for this binary format. However, it is possible to re-play a .WVS datset with RDIs WavesMon software and then output the wave data in ASCII files that are documented (see the WavesMon user's guide available [here](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/Instruments/RDI/WavesMon_Users_Guide.pdf) for a description of the formats as they stand at November 2011). In the deployment database, the toolbox looks for the PD0 file to read current data but then if a .WVS file with the same name exists in the same folder, then relevant wave data ASCII log9 and spectra files (`*_LOG9.txt`, `DSpec*.txt`, `PSpec*.txt`, `SSpec*.txt` and `VSpec*.txt`) files are looked for and read. The toolbox assumes there is only one set of .PD0, .WVS, .LOG9 and spectra files in the same folder.
+Wave data raw files in the WVS format is not supported since there is no specifiation available for this binary format. However, it is possible to re-play a .WVS datset with RDIs WavesMon software and then output the wave data in ASCII files that are documented (see the [WavesMon user's guide](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/Instruments/RDI/WavesMon_Users_Guide.pdf) for a description of the formats as they stand at November 2011). In the deployment database, the toolbox looks for the PD0 file to read current data but then if a .WVS file with the same name exists in the same folder, then relevant wave data ASCII log9 and spectra files (`*_LOG9.txt`, `DSpec*.txt`, `PSpec*.txt`, `SSpec*.txt` and `VSpec*.txt`) files are looked for and read. The toolbox assumes there is only one set of .PD0, .WVS, .LOG9 and spectra files in the same folder.
 
 A Workhorse set of wave data file consists in 5 files:
 

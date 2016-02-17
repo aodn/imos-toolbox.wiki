@@ -29,7 +29,7 @@ The SBE output format is configurable, and there are slight differences in outpu
   * SBE37 and SBE39 .asc files are very similar and supported either by the **SBE37**, **SBE37-SM** or **SBE39** parser.
   * SBE37-IM .hex files are supported by the **SBE37** parser.
   * SBE37-SM .cnv files are supported by the **SBE37SM** parser.
-  * SBE56 .cnv files are supported by the **SBE56** parser.
+  * SBE56 .cnv and .csv files are supported by the **SBE56** parser.
 
 ### ASCII file format ###
 

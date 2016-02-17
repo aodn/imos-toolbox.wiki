@@ -6,7 +6,7 @@ This page lists the Nortek instrument Models which are supported by the toolbox,
 
 ## Nortek ADCP ##
 
-The toolbox is able to parse raw binary data from the following formats: PD0 and AD2CP. These binary formats are specified in the [Nortek System Integrator Manual](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/Instruments/Nortek/system-integrator-manual.pdf) and the [Integrator's Guide AD2CP](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/Instruments/Nortek/Integrators_Guide_AD2CP_A.pdf).
+The toolbox is able to parse raw binary data from the following formats: paradopp and AD2CP. These binary formats are specified in the [Nortek System Integrator Manual](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/Instruments/Nortek/system-integrator-manual.pdf) and the [Integrator's Guide AD2CP](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/Instruments/Nortek/Integrators_Guide_AD2CP_A.pdf).
 
 **IMPORTANT:** It is assumed that the data is referring to magnetic North by default and that no magnetic declination correction has been applied.
 
@@ -18,7 +18,7 @@ The toolbox is able to parse raw binary data from the following formats: PD0 and
 
 ### Velocity ###
 
-For the Aquadopp Profiler, Continental and AWAC, the following data is extracted:
+For the **Aquadopp Profiler**, **Continental** and **AWAC**, the following data is extracted:
 
   * Time
   * Northward velocity (at each time and depth)
@@ -32,7 +32,7 @@ For the Aquadopp Profiler, Continental and AWAC, the following data is extracted
   * Roll (at each time)
   * Heading (at each time)
 
-If the file has been processed by the Storm software then the extra fields can be read:
+If the file has been processed by the **Storm software** then the extra fields can be read:
 
   * Northward, Eastward and Upward velocity corrected from tilt (at each time and depth)
   * signal to noise ratio (at each time and depth)
@@ -41,9 +41,9 @@ If the file has been processed by the Storm software then the extra fields can b
   * profile error code (at each time)
   * qc flag (at each time and depth)
 
-For the Aquadopp Velocity current metre the same data as above is extracted except that it is only at one depth.
+For the **Aquadopp Velocity current metre** the same data as above is extracted except that it is only at one depth.
 
-For the Signature ADCPs, the following data is extracted:
+For the **Signature** ADCPs, the following data is extracted:
 
   * Time
   * Northward velocity (at each time and depth)
@@ -83,7 +83,7 @@ If these files are presents, the following data is extracted. The AWAC wave data
   * Roll (at each time)
   * Wave directional variance spectral density (at each time, frequency and direction)
 
-> To read wave data, the parsers assumes :
+To read wave data, the parsers assumes :
 
   * the .whd, .wap, .was, .wdr and .wds exist and are in the same directory as the .wpr file.
   * the .wds file contains 90 rows per frequency.
