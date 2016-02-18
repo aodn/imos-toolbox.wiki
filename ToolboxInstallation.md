@@ -24,7 +24,29 @@ You only need to run the installer once. For Windows, it comes as a straightforw
 
 ### Install IMOS Toolbox ###
 
+Two options are available:
+
+  * Checkout the 2.5 branch from the GitHub repository:
+
+This option assumes that you are familiar with using [Git](https://en.wikipedia.org/wiki/Git_%28software%29) or any other Git client and [GitHub](https://en.wikipedia.org/wiki/GitHub). With Git, you should perform the following commands in a terminal in the directory you would like the toolbox to be:
+
+```bash
+git clone git@github.com:aodn/imos-toolbox.git
+cd imos-toolbox
+git checkout 2.5
+```
+
+Now you have a clone of the 2.5 branch of the toolbox and any time there is a critical fix provided with this version, you can benefit from it without affecting you configuration files by just doing:
+
+```bash
+git pull
+```
+
+  * Download and unzip an archive:
+
 Download an archive from the [downloads](http://data.aodn.org.au/IMOS/public/eMII/softwares/imos-toolbox/) page. Most of the users should only use the last stable version : imos-toolbox-X.X.X.zip. Unstable versions YY-MM-DD\_unstable\_snapshot.zip should be used for test purpose only and not in any case to deliver data to eMII. Extract the archive to a directory of your choice.
+
+This option is easier but the drawback is that you will have to re-install updated 2.5.x versions and especially port you configuration files from one version to the next manually.
 
 ### Configure Deployment Database ###
 
