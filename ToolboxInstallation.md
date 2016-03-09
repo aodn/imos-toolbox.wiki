@@ -52,7 +52,7 @@ This option is easier but the drawback is that you will have to re-install updat
 
 Since imos-toolbox versions 2.0, in addition to the MS-Access deployment database (template provided in the [downloads](http://data.aodn.org.au/IMOS/public/eMII/softwares/imos-toolbox/) page), it is also possible to connect to any user-specific database providing its schema complies to a minimum requirements.
 
-Limitations have been observed such that it is not possible to open the current 32bit version of the deployment database with a Microsoft Access software 64bit of version lower than 2013. It is possible to open it with Office 64bit 2013 though.
+Limitations have been observed such that it is not possible to open the current 32bit version of the deployment database with a Microsoft Access software 64bit.
 
 #### MS Access database ####
 
