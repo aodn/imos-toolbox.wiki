@@ -17,10 +17,10 @@ Typical usage of the Toolbox would proceed as follows:
 
 ## Getting started ##
 
-**Important**: [OceanDB2015](http://binary.aodn.org.au/static/imos-toolbox/OceanDB2015.mdb.zip) deployment database is now available, however toolbox versions below 2.3 included **will not work** with this database. If you wish to use this new deployment database, we recommend you use the latest toolbox version.
+**Important**: [OceanDB2015](http://binary.aodn.org.au/?prefix=static/imos-toolbox/OceanDB2015.mdb.zip) deployment database is now available, however toolbox versions below 2.3 included **will not work** with this database. If you wish to use this new deployment database, we recommend you use the latest toolbox version.
 
-  * Grab the latest toolbox from [the Downloads page](http://binary.aodn.org.au/static/imos-toolbox/).
-  * Optionally, download the [deployment database template](http://binary.aodn.org.au/static/imos-toolbox/OceanDB2015.mdb.zip), and populate it with some metadata following these [guidelines](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/deployment_database_conventions.pdf). The IMOS [NetCDF Conventions](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/IMOS_netCDF-usermanual_current/IMOS_NetCDF_Conventions.pdf) includes a list of IMOS facility and platform codes.
+  * Grab the latest toolbox from [the Downloads page](http://binary.aodn.org.au/?prefix=static/imos-toolbox/).
+  * Optionally, download the [deployment database template](http://binary.aodn.org.au/?prefix=static/imos-toolbox/OceanDB2015.mdb.zip), and populate it with some metadata following these [guidelines](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/deployment_database_conventions.pdf). The IMOS [NetCDF Conventions](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/IMOS_netCDF-usermanual_current/IMOS_NetCDF_Conventions.pdf) includes a list of IMOS facility and platform codes.
   * Read the wiki pages for [[installing|ToolboxInstallation]], [[configuring|ToolboxConfiguration]] and [[using|UsingTheToolboxOverview]] the toolbox.
   * If something goes wrong, send me an [email](mailto:guillaume.galibert@utas.edu.au), or [submit an issue](https://github.com/aodn/imos-toolbox/issues).
 

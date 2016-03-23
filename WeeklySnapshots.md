@@ -2,7 +2,7 @@
 
 # SVN Snapshot #
 
-A snapshot of the Toolbox codebase is available from the [downloads](http://binary.aodn.org.au/static/imos-toolbox/) page. A snapshot is created from time to time by the developper to be able to ask IMOS users test a new feature or fix before releasing an official version.
+A snapshot of the Toolbox codebase is available from the [downloads](http://binary.aodn.org.au/?prefix=static/imos-toolbox/) page. A snapshot is created from time to time by the developper to be able to ask IMOS users test a new feature or fix before releasing an official version.
 
   * **Snapshot**: Contains a compiled version of the source code and the source code straight from the SVN.
 
@@ -101,7 +101,7 @@ Finally the newly created binary has to be commited in SVN.
 
 A snapshot can be created after all binaries have been updated and commited to SVN. It is created by executing snapshot.bat or snapshot.sh which runs snapshot.py script.
 
-The snapshot.py python script exports the SVN trunk, creates the snapshot, and finally calls scp to upload it to the [IMOS/public/eMII/softwares/imos-toolbox](http://binary.aodn.org.au/static/imos-toolbox/) directory on 10-nsp-mel.
+The snapshot.py python script exports the SVN trunk, creates the snapshot, and finally calls scp to upload it to the [IMOS/public/eMII/softwares/imos-toolbox](http://binary.aodn.org.au/?prefix=static/imos-toolbox/) directory on 10-nsp-mel.
 
 ```
 #!/usr/bin/python

@@ -16,7 +16,7 @@ This page provides an overview of the steps required in order to get the IMOS To
 
 ### Install Matlab Component Runtime ###
 
-In order to run the standalone version of the Toolbox, you must first install the Matlab Component Runtime (MCR). You can download the proper MCR installer [here](http://binary.aodn.org.au/static/MCRInstaller/) :
+In order to run the standalone version of the Toolbox, you must first install the Matlab Component Runtime (MCR). You can download the proper MCR installer [here](http://binary.aodn.org.au/?prefix=static/MCRInstaller/) :
 
   * imos-toolbox >= version 2.3 : MCRInstaller\_8.0, choose according to your operating system.
 
@@ -44,13 +44,13 @@ git pull
 
   * Download and unzip an archive:
 
-Download an archive from the [downloads](http://binary.aodn.org.au/static/imos-toolbox/) page. Most of the users should only use the last stable version : imos-toolbox-X.X.X.zip. Unstable versions YY-MM-DD\_unstable\_snapshot.zip should be used for test purpose only and not in any case to deliver data to eMII. Extract the archive to a directory of your choice.
+Download an archive from the [downloads](http://binary.aodn.org.au/?prefix=static/imos-toolbox/) page. Most of the users should only use the last stable version : imos-toolbox-X.X.X.zip. Unstable versions YY-MM-DD\_unstable\_snapshot.zip should be used for test purpose only and not in any case to deliver data to eMII. Extract the archive to a directory of your choice.
 
 This option is easier but the drawback is that you will have to re-install updated 2.5.x versions and especially port you configuration files from one version to the next manually.
 
 ### Configure Deployment Database ###
 
-Since imos-toolbox versions 2.0, in addition to the MS-Access deployment database (template provided in the [downloads](http://binary.aodn.org.au/static/imos-toolbox/) page), it is also possible to connect to any user-specific database providing its schema complies to a minimum requirements.
+Since imos-toolbox versions 2.0, in addition to the MS-Access deployment database (template provided in the [downloads](http://binary.aodn.org.au/?prefix=static/imos-toolbox/) page), it is also possible to connect to any user-specific database providing its schema complies to a minimum requirements.
 
 Limitations have been observed such that it is not possible to open the current 32bit version of the deployment database with a Microsoft Access software 64bit.
 
@@ -125,7 +125,7 @@ Only high level users should be interested in using the source code, for example
 
 ### Download and install ###
 
-Download an archive from the [downloads](http://binary.aodn.org.au/static/imos-toolbox/) page. Most of the users should only use the last stable version : imos-toolbox-X.X.X.zip. Unstable versions YY-MM-DD\_unstable\_snapshot.zip should be used for test purpose only and not in any case to deliver data to eMII. Extract the archive to a directory of your choice.
+Download an archive from the [downloads](http://binary.aodn.org.au/?prefix=static/imos-toolbox/) page. Most of the users should only use the last stable version : imos-toolbox-X.X.X.zip. Unstable versions YY-MM-DD\_unstable\_snapshot.zip should be used for test purpose only and not in any case to deliver data to eMII. Extract the archive to a directory of your choice.
 
 Before you can use the toolbox, you must configure the deployment database.
 
