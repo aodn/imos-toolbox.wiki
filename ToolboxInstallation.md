@@ -31,7 +31,7 @@ Two options are available:
 This option assumes that you are familiar with using [Git](https://en.wikipedia.org/wiki/Git_%28software%29) or any other Git client and [GitHub](https://en.wikipedia.org/wiki/GitHub). With Git, you should perform the following commands in a terminal in the directory you would like the toolbox to be:
 
 ```bash
-git clone git@github.com:aodn/imos-toolbox.git
+git clone https://github.com/aodn/imos-toolbox.git
 cd imos-toolbox
 git checkout 2.5
 ```
