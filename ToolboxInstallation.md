@@ -44,15 +44,17 @@ git pull
 
   * Download and unzip an archive:
 
-Download an archive from the [downloads](http://binary.aodn.org.au/?prefix=static/imos-toolbox/) page. Most of the users should only use the last stable version : imos-toolbox-X.X.X.zip. Unstable versions YY-MM-DD\_unstable\_snapshot.zip should be used for test purpose only and not in any case to deliver data to eMII. Extract the archive to a directory of your choice.
+Download the [latest release](https://github.com/aodn/imos-toolbox/releases/latest). Most of the users should only use these releases. Archives of the [current unstable working copy](https://github.com/aodn/imos-toolbox/archive/master.zip) of the master branch should only be used for test purpose and not in any case to deliver data to eMII. Extract the archive to a directory of your choice.
 
-This option is easier but the drawback is that you will have to re-install updated 2.5.x versions and especially port you configuration files from one version to the next manually.
+This option is easier but the drawback is that you will have to re-install updated 2.5.x versions and especially port your configuration files from one version to the next manually.
 
 ### Configure Deployment Database ###
 
-Since imos-toolbox versions 2.0, in addition to the MS-Access deployment database (template provided in the [downloads](http://binary.aodn.org.au/?prefix=static/imos-toolbox/) page), it is also possible to connect to any user-specific database providing its schema complies to a minimum requirements.
+Since imos-toolbox version 2.0, in addition to the MS-Access deployment database (template provided in the [downloads](http://binary.aodn.org.au/?prefix=static/imos-toolbox/) page), it is also possible to connect to any user-specific database providing its schema complies to a minimum requirements.
 
-Limitations have been observed such that it is not possible to open the current 32bit version of the deployment database with a Microsoft Access software 64bit.
+Since version 2.5.5, a deployment database in CSV file format is also supported. A template with example entries can be found in the [downloads](http://binary.aodn.org.au/?prefix=static/imos-toolbox/) page).
+
+Limitations have been observed such that it is not possible to open the current 32bit version of the deployment database with a Microsoft Access software 64bit. A workaround may be to convert the .mdb to .accdb. Be aware that once you convert to .accdb you cannot go back to .mdb without a fair amount of manual copying to rebuild the .mdb.
 
 #### MS Access database ####
 
@@ -113,7 +115,7 @@ This is basically executing the relevant binary for your operating system but th
 
 ## Source installation ##
 
-Only high level users should be interested in using the source code, for example users who would like to contribute to the development of the code. Users familiar with Git may also be interested in cloning the [github repo](https://github.com/aodn/imos-toolbox), this makes contribution to the code easier and it enables them to checkout the current stable version branch and benefit from its maintainance by pulling critical fixes when necessary.
+Only high level users should be interested in using the source code, for example users who would like to contribute to the development of the code. Users familiar with Git may also be interested in cloning/forking the [github repo](https://github.com/aodn/imos-toolbox)and then checkout the branch 2.5, this makes contribution to the code easier and it enables them to checkout the current stable version branch and benefit from its maintainance by pulling critical fixes when necessary.
 
 ### Requirements ###
 
@@ -125,7 +127,7 @@ Only high level users should be interested in using the source code, for example
 
 ### Download and install ###
 
-Download an archive from the [downloads](http://binary.aodn.org.au/?prefix=static/imos-toolbox/) page. Most of the users should only use the last stable version : imos-toolbox-X.X.X.zip. Unstable versions YY-MM-DD\_unstable\_snapshot.zip should be used for test purpose only and not in any case to deliver data to eMII. Extract the archive to a directory of your choice.
+Git fork or clone the [GitHub repo](https://github.com/aodn/imos-toolbox) and checkout branch 2.5 or download the [latest release](https://github.com/aodn/imos-toolbox/releases/latest). Most of the users should only use these releases. Archives of the [current unstable working copy](https://github.com/aodn/imos-toolbox/archive/master.zip) of the master branch should only be used for test purpose and not in any case to deliver data to eMII. Extract the archive to a directory of your choice.
 
 Before you can use the toolbox, you must configure the deployment database.
 

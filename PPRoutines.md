@@ -2,25 +2,28 @@
 
 # Pre-processing routines #
 
+All pre-processing routines are applied to the FV01 product only, except [[timeOffsetPP|PPRoutines#data-time-offset---timeoffsetpp]] and [[timeMetaOffsetPP|PPRoutines#metadata-time-offset---timemetaoffsetpp]] which are applied to both FV00 and FV01 products (see [[IMOS data process level definitions|ProcessLevelsAndQC#imos-data-process-level-definitions]]). The FV00 product doesn't include any modification from the original dataset except the conversion of time information from local to UTC. 
+
 The following routines are available in the Toolbox version 2.5:
 
 <ol><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#data-time-start-redefinition---timestartpp'>timeStartPP</a> (optional)<br>
-</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#data-time-offset---timeoffsetpp'>timeoffsetpp</a> (optional)<br>
-</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#metadata-time-offset---timemetaoffsetpp'>timemetaoffsetpp</a> (optional)<br>
-</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#variable-scaleoffset---variableoffsetpp'>variableoffsetpp</a> (optional)<br>
-</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#relative-pressure-calculation---pressurerelpp'>pressurerelpp</a> (optional)<br>
-</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#depth-calculation---depthpp'>*depthpp*</a> (compulsory)<br>
-</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#salinity-calculation---salinitypp'>*salinitypp*</a> (compulsory)<br>
-</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#assess-ctd-cast-surface-soak---soakstatuspp'>soakstatuspp</a> (optional)<br>
-</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#ctd-cast-vertical-binning---ctddepthbinpp'>ctddepthbinpp</a> (optional)<br>
-</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#rinko-dissolved-oxygen-conversion-from-analog-to-si-units---rinkodopp'>rinkodopp</a> (optional)<br>
-</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#aquatracka-parameters-conversion-from-analog-to-si-units---aquatrackapp'>aquatrackapp</a> (optional)<br>
-</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#variable-transformation---transformpp'>transformpp</a> (optional)<br>
-</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#correction-for-magnetic-declination---magneticdeclinationpp'>*magneticdeclinationpp*</a> (compulsory)<br>
-</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#basic-acoustic-backscatter-intensity-calculation---absidecibelbasicpp'>*absidecibelbasicpp*</a> (compulsory)<br>
-</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#vertical-bin-mapping-tilt-correction-of-adcp-data-in-beam-coordinates---adcpbinmappingpp'>*adcpbinmappingpp*</a> (compulsory)<br>
-</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#coordinate-transformation-from-enu-to-beam-of-nortek-adcp-velocity-data---adcpnortekvelocityenu2beampp'>*adcpnortekvelocityenu2beampp*</a> (compulsory)<br>
-</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#coordinate-transformation-from-beam-to-enu-of-nortek-adcp-velocity-data---adcpnortekvelocitybeam2enupp'>*adcpnortekvelocitybeam2enupp*</a> (compulsory)</li></ol>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#data-time-offset---timeoffsetpp'>timeOffsetPP</a> (optional)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#metadata-time-offset---timemetaoffsetpp'>timeMetaOffsetPP</a> (optional)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#time-drift-correction---timedriftpp'>timeDriftPP</a> (optional)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#variable-scaleoffset---variableoffsetpp'>variableOffsetPP</a> (optional)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#relative-pressure-calculation---pressurerelpp'>pressureRelPP</a> (optional)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#depth-calculation---depthpp'>*depthPP*</a> (compulsory)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#salinity-calculation---salinitypp'>*salinityPP*</a> (compulsory)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#assess-ctd-cast-surface-soak---soakstatuspp'>soakStatusPP</a> (optional)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#ctd-cast-vertical-binning---ctddepthbinpp'>ctdDepthBinPP</a> (optional)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#rinko-dissolved-oxygen-conversion-from-analog-to-si-units---rinkodopp'>rinkoDoPP</a> (optional)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#aquatracka-parameters-conversion-from-analog-to-si-units---aquatrackapp'>aquatrackaPP</a> (optional)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#variable-transformation---transformpp'>transformPP</a> (optional)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#correction-for-magnetic-declination---magneticdeclinationpp'>*magneticDeclinationPP*</a> (compulsory)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#basic-acoustic-backscatter-intensity-calculation---absidecibelbasicpp'>*absiDecibelBasicPP*</a> (compulsory)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#vertical-bin-mapping-tilt-correction-of-adcp-data-in-beam-coordinates---adcpbinmappingpp'>*adcpBinMappingPP*</a> (compulsory)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#coordinate-transformation-from-enu-to-beam-of-nortek-adcp-velocity-data---adcpnortekvelocityenu2beampp'>*adcpNortekVelocityEnu2BeamPP*</a> (compulsory)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#coordinate-transformation-from-beam-to-enu-of-nortek-adcp-velocity-data---adcpnortekvelocitybeam2enupp'>*adcpNortekVelocityBeam2EnuPP*</a> (compulsory)</li></ol>
 
 ## Data time start redefinition - timeStartPP ##
 
@@ -86,6 +89,12 @@ As for time data, all IMOS time metadata should be provided in UTC time. Metadat
 Again, the local time zone information associated to the metadata is retrieved from the field TimeZone in the table DeploymentData from the deployment database and then converted into an offset in hours via the configuration file timeOffsetPP.txt. See configuration file example [[above|PPRoutines#data-time-offset---timeoffsetpp]].
 
 Eventually, do not forget to document the global attribute local\_time\_zone so that users easily know which offset to apply to be back in local time.
+
+## Time drift correction - timeDriftPP ##
+
+timeDriftPP prompts the user to apply a time drift correction to the given data sets. A pre-deployment time offset and end deployment time offset are required and if included in the DDB (or CSV file), will be shown in the dialog box. Otherwise, user is required to enter them manually. 
+
+Correction for each sample is applied linearly between the first and last samples. Global attributes for time_coverage_start/end are also corrected.
 
 ## Variable scale/offset - variableOffsetPP ##
 

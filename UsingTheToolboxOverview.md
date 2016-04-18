@@ -221,6 +221,10 @@ You can also plot a common variable accross all data sets of a mooring deploymen
 
 useful to monitor instruments measurements against each others:
 
+![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_check_mooring_instruments_depth.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_check_mooring_instruments_depth.png)
+
+![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_check_mooring_instruments_depth_drift.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_check_mooring_instruments_depth_drift.png)
+
 ![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_mooring_instruments_depth.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_mooring_instruments_depth.png)
 
 ![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_mooring_instruments_temperature.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_mooring_instruments_temperature.png)

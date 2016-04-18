@@ -73,9 +73,9 @@ In addition to the IMOS <a href='http://imos.org.au/fileadmin/user_upload/shared
 
 The basis of most of these tests is described in <a href='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/CTD/Morello_et_al_2011.pdf'>Morello et al. 2011 paper</a>, <a href='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/CTD/Morello_et_al_2014_QC_paper_MIO.pdf'>Morello et al. 2014 paper</a> and <a href='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/CTD/ADCP_report2_26november2014_withpressure_v2.docx'>Mantovanelli report November 2014</a>.<br>
 <br>
-Variables mentioned below are IMOS parameters code and their definition can be found in <a href='https://github.com/aodn/imos-toolbox/tree/v2.5/IMOS/imosParameters.txt'>IMOS\imosParameters.txt</a>.<br>
+Variables mentioned below are IMOS parameters code and their definition can be found in <a href='https://github.com/aodn/imos-toolbox/blob/2.5/IMOS/imosParameters.txt'>IMOS\imosParameters.txt</a>.<br>
 <br>
-<h3>Impossible date test - <a href='https://github.com/aodn/imos-toolbox/tree/v2.5/AutomaticQC/imosImpossibleDateQC.m'>imosImpossibleDateQC</a> - Compulsory</h3>
+<h3>Impossible date test - <a href='https://github.com/aodn/imos-toolbox/blob/2.5/AutomaticQC/imosImpossibleDateQC.m'>imosImpossibleDateQC</a> - Compulsory</h3>
 
 imosImpossibleDateQC checks that the TIME values are within an acceptable range. Because some instrument files contain the date information in binary format like the datenum Matlab format (decimal days from a specific date and time, where datenum('Jan-01-0000 00:00:00') returns the number 1) it is only possible to set up a generic test that only checks the full date range. Cheking the day, month, hour, minute or second values separately (minimum/maximum valid values for minutes, months, days in February, etc...) is not possible in our case.<br>
 <br>
@@ -95,14 +95,14 @@ By default, if dateMax is left empty then dateMax is the current date at the tim
 <br>
 Since this test is critical, a warning message is displayed if some samples fail the test and an error message is raised when all points fail the test.<br>
 <br>
-<h3>Impossible location test - <a href='https://github.com/aodn/imos-toolbox/tree/v2.5/AutomaticQC/imosImpossibleLocationSetQC.m'>imosImpossibleLocationSetQC</a> - Compulsory</h3>
+<h3>Impossible location test - <a href='https://github.com/aodn/imos-toolbox/blob/2.5/AutomaticQC/imosImpossibleLocationSetQC.m'>imosImpossibleLocationSetQC</a> - Compulsory</h3>
 
 imosImpossibleLocationSetQC checks the LATITUDE and LONGITUDE values against a nominal position and acceptable range for the relevant mooring site. Useful to detect typos in positions documented in the metadata/deployment database.<br>
 <br>
 <table><thead><th> <b>Parameters checked</b> </th><th> <b>Pass test flag</b> </th><th> <b>Fail test flag</b> </th></thead><tbody>
 <tr><td>LONGITUDE, LATITUDE        </td><td>1-Good data            </td><td>3-Bad data that are potentially correctable</td></tr></tbody></table>
 
-The site name is retrieved from the deployment database in the field Site of the table DeploymentData and then IMOS sites information and parameters are read from <a href='https://github.com/aodn/imos-toolbox/tree/v2.5/IMOS/imosSites.txt'>IMOS\imosSites.txt</a> for the relevant site. See example of default parameter file below :<br>
+The site name is retrieved from the deployment database in the field Site of the table DeploymentData and then IMOS sites information and parameters are read from <a href='https://github.com/aodn/imos-toolbox/blob/2.5/IMOS/imosSites.txt'>IMOS\imosSites.txt</a> for the relevant site. See example of default parameter file below :<br>
 <br>
 <pre><code>% Definitions and descriptions of IMOS moorings/stations sites.<br>
 %<br>
@@ -134,7 +134,7 @@ In this case, positions are expected to be in a square centered on the nominal p
 <br>
 Since this test is critical and can easily be corrected, an error message is triggered if some samples fail the test.<br>
 <br>
-<h3>In/Out water test - <a href='https://github.com/aodn/imos-toolbox/tree/v2.5/AutomaticQC/imosInOutWaterQC.m'>imosInOutWaterQC</a> - Compulsory</h3>
+<h3>In/Out water test - <a href='https://github.com/aodn/imos-toolbox/blob/2.5/AutomaticQC/imosInOutWaterQC.m'>imosInOutWaterQC</a> - Compulsory</h3>
 
 <h4>timeSeries mode:</h4>
 
@@ -163,7 +163,7 @@ The samples that pass the test are the ones which TIME values are verifying <cod
 
 imosInOutWaterQC test raises an error if time values are significantly out against the deployment database station times. In that case, the data processor needs to check and correct one or the other.<br>
 <br>
-<h3>Global range test - <a href='https://github.com/aodn/imos-toolbox/tree/v2.5/AutomaticQC/imosGlobalRangeQC.m'>imosGlobalRangeQC</a> - Compulsory</h3>
+<h3>Global range test - <a href='https://github.com/aodn/imos-toolbox/blob/2.5/AutomaticQC/imosGlobalRangeQC.m'>imosGlobalRangeQC</a> - Compulsory</h3>
 
 imosGlobalRangeQC checks that the parameter's values are within a global valid range. The default list of parameters impacted by this test is found in imosGlobalRangeQC.txt.<br>
 <br>
@@ -172,7 +172,7 @@ imosGlobalRangeQC checks that the parameter's values are within a global valid r
 
 The samples that pass the test are the ones which parameter's values are verifying <code>PARAMETER &gt;= validMin</code> and <code>PARAMETER &lt;= validMax</code>.<br>
 <br>
-The <a href='https://github.com/aodn/imos-toolbox/tree/v2.5/IMOS/imosParameters.txt'>IMOS\imosParameters.txt</a> file contains validMin and validMax values for each IMOS parameters. The validMin and validMax values of the impacted parameters by this test have been set based on suggested values from the following documents : <a href='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/argo-quality-control-manual-V2.7.pdf'>Argo quality control manual - Version 2.7, 3 January 2012</a> and <a href='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/Recommendations_for_RTQC_procedures_V1_2.pdf'>EuroGOOS Recommendations for in-situ data Near Real Time Quality Control - Version 1.2, December 2010</a>.<br>
+The <a href='https://github.com/aodn/imos-toolbox/blob/2.5/IMOS/imosParameters.txt'>IMOS\imosParameters.txt</a> file contains validMin and validMax values for each IMOS parameters. The validMin and validMax values of the impacted parameters by this test have been set based on suggested values from the following documents : <a href='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/argo-quality-control-manual-V2.7.pdf'>Argo quality control manual - Version 2.7, 3 January 2012</a> and <a href='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/Recommendations_for_RTQC_procedures_V1_2.pdf'>EuroGOOS Recommendations for in-situ data Near Real Time Quality Control - Version 1.2, December 2010</a>.<br>
 <br>
 See below default list of impacted parameters by this test and their validMin / validMax values from imosParameters.txt file :<br>
 <br>
@@ -211,12 +211,12 @@ WCUR,     1, upward_sea_water_velocity,                                     m s-
 
 If valid ranges are not documented for a parameter or are of same value for Min and Max then the test is not performed.<br>
 <br>
-<h3>Regional range test - <a href='https://github.com/aodn/imos-toolbox/tree/v2.5/AutomaticQC/imosRegionalRangeQC.m'>imosRegionalRangeQC</a> - Optional</h3>
+<h3>Regional range test - <a href='https://github.com/aodn/imos-toolbox/blob/2.5/AutomaticQC/imosRegionalRangeQC.m'>imosRegionalRangeQC</a> - Optional</h3>
 
 imosRegionalRangeQC checks that the variables values are within a regional range which is site specific. This test is available at one's discretion who is fully aware of the regional ranges applied to his datasets. The default list of sites and variables impacted by this test is found below.<br>
 <br>
 <table><thead><th> <b>Sites and variables checked</b> </th><th> <b>Pass test flag</b> </th><th> <b>Fail test flag</b> </th></thead><tbody>
-<tr><td>See <a href='https://github.com/aodn/imos-toolbox/tree/v2.5/AutomaticQC/imosRegionalRangeQC.txt'>AutomaticQC/imosRegionalRangeQC.txt</a></td><td>1-Good data            </td><td>4-Bad data             </td></tr></tbody></table>
+<tr><td>See <a href='https://github.com/aodn/imos-toolbox/blob/2.5/AutomaticQC/imosRegionalRangeQC.txt'>AutomaticQC/imosRegionalRangeQC.txt</a></td><td>1-Good data            </td><td>4-Bad data             </td></tr></tbody></table>
 
 The samples that pass the test are the ones which parameters values are verifying <code>PARAMETER &gt;= regionalRangeMin</code> and <code>PARAMETER &lt;= regionalRangeMax</code>.<br>
 Regional ranges are specified for each site and parameter in the AutomaticQC/imosRegionalRangeQC.txt parameter file.<br>
@@ -245,7 +245,7 @@ If regional ranges are not documented for a site and parameter, or are of same v
 <br>
 The test is not performed and a warning message is displayed if the current processed site is not documented in the parameter file.<br>
 <br>
-<h3>Impossible depth test - <a href='https://github.com/aodn/imos-toolbox/tree/v2.5/AutomaticQC/imosImpossibleDepthQC.m'>imosImpossibleDepthQC</a> - Compulsory</h3>
+<h3>Impossible depth test - <a href='https://github.com/aodn/imos-toolbox/blob/2.5/AutomaticQC/imosImpossibleDepthQC.m'>imosImpossibleDepthQC</a> - Compulsory</h3>
 
 <h4>timeSeries mode:</h4>
 
@@ -278,7 +278,7 @@ The test is not performed and a warning is diplayed if there is not enough nomin
 
 imosImpossibleDepthQC checks that the depth/pressure values are between 0 and BOT_DEPTH + 20%. If dealing with a dimension an error message is raised (CTD processing and/or site_nominal_depth / site_depth_at_station need to be checked), otherwise the usual flagging is performed.<br>
 <br>
-<h3>Vertical spike test - <a href='https://github.com/aodn/imos-toolbox/tree/v2.5/AutomaticQC/imosVerticalSpikeQC.m'>imosVerticalSpikeQC</a> - Optional</h3>
+<h3>Vertical spike test - <a href='https://github.com/aodn/imos-toolbox/blob/2.5/AutomaticQC/imosVerticalSpikeQC.m'>imosVerticalSpikeQC</a> - Optional</h3>
 
 imosVerticalSpikeQC is looking for spikes among vertically adjacent triplet of samples. <b>This test is for profile mode only</b> and is available at one's discretion who is fully aware of the algorithm and flags used.<br>
 <br>
@@ -313,7 +313,7 @@ PABIM is equivalent to the following formula :<br>
 
 Threshold values have been set based on suggested values from the following documents : <a href='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/argo-quality-control-manual-V2.7.pdf'>Argo quality control manual - Version 2.7, 3 January 2012</a>, <a href='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/Recommendations_for_RTQC_procedures_V1_2.pdf'>EuroGOOS Recommendations for in-situ data Near Real Time Quality Control - Version 1.2, December 2010</a> and <a href='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/PABIM_white_book_version1.3.pdf'>PABIM White Book on Oceanic Autonomous Platforms for Biogchemical Studies: Instrumentation and Measure - Version 1.3, February 2010</a>.<br>
 <br>
-<h3>Rate of change test - <a href='https://github.com/aodn/imos-toolbox/tree/v2.5/AutomaticQC/imosRateOfChangeQC.m'>imosRateOfChangeQC</a> - Optional</h3>
+<h3>Rate of change test - <a href='https://github.com/aodn/imos-toolbox/blob/2.5/AutomaticQC/imosRateOfChangeQC.m'>imosRateOfChangeQC</a> - Optional</h3>
 
 imosRateOfChangeQC is looking for important changes in values among temporally adjacent triplet (or pair) of samples. This test is mostly useful for time series data and is available at one's discretion who is fully aware of the algorithm and flags used.<br>
 <br>
@@ -351,7 +351,7 @@ Threshold values have been set based on suggested values from the following docu
 <br>
 By default, the gradient is compared to 2 times the standard deviation observed on the first month of 'Good' data so far (which means taking into account only the data with flags lower or equal to 2 (Probably good) that have been provided by previously performed QC tests).<br>
 <br>
-<h3>Stationarity test - <a href='https://github.com/aodn/imos-toolbox/tree/v2.5/AutomaticQC/imosStationarityQC.m'>imosStationarityQC</a> - Optional</h3>
+<h3>Stationarity test - <a href='https://github.com/aodn/imos-toolbox/blob/2.5/AutomaticQC/imosStationarityQC.m'>imosStationarityQC</a> - Optional</h3>
 
 imosStationarityQC checks that consecutive equal values of a parameter don't exceed a maximum number. This test is available at one's discretion who is fully aware of the algorithm and flags used.<br>
 <br>
@@ -364,14 +364,14 @@ The samples with consecutive equal values that pass the test are the ones verify
 <br>
 It is only considering adjacent samples with flags lower or equal to 3 (Bad data that are potentially correctable).<br>
 <br>
-<h3>flag inheritance test on Salinity - <a href='https://github.com/aodn/imos-toolbox/tree/v2.5/AutomaticQC/imosSalinityFromPTQC.m'>imosSalinityFromPTQC</a> - Compulsory</h3>
+<h3>flag inheritance test on Salinity - <a href='https://github.com/aodn/imos-toolbox/blob/2.5/AutomaticQC/imosSalinityFromPTQC.m'>imosSalinityFromPTQC</a> - Compulsory</h3>
 
 imosSalinityFromPTQC checks that any salinity measurement has its flag equals or greater than any pressure/depth and temperature measurements on the same sample. If not, it gives the highest observed flag.<br>
 <br>
 <table><thead><th> <b>Parameters checked</b> </th><th> <b>Pass test flag</b> </th><th> <b>Fail test flag</b> </th></thead><tbody>
 <tr><td>PSAL                       </td><td>1-Good data            </td><td>highest flag from temperature, depth and pressure measurements of the same sample</td></tr></tbody></table>
 
-<h3>ADCP side lobe contamination test - <a href='https://github.com/aodn/imos-toolbox/tree/v2.5/AutomaticQC/imosSideLobeVelocitySetQC.m'>imosSideLobeVelocitySetQC</a> - Compulsory</h3>
+<h3>ADCP side lobe contamination test - <a href='https://github.com/aodn/imos-toolbox/blob/2.5/AutomaticQC/imosSideLobeVelocitySetQC.m'>imosSideLobeVelocitySetQC</a> - Compulsory</h3>
 
 imosSideLobeVelocitySetQC finds for each timestamp what is the HEIGHT_ABOVE_SENSOR from which any data sample is contaminated by side lobes effect (close to the surface or bottom). Impacted data samples are then flagged accordingly. This test can be applied on any ADCP data providing we know the beam angle of the ADCP transducer. It is based on Nortek's <a href='http://www.nortekusa.com/usa/knowledge-center/table-of-contents/doppler-velocity#Sidelobes'>documentation</a>.<br>
 <br>
@@ -386,7 +386,7 @@ The samples that pass the test are the ones with HEIGHT_ABOVE_SENSOR values veri
 
 Adding 1/2 of the size of a bin to the theoretical contaminated depth enables us to be conservative in order to make sure that the data in the first bin below the contaminated depth hasn't been computed from any contaminated signal.<br>
 <br>
-<h3>ADCP tilt test - <a href='https://github.com/aodn/imos-toolbox/tree/v2.5/AutomaticQC/imosTiltVelocitySetQC.m'>imosTiltVelocitySetQC</a> - Compulsory</h3>
+<h3>ADCP tilt test - <a href='https://github.com/aodn/imos-toolbox/blob/2.5/AutomaticQC/imosTiltVelocitySetQC.m'>imosTiltVelocitySetQC</a> - Compulsory</h3>
 
 imosTiltVelocitySetQC is a two-level test which flags velocity data depending on the tilt values. Most ADCPs see their performance degraded with increasing tilt.<br>
 <br>
@@ -411,7 +411,7 @@ Default thresholds have been identified based on RDI and Nortek documentation as
 <tr><td>quartermaster      </td><td>15                          </td><td>50                            </td><td>2 Probably_good_data                 </td><td>3 Bad_data_that_are_potentially_correctable                  </td></tr>
 <tr><td>nortek             </td><td>20                          </td><td>30                            </td><td>2 Probably_good_data                 </td><td>3 Bad_data_that_are_potentially_correctable                  </td></tr></tbody></table>
 
-<h3>Horizontal velocity test - <a href='https://github.com/aodn/imos-toolbox/tree/v2.5/AutomaticQC/imosHorizontalVelocitySetQC.m'>imosHorizontalVelocitySetQC</a> - Compulsory</h3>
+<h3>Horizontal velocity test - <a href='https://github.com/aodn/imos-toolbox/blob/2.5/AutomaticQC/imosHorizontalVelocitySetQC.m'>imosHorizontalVelocitySetQC</a> - Compulsory</h3>
 
 imosHorizontalVelocitySetQC checks horizontal velocity values against a maximum threshold.<br>
 <br>
@@ -426,7 +426,7 @@ This test is part of a procedure implemented by the U.S. National Data Buoy Cent
 <br>
 This same methodology has been applied for the Quality Control of the mooring data collected during the INSTANT (International Nusantara STratification ANd Transport program) deployments in the outflow straits - Lombok Strait and Timor Passage. In addition, the determination of the parameters used in this methodology has been described by Janet Sprintal (2007) in this <a href='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/ADCP/INSTANTdataQC_v5.pdf'>document</a> (see Appendix 2). Its result specified the default parameters values used in the QC procedure.<br>
 <br>
-<h3>Vertical velocity test - <a href='https://github.com/aodn/imos-toolbox/tree/v2.5/AutomaticQC/imosVerticalVelocityQC.m'>imosVerticalVelocityQC</a> - Compulsory</h3>
+<h3>Vertical velocity test - <a href='https://github.com/aodn/imos-toolbox/blob/2.5/AutomaticQC/imosVerticalVelocityQC.m'>imosVerticalVelocityQC</a> - Compulsory</h3>
 
 imosVerticalVelocityQC checks vertical velocity values against a maximum threshold.<br>
 <br>
@@ -441,7 +441,7 @@ This test is part of a procedure implemented by the U.S. National Data Buoy Cent
 <br>
 This same methodology has been applied for the Quality Control of the mooring data collected during the INSTANT (International Nusantara STratification ANd Transport program) deployments in the outflow straits - Lombok Strait and Timor Passage. In addition, the determination of the parameters used in this methodology has been described by Janet Sprintal (2007) in this <a href='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/ADCP/INSTANTdataQC_v5.pdf'>document</a> (see Appendix 2). Its result specified the default parameters values used in the QC procedure.<br>
 <br>
-<h3>ADCP echo intensity test - <a href='https://github.com/aodn/imos-toolbox/tree/v2.5/AutomaticQC/imosEchoIntensityVelocitySetQC.m'>imosEchoIntensityVelocitySetQC</a> - Optional</h3>
+<h3>ADCP echo intensity test - <a href='https://github.com/aodn/imos-toolbox/blob/2.5/AutomaticQC/imosEchoIntensityVelocitySetQC.m'>imosEchoIntensityVelocitySetQC</a> - Optional</h3>
 
 imosEchoIntensityVelocitySetQC looks at the difference in echo intensity between adjacent vertical bins. When this difference is greater than a certain threshold for at least 3 beams, this means an obstacle (surface or bottom) is detected and from there, any further bin is flagged bad. This test is available at ones discretion who is fully aware of the algorithm and <b>demands expertise to set relevant thresholds for each dataset</b>.<br>
 <br>
@@ -458,7 +458,7 @@ This test is part of a procedure implemented by the U.S. National Data Buoy Cent
 <br>
 This same methodology has been applied for the Quality Control of the mooring data collected during the INSTANT (International Nusantara STratification ANd Transport program) deployments in the outflow straits - Lombok Strait and Timor Passage. In addition, the determination of the parameters used in this methodology has been described by Janet Sprintal (2007) in this <a href='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/ADCP/INSTANTdataQC_v5.pdf'>document</a> (see Appendix 2). Its result specified the default parameters values used in the QC procedure.<br>
 <br>
-<h3>ADCP correlation magnitude test - <a href='https://github.com/aodn/imos-toolbox/tree/v2.5/AutomaticQC/imosCorrMagVelocitySetQC.m'>imosCorrMagVelocitySetQC</a> - Compulsory</h3>
+<h3>ADCP correlation magnitude test - <a href='https://github.com/aodn/imos-toolbox/blob/2.5/AutomaticQC/imosCorrMagVelocitySetQC.m'>imosCorrMagVelocitySetQC</a> - Compulsory</h3>
 
 imosCorrMagVelocitySetQC test checks that there is sufficient signal to noise ratio to obtain good quality data via the measure of a pulse-to-pulse correlation in a ping. At each bin, if at least 2 beams see their correlation value greater than a threshold value then the sample at that bin passes the test.<br>
 <br>
@@ -475,7 +475,7 @@ This test is part of a procedure implemented by the U.S. National Data Buoy Cent
 <br>
 This same methodology has been applied for the Quality Control of the mooring data collected during the INSTANT (International Nusantara STratification ANd Transport program) deployments in the outflow straits - Lombok Strait and Timor Passage. In addition, the determination of the parameters used in this methodology has been described by Janet Sprintal (2007) in this <a href='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/ADCP/INSTANTdataQC_v5.pdf'>document</a> (see Appendix 2). Its result specified the default parameters values used in the QC procedure.<br>
 <br>
-<h3>ADCP percent good test - <a href='https://github.com/aodn/imos-toolbox/tree/v2.5/AutomaticQC/imosPercentGoodVelocitySetQC.m'>imosPercentGoodVelocitySetQC</a> - Optional</h3>
+<h3>ADCP percent good test - <a href='https://github.com/aodn/imos-toolbox/blob/2.5/AutomaticQC/imosPercentGoodVelocitySetQC.m'>imosPercentGoodVelocitySetQC</a> - Optional</h3>
 
 imosPercentGoodVelocitySetQC test checks that the percentage of good 3 beams and 4 beams solutions is greater than a certain threshold. A percentage of bad solution is based on low correlation and fish detection. This test is available at ones discretion who is fully aware of the algorithm and <b>demands expertise to set relevant thresholds for each dataset</b>.<br>
 <br>
@@ -490,7 +490,7 @@ This test is part of a procedure implemented by the U.S. National Data Buoy Cent
 <br>
 This same methodology has been applied for the Quality Control of the mooring data collected during the INSTANT (International Nusantara STratification ANd Transport program) deployments in the outflow straits - Lombok Strait and Timor Passage. In addition, the determination of the parameters used in this methodology has been described by Janet Sprintal (2007) in this <a href='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/ADCP/INSTANTdataQC_v5.pdf'>document</a> (see Appendix 2). Its result specified the default parameters values used in the QC procedure.<br>
 <br>
-<h3>ADCP error velocity test - <a href='https://github.com/aodn/imos-toolbox/tree/v2.5/AutomaticQC/imosErrorVelocitySetQC.m'>imosErrorVelocitySetQC</a> - Optional</h3>
+<h3>ADCP error velocity test - <a href='https://github.com/aodn/imos-toolbox/blob/2.5/AutomaticQC/imosErrorVelocitySetQC.m'>imosErrorVelocitySetQC</a> - Optional</h3>
 
 imosErrorVelocitySetQC test checks that the horizontal error velocity (difference between two independant estimates, basically two pair of beams) is smaller than a certain threshold so that the assumption of hozontal flow homogeneity is reasonable. This test is only available in 4 beams solution and shouldn't flag as bad any 3 beam solution. This test is available at ones discretion who is fully aware of the algorithm and <b>demands expertise to set relevant thresholds for each dataset</b>.<br>
 <br>
@@ -505,7 +505,7 @@ This test is part of a procedure implemented by the U.S. National Data Buoy Cent
 <br>
 This same methodology has been applied for the Quality Control of the mooring data collected during the INSTANT (International Nusantara STratification ANd Transport program) deployments in the outflow straits - Lombok Strait and Timor Passage. In addition, the determination of the parameters used in this methodology has been described by Janet Sprintal (2007) in this <a href='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/ADCP/INSTANTdataQC_v5.pdf'>document</a> (see Appendix 2). Its result specified the default parameters values used in the QC procedure.<br>
 <br>
-<h3>ADCP tier 2 profile test - <a href='https://github.com/aodn/imos-toolbox/tree/v2.5/AutomaticQC/imosTier2ProfileVelocitySetQC.m'>imosTier2ProfileVelocitySetQC</a> - Optional</h3>
+<h3>ADCP tier 2 profile test - <a href='https://github.com/aodn/imos-toolbox/blob/2.5/AutomaticQC/imosTier2ProfileVelocitySetQC.m'>imosTier2ProfileVelocitySetQC</a> - Optional</h3>
 
 imosTier2ProfileVelocitySetQC test checks that more than 50% of the bins in the water column (imosEchoIntensityVelocitySetQC test gives where the surface/bottom starts) in a profile have passed all of the 5 other velocity tests otherwise the entire profile fails. This test is available at ones discretion who is fully aware of the algorithm and <b>demands expertise to set relevant thresholds for each dataset</b>.<br>
 <br>
@@ -522,7 +522,7 @@ The bin samples that pass the test are the ones passing the 5 sub-tests and whic
 
 This test is part of a procedure implemented by the U.S. National Data Buoy Center, MI, and detailed in <a href='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/ADCP/adcp_qc.pdf'>Crout et al. (2005)</a>. Thanks to Rebecca Cowley (CSIRO Hobart) this procedure has been corrected from a mis-interpretation, putting more faith into the original document from RDI <a href='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/ADCP/ADCP_Data_QA-QC_App_Note.pdf'>Darryl R Symonds (2006)</a>.<br>
 <br>
-<h3>Historical manual QC test - <a href='https://github.com/aodn/imos-toolbox/tree/v2.5/AutomaticQC/imosHistoricalManualSetQC.m'>imosHistoricalManualSetQC</a> - Compulsory</h3>
+<h3>Historical manual QC test - <a href='https://github.com/aodn/imos-toolbox/blob/2.5/AutomaticQC/imosHistoricalManualSetQC.m'>imosHistoricalManualSetQC</a> - Compulsory</h3>
 
 Anytime a manual QC is performed, a .mqc file is created/updated with a new information about what has been flagged where and with with which flag and comment. The file is at the same location as the input file and has the same radical name.<br>
 <br>
@@ -535,7 +535,7 @@ These QC procedures are still under development/validation and should only be us
 # climatologyRangeQC<br>
 # teledyneSetQC<br>
 <br>
-<h3>Climatology range test - <a href='https://github.com/aodn/imos-toolbox/tree/v2.5/AutomaticQC/climatologyRangeQC.m'>climatologyRangeQC</a></h3>
+<h3>Climatology range test - <a href='https://github.com/aodn/imos-toolbox/blob/2.5/AutomaticQC/climatologyRangeQC.m'>climatologyRangeQC</a></h3>
 
 climatologyRangeQC checks parameter's values against a climatology. In order to perform this test, you need a climatology file for each of your mooring site. In your toolboxProperties.txt configuration file, make sure the directory where lay those climatology files is documented :<br>
 <br>
@@ -565,7 +565,7 @@ If the site information is not documented in the metadata, the data set doesn't 
 <br>
 If a sample has its depth value further than the closest depth in the climatology + 2 times the vertical resolution of this climatology then this sample won't be QC'd.<br>
 <br>
-<h3>Teledyne ADCP tests - <a href='https://github.com/aodn/imos-toolbox/tree/v2.5/AutomaticQC/teledyneSetQC.m'>teledyneSetQC</a> - Optional</h3>
+<h3>Teledyne ADCP tests - <a href='https://github.com/aodn/imos-toolbox/blob/2.5/AutomaticQC/teledyneSetQC.m'>teledyneSetQC</a> - Optional</h3>
 
 imosTeledyneSetQC works for any 4 beam ADCP which provides horizontal and vertical current velocity <b>and</b> quality parameters ECUR(error_sea_water_velocity), ADCP_GOOD(adcp_percentage_good), ABSI(acoustic_backscatter_intensity) and ADCP_CORR(adcp_correlation_magnitude). These parameters are basically provided by all the Workhorse ADCPs manufactured by Teledyne RD Instruments. This test is available at ones discretion who is fully aware of the algorithm used. This powerful test however <b>demands expertise to set relevant thresholds for each dataset</b>.<br>
 <br>
