@@ -28,7 +28,7 @@ Two options are available:
 
   * Checkout the 2.5 branch from the GitHub repository:
 
-This option is the best to easily benefit from regular updates and fixes provided for the 2.5 branch. Itassumes that you are familiar with using [Git](https://git-scm.com/about) and [GitHub](https://github.com/). Git can easily be installed on [Linux, Mac and Windows](https://git-scm.com/downloads). Git for Windows comes with Git BASH which provides a BASH environment like in any Linux/Unix/Mac terminal. 
+This option is the best to easily benefit from regular updates and fixes provided for the 2.5 branch. It assumes that you are familiar with using [Git](https://git-scm.com/about) and [GitHub](https://github.com/). Git can easily be installed on [Linux, Mac and Windows](https://git-scm.com/downloads). Git for Windows comes with Git BASH which provides a BASH environment like in any Linux/Unix/Mac terminal. 
 
 In command line, this is how you could set up the 2.5 branch of the toolbox:
 
@@ -87,6 +87,8 @@ Now let's have a look at the nature of the conflicts one file at a time:
 
 ```bash
 git diff MY_NEW_BRANCH..2.5 -- toolboxProperties.txt
+```
+```diff
 diff --git a/toolboxProperties.txt b/toolboxProperties.txt
 index 5d77349..bf710d5 100644
 --- a/toolboxProperties.txt
