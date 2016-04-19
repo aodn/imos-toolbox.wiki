@@ -28,9 +28,12 @@ Two options are available:
 
   * Checkout the 2.5 branch from the GitHub repository:
 
-This option assumes that you are familiar with using [Git](https://en.wikipedia.org/wiki/Git_%28software%29) or any other Git client and [GitHub](https://en.wikipedia.org/wiki/GitHub). With Git, you should perform the following commands in a terminal in the directory you would like the toolbox to be:
+This option is the best to easily benefit from regular updates and fixes provided for the 2.5 branch. Itassumes that you are familiar with using [Git](https://git-scm.com/about) and [GitHub](https://github.com/). Git can easily be installed on [Linux, Mac and Windows](https://git-scm.com/downloads). Git for Windows comes with Git BASH which provides a BASH environment like in any Linux/Unix/Mac terminal. 
+
+In command line, this is how you could set up the 2.5 branch of the toolbox:
 
 ```bash
+cd PATH_TO_WHERE_I_WANT_THE_TOOLBOX/
 git clone https://github.com/aodn/imos-toolbox.git
 cd imos-toolbox
 git checkout 2.5
@@ -42,11 +45,90 @@ Now you have a clone of the 2.5 branch of the toolbox and any time there is a cr
 git pull
 ```
 
+If you have created a GitHub account then you can [watch](https://help.github.com/articles/watching-repositories/) the toolbox GitHub repo and be notified about anything that is happening related to the toolbox. This is also how you will be notified of new releases.
+
+Most of the time there shouldn't be any conflict with your configuration files so you can keep your configuration intact across updated sub-versions.
+
+To give you an example in case there is a conflict with one file this is what it could look like:
+
+```bash
+git pull
+remote: Counting objects: 5, done.
+remote: Compressing objects: 100% (5/5), done.
+remote: Total 5 (delta 1), reused 0 (delta 0), pack-reused 0
+Unpacking objects: 100% (5/5), done.
+From https://github.com/aodn/imos-toolbox
+   af92a16..c1187a6  2.5        -> origin/2.5
+   b46e023..d598814  master     -> origin/master
+ * [new tag]         v2.5.6     -> v2.5.6
+Updating 6baa8f3..c1187a6
+error: Your local changes to the following files would be overwritten by merge:
+        toolboxProperties.txt
+Please, commit your changes or stash them before you can merge.
+Aborting
+```
+
+then I recommend you create a new branch to which you will commit your changes responsible for conflicts:
+
+```bash
+git checkout -b MY_NEW_BRANCH
+git add toolboxProperties.txt
+git commit -m 'conflicting files'
+```
+
+Let's go back to branch 2.5, we should now be able to pull updates:
+
+```bash
+git checkout 2.5
+git pull
+```
+
+Now let's have a look at the nature of the conflicts one file at a time:
+
+```bash
+git diff MY_NEW_BRANCH..2.5 -- toolboxProperties.txt
+diff --git a/toolboxProperties.txt b/toolboxProperties.txt
+index 5d77349..bf710d5 100644
+--- a/toolboxProperties.txt
++++ b/toolboxProperties.txt
+@@ -1,6 +1,6 @@
+ % filename or ODBC DSN of MS-ACCESS deployment database
+ % ex. : /home/ggalibert/OceanDB.mdb or imos-ddb
+-toolbox.ddb = /home/ggalibert/OceanDB.mdb
++toolbox.ddb =
+
+ % or full connection details to other kind of deployment database :
+ % class name of JDBC database driver
+@@ -91,3 +91,12 @@ saveGraph.imgType   = png
+ % visual QC plots export properties
+ visualQC.export = true
+ visualQC.fastScatter = true
++
++% default nonspecialized scalar colormap and number of colour steps
++% jet | parula | viridis
++visualQC.defaultColormap = parula
++visualQC.ncolors = 64
++
++% simple zbuffering of markers if using fallback fastScatterMesh plot (fastScatter = false)
++% 'ascending', 'descending', 'triangle', 'vee', 'flat', 'parabolic', 'hamming', 'hann'
++visualQC.zbuffer = triangle
+```
+
+The first change is my path to my deployment database which has been reset. This was the conflict and I want to keep this local change so I should open toolboxProperties.txt and document the path to my deployment database back in it. I can see that my new version of toolboxProperties.txt includes some new entries that doesn't impact any of my existing personal changes so I can leave them.
+
+Of course if your conflicts involve more than one file then you would need to fix them one after the other.
+
+I can now delete my temporary MY_NEW_BRANCH branch:
+
+```bash
+git branch -D MY_NEW_BRANCH
+```
+
   * Download and unzip an archive:
 
-Download the [latest release](https://github.com/aodn/imos-toolbox/releases/latest). Most of the users should only use these releases. Archives of the [current unstable working copy](https://github.com/aodn/imos-toolbox/archive/master.zip) of the master branch should only be used for test purpose and not in any case to deliver data to eMII. Extract the archive to a directory of your choice.
-
 This option is easier but the drawback is that you will have to re-install updated 2.5.x versions and especially port your configuration files from one version to the next manually.
+
+Download the [latest release](https://github.com/aodn/imos-toolbox/releases/latest). Most of the users should only use these releases. Archives of the [current unstable working copy](https://github.com/aodn/imos-toolbox/archive/master.zip) of the master branch should only be used for test purpose and not in any case to deliver data to eMII. Extract the archive to a directory of your choice.
 
 ### Configure Deployment Database ###
 
