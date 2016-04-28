@@ -16,7 +16,7 @@ This page provides an overview of the steps required in order to get the IMOS To
 
 ### Install Matlab Component Runtime ###
 
-In order to run the standalone version of the Toolbox, you must first install the Matlab Component Runtime (MCR). You can download the proper MCR installer [here](http://binary.aodn.org.au/?prefix=static/MCRInstaller/) :
+In order to run the standalone version of the Toolbox, you must first install the Matlab Component Runtime (MCR). You can download the proper MCR installer [here](http://content.aodn.org.au/?prefix=Binaries/MCRInstaller/) :
 
   * imos-toolbox >= version 2.3 : MCRInstaller\_8.0, choose according to your operating system.
 
@@ -57,9 +57,9 @@ Download the [latest release](https://github.com/aodn/imos-toolbox/releases/late
 
 ### Configure Deployment Database ###
 
-Since imos-toolbox version 2.0, in addition to the MS-Access deployment database (template provided in the [downloads](http://binary.aodn.org.au/?prefix=static/imos-toolbox/) page), it is also possible to connect to any user-specific database providing its schema complies to a minimum requirements.
+Since imos-toolbox version 2.0, in addition to the MS-Access deployment database (template provided in the [downloads](http://content.aodn.org.au/?prefix=Binaries/imos-toolbox/) page), it is also possible to connect to any user-specific database providing its schema complies to a minimum requirements.
 
-Since version 2.5.5, a deployment database in CSV file format is also supported. A template with example entries can be found in the [downloads](http://binary.aodn.org.au/?prefix=static/imos-toolbox/) page).
+Since version 2.5.8, a deployment database in CSV file format is also supported. A template with example entries can be found in the [downloads](http://content.aodn.org.au/?prefix=Binaries/imos-toolbox/) page).
 
 Limitations have been observed such that it is not possible to open the current 32bit version of the deployment database with a Microsoft Access software 64bit. A workaround may be to convert the .mdb to .accdb. Be aware that once you convert to .accdb you cannot go back to .mdb without a fair amount of manual copying to rebuild the .mdb.
 
