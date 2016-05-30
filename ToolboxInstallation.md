@@ -108,7 +108,7 @@ The main drawback here is the amount of Java Heap memory needed by the Java Virt
 
 #### CSV files ####
 
-A deployment database template (existing entries are provided as examples) is available [here|http://content.aodn.org.au/?prefix=Binaries/imos-toolbox/] and follows the structure of the MS-Access deployment database schema.
+A deployment database template (existing entries are provided as examples) is available [here](http://content.aodn.org.au/?prefix=Binaries/imos-toolbox/) and follows the structure of the MS-Access deployment database schema.
 
 In order to use it with the toolbox one must document the following entries in `toolboxProperties.txt`:
 
