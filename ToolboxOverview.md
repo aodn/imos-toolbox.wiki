@@ -9,7 +9,7 @@
 
 ## Overview ##
 
-The IMOS Matlab Toolbox aims to provide an automated, easy to use interface for converting raw instrument data into IMOS compatible NetCDF files, ready for handover to eMII. The first stage of this project is underway, and is specifically targeting 'delayed mode' data; in other words, data which is manually retrieved from long-term mooring sites.
+The IMOS Matlab Toolbox aims to provide an automated, easy to use interface for converting raw instrument data into IMOS compatible NetCDF files, ready for handover to AODN. The first stage of this project is underway, and is specifically targeting 'delayed mode' data; in other words, data which is manually retrieved from long-term mooring sites.
 
 Typical usage of the Toolbox would proceed as follows:
 
@@ -18,7 +18,7 @@ Typical usage of the Toolbox would proceed as follows:
   1. User performs pre-processing routines over data set, such as depth calculation for each sensor, time offset to UTC time...
   1. User executes semi-automatic QC procedures over data set, such as time and location checks, in/out of water flagging, range checks, spike detection, stationarity checks...
   1. User performs manual QC over data via interactive display.
-  1. Toolbox generates eMII/IMOS compatible NetCDF files containing metadata and data at non QC'd and QC'd levels, along with plots of the data in png format.
+  1. Toolbox generates AODN/IMOS compatible NetCDF files containing metadata and data at non QC'd and QC'd levels, along with plots of the data in png format.
 
 While the Toolbox will be designed to execute with minimal user intervention (apart from semi-automatic QC procedures configuration and manual quality control), the Matlab source will be available for users who wish to contribute to the existing code with new features, have more fine grained control over the execution flow, or who wish to integrate the Toolbox into an existing Matlab codebase. The Toolbox will be made available to all.
 

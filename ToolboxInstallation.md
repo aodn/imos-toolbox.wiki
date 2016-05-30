@@ -53,7 +53,7 @@ Most of the time there shouldn't be any conflict with your configuration files s
 
 This option is easier but the drawback is that you will have to re-install updated 2.5.x versions and especially port your configuration files from one version to the next manually.
 
-Download the [latest release](https://github.com/aodn/imos-toolbox/releases/latest). Most of the users should only use these releases. Archives of the [current unstable working copy](https://github.com/aodn/imos-toolbox/archive/master.zip) of the master branch should only be used for test purpose and not in any case to deliver data to eMII. Extract the archive to a directory of your choice.
+Download the [latest release](https://github.com/aodn/imos-toolbox/releases/latest). Most of the users should only use these releases. Archives of the [current unstable working copy](https://github.com/aodn/imos-toolbox/archive/master.zip) of the master branch should only be used for test purpose and not in any case to deliver data to AODN. Extract the archive to a directory of your choice.
 
 ### Configure Deployment Database ###
 
@@ -146,7 +146,7 @@ Only high level users should be interested in using the source code, for example
 
 ### Download and install ###
 
-Git fork or clone the [GitHub repo](https://github.com/aodn/imos-toolbox) and checkout branch 2.5 or download the [latest release](https://github.com/aodn/imos-toolbox/releases/latest). Most of the users should only use these releases. Archives of the [current unstable working copy](https://github.com/aodn/imos-toolbox/archive/master.zip) of the master branch should only be used for test purpose and not in any case to deliver data to eMII. Extract the archive to a directory of your choice.
+Git fork or clone the [GitHub repo](https://github.com/aodn/imos-toolbox) and checkout branch 2.5 or download the [latest release](https://github.com/aodn/imos-toolbox/releases/latest). Most of the users should only use these releases. Archives of the [current unstable working copy](https://github.com/aodn/imos-toolbox/archive/master.zip) of the master branch should only be used for test purpose and not in any case to deliver data to AODN. Extract the archive to a directory of your choice.
 
 Before you can use the toolbox, you must configure the deployment database.
 

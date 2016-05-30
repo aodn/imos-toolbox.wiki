@@ -27,7 +27,7 @@ imosHistoricalManualSetQC QC procedure reads any existing .mqc file so that any 
 
 This "official IMOS standard set of procedures" and their suggested parameters will always be under ongoing development/validation so any feedback or comment is welcome.<br>
 <br>
-IMOS recommends that processed data files sent to eMII data centre should only be QC'd with official IMOS standard sets of procedures. These tests are identified by the prefix "imos". Other unofficial procedures may be available for test purpose only.<br>
+IMOS recommends that processed data files sent to AODN data centre should only be QC'd with official IMOS standard sets of procedures. These tests are identified by the prefix "imos". Other unofficial procedures may be available for test purpose only.<br>
 <br>
 These sets of QC procedures have been mainly designed to check physical variables such as temperature, salinity, velocity and pressure/depth collected either on moorings (time series) or while performing CTD profiles/casts from a boat at a specific station. Some are identified as compulsory while others are optional and should only been used when the data processor has checked that they improve the result of the QC.<br>
 <br>
@@ -530,7 +530,7 @@ imosHistoricalManualSetQC QC procedure reads any existing .mqc file so that any 
 <br>
 <h2>Other procedures descriptions</h2>
 
-These QC procedures are still under development/validation and should only be used with full knowledge for test purpose. IMOS do not recommend these tests to be performed on data files that will be sent to eMII data centre.<br>
+These QC procedures are still under development/validation and should only be used with full knowledge for test purpose. IMOS do not recommend these tests to be performed on data files that will be sent to AODN data centre.<br>
 <br>
 # climatologyRangeQC<br>
 # teledyneSetQC<br>

@@ -6,7 +6,7 @@ This document intends to outline a set of 'use cases' for the IMOS Toolbox softw
 
 # Use Case: Data Processing #
 
-This use case describes the most likely common usage scenario of the Toolbox. This is the process followed when a user has a data set for which he/she wishes to generate IMOS compliant NetCDF files for submission to eMII.
+This use case describes the most likely common usage scenario of the Toolbox. This is the process followed when a user has a data set for which he/she wishes to generate IMOS compliant NetCDF files for submission to AODN.
 
   1. User loads instruments data files into the Toolbox using the deployment database.
   1. User runs pre-processing routines over data sets.
@@ -17,7 +17,7 @@ This use case describes the most likely common usage scenario of the Toolbox. Th
   1. After visual inspection, if necessary user performs some manual QC over data sets.
   1. User exports data to NetCDF file(s).
   1. User checks NetCDF file(s) name and content (data + metadata) using tools like ncdump and ncBrowse.
-  1. User submits file(s) to eMII.
+  1. User submits file(s) to AODN.
 
 # Use Case: Data verification #
 
