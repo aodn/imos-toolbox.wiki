@@ -106,6 +106,18 @@ The main drawback here is the amount of Java Heap memory needed by the Java Virt
   * Add a java.opts file in the root directory of the toolbox, that is to say next to imosToolbox.m, which includes (without the double quotes) : "-Xmx2g". This way we're telling Java to allocate 2Gb of Heap memory. Then start either Matlab or any standalone binary executable from the root directory of the toolbox. This is the preferred method and only available one for use in standalone.
   * For non standalone instalation, in Matlab, via Preferences, in General -> Java Heap Memory and then set it to the maximum (2Gb is a minimum for AIMS database for example).
 
+#### CSV files ####
+
+A deployment database template (existing entries are provided as examples) is available [here|http://content.aodn.org.au/?prefix=Binaries/imos-toolbox/] and follows the structure of the MS-Access deployment database schema.
+
+In order to use it with the toolbox one must document the following entries in `toolboxProperties.txt`:
+
+```
+toolbox.ddb = csv
+...
+toolbox.ddb.connection = path_to_the_directory_where_you_keep_the_csv_files
+```
+
 #### Other database ####
 
 Your deployment database architecture has to follow a [[minimum interface requirements|DeploymentDatabase#interface-requirements]] to prevent the toolbox from crashing. Then to be able to query it through the toolbox, you must put the driver (.jar file) used to connect to it in the Java directory and set the relevant `toolbox.ddb.*` properties (in `toolboxProperties.txt`) properly. Since version 2.5, postgresql-9.4-1201.jdbc4.jar is included by default since Posgresql is used by CSIRO for their deployment database.
