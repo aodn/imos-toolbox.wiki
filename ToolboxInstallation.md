@@ -113,9 +113,7 @@ A deployment database template (existing entries are provided as examples) is av
 In order to use it with the toolbox one must document the following entries in `toolboxProperties.txt`:
 
 ```
-toolbox.ddb = csv
-...
-toolbox.ddb.connection = path_to_the_directory_where_you_keep_the_csv_files
+toolbox.ddb = path_to_the_directory_where_you_keep_the_csv_files
 ```
 
 #### Other database ####
