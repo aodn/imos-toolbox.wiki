@@ -38,7 +38,7 @@ In order to have consistency over processed data files and to make results easie
 <ol><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#impossible-date-test---imosimpossibledateqc---compulsory'>*imosImpossibleDateQC*</a> (compulsory)<br>
 </li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#impossible-location-test---imosimpossiblelocationsetqc---compulsory'>*imosImpossibleLocationSetQC)</a> (compulsory)<br>
 </li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#inout-water-test---imosinoutwaterqc---compulsory'>*imosInOutWaterQC*</a> (compulsory)<br>
-</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#global_range_test---imosglobalrangeqc---compulsory'>*imosGlobalRangeQC*</a> (compulsory)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#global-range-test---imosglobalrangeqc---compulsory'>*imosGlobalRangeQC*</a> (compulsory)<br>
 </li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#regional-range-test---imosregionalrangeqc---optional'>imosRegionalRangeQC</a> (optional)<br>
 </li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#impossible-depth-test---imosimpossibledepthqc---compulsory'>*imosImpossibleDepthQC*</a> (compulsory)<br>
 </li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#rate-of-change-test---imosrateofchangeqc---optional'>imosRateOfChangeQC</a> (optional)<br>
