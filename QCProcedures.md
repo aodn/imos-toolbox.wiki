@@ -165,7 +165,7 @@ imosInOutWaterQC test raises an error if time values are significantly out again
 <br>
 <h3>Global range test - <a href='https://github.com/aodn/imos-toolbox/blob/2.5/AutomaticQC/imosGlobalRangeQC.m'>imosGlobalRangeQC</a> - Compulsory</h3>
 
-imosGlobalRangeQC checks that the parameter's values are within a global valid range. The default list of parameters impacted by this test is found in imosGlobalRangeQC.txt.<br>
+imosGlobalRangeQC checks that the parameter's values are within a global valid range. The default list of parameters impacted by this test is found in <a href='https://github.com/aodn/imos-toolbox/blob/2.5/AutomaticQC/imosGlobalRangeQC.txt'>AutomaticQC\imosGlobalRangeQC.txt</a>.<br>
 <br>
 <table><thead><th> <b>Parameters checked</b> </th><th> <b>Pass test flag</b> </th><th> <b>Fail test flag</b> </th></thead><tbody>
 <tr><td>TEMP, PSAL, PRES, PRES_REL, DEPTH, CPHL, CHLU, CHLF, DOXY, DOX1, DOX2, UCUR, VCUR, WCUR, CDIR, CSPD</td><td>1-Good data            </td><td>4-Bad data             </td></tr></tbody></table>
