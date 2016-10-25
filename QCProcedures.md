@@ -380,7 +380,7 @@ In the case of upward looking ADCPs, the measured depth at the instrument is the
 <table><thead><th> <b>Parameters checked</b> </th><th> <b>Pass test flag</b> </th><th> <b>Fail test flag</b> </th></thead><tbody>
 <tr><td>UCUR, VCUR, WCUR, CSPD, CDIR</td><td>1-Good data            </td><td>4-Bad data             </td></tr></tbody></table>
 
-The samples that pass the test are the ones with HEIGHT_ABOVE_SENSOR values verifying <code>depth of bin &gt; (instrument depth * cos(beam angle) + 1/2 * bin size)</code>. The following figure illustrates the case of an ADCP set on the sea bottom :<br>
+The samples that pass the test are the ones with HEIGHT_ABOVE_SENSOR values verifying <code>depth of bin &gt; contaminated depth</code> with <code>contaminated depth = instrument depth - (instrument depth * cos(beam angle) + 1/2 * bin size)</code>. The following figure illustrates the case of an ADCP set on the sea bottom :<br>
 <br>
 <img src='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/sideLobeEffect.png' />
 
