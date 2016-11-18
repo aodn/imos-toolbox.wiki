@@ -201,9 +201,9 @@ exclude,       ADCP
 
 ## Salinity calculation - salinityPP ##
 
-salinityPP adds a salinity variable to the given data sets, if they contain conductivity, temperature and pressure/depth variables.
+salinityPP adds a salinity variable to the given data sets, if they contain conductivity, temperature and pressure/depth/nominal depth variables.
 
-This function uses the [Gibbs-SeaWater toolbox (TEOS-10)](http://www.teos-10.org/) to derive salinity data from conductivity, temperature and pressure/depth. It adds the salinity data as a new variable in the data sets. Data sets which do not contain conductivity, temperature and pressure/depth variables or which already contain a salinity variable are left unmodified.
+This function uses the [Gibbs-SeaWater toolbox (TEOS-10)](http://www.teos-10.org/) to derive salinity data from conductivity, temperature and pressure/depth/nominal depth. It adds the salinity data as a new variable in the data sets. Data sets which do not contain conductivity, temperature and pressure/depth/nominal depth variables or which already contain a salinity variable are left unmodified.
 
 ## Assess CTD cast surface soak - soakStatusPP ##
 
