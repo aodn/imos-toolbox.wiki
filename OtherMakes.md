@@ -4,9 +4,13 @@
 
 This page lists the rest of the instrument Makes and Models which are supported by the toolbox, and the data formats required for each of them. If you have some data from an unsupported instrument or format, [submit an issue](https://github.com/aodn/imos-toolbox/issues) with details and files examples, and I'll look into adding support for this new instrument/format.
 
+## Aanderaa RCM ##
+
+The toolbox is able to parse a .txt ASCII file from an Aaderaa MCR-8 and Seaguard RCM. It uses the **RCM** parser.
+
 ## JFE Infinity logger model ACLW2-USB ##
 
-The toolbox is able to parse a .csv ASCII file from a JFE Infinity logger model ACLW2-USB using the **infinitySDLogger** parser. The file looks like:
+The toolbox is able to parse a .csv ASCII file from a JFE Infinity logger model ACLW2-USB produced by firmware v1.57 or JFE siftware v1.06. It uses the **infinitySDLogger** parser. A file produced by firmware v1.57 looks like:
 ```
 //Infinity SDlogger
 //Ver1.57
@@ -140,6 +144,74 @@ Example :
 7	01.04.12 00:24:00	25,51
 8	01.04.12 00:28:00	25,49
 9	01.04.12 00:32:00	25,25
+```
+
+## Star Oddi - Starmon DST ##
+
+The toolbobx is able to read the data from a .DAT file retrieved from a Starmon DST Tilt or Starmon DST CTD, using the **StarmonDST** parser.
+DST Tilt format consists in:
+```
+#0	Date-time:	29/10/2013 12:55:14 AM
+#1	Recorder:	3X1010
+#2	File type:	1
+#3	Columns:	6
+#4	Channels:	4
+#5	Field separation:	0
+#6	Decimal point:	1
+#7	Date def.:	0	0
+#8	Time def.:	0
+#9	Channel 1:	Temperature(°C)	Temp(°C)	3	1
+#10	Channel 2:	Depth(m)	Depth(m)	3	2
+#11	Reconvertion:	0
+#14	Channel 3:	Pitch(°)	Pitch(°)	1	1
+#18	Channel 4:	Roll(°)	Roll(°)	1	1
+#19	Line color:	1	2	3	4
+#30	Trend Type Number:	1
+#33	Limit Temp. Corr. OTCR:	0
+1	14.07.12 00:00:00	6.146	-46.861	-6.3	-0.2
+2	14.07.12 00:10:00	6.216	-46.706	-1.2	-0.2
+3	14.07.12 00:20:00	6.287	-46.552	1.9	-1.9
+4	14.07.12 00:30:00	6.357	-47.344	0.2	-2.9
+5	14.07.12 00:40:00	6.462	-46.640	-2.3	-0.7
+6	14.07.12 00:50:00	6.602	-46.808	3.4	-4.0
+7	14.07.12 01:00:00	6.706	-47.052	-2.3	-1.2
+8	14.07.12 01:10:00	6.846	-47.222	3.2	-3.3
+9	14.07.12 01:20:00	6.950	-46.996	2.4	-3.3
+10	14.07.12 01:30:00	7.088	-47.168	0.1	-1.0
+...
+```
+
+While DST CTD format is:
+```
+#B	Created:	12/12/2016 15:49:24
+#5	Field separation:	0
+#2	Date & Time:	1
+#6	Decimal point:	.
+#7	Date def.:	dd/mm/yyyy	/
+#8	Time def.:	:
+##	Axis	0	Temperature(°C)	clRed	False
+##	Series	0	Temp(°C)	clRed	0	Temp(°C)	2
+##	Axis	1	Pressure(Bar)	clBlue	False
+##	Series	1	Press(Bar)	clBlue	1	Press(Bar)	2
+##	Axis	2	Salinity(psu)	clGreen	False
+##	Series	2	Salinity(psu)	clGreen	2	Salinity(psu)	2
+##	Axis	3	Conductivity(mS/cm)	$00FF80FF	False
+##	Series	3	Conduct(mS/cm)	$00FF80FF	3	Conduct(mS/cm)	2
+##	Axis	4	Sound Velocity(m/sec)	$00404080	False
+##	Series	4	Sound Velocity(m/sec)	$00404080	4	Velocity(m/sec)	2
+##	Recorder	2	DST CTD	8171
+##	Chart	2S8171DAT	
+#D	Data:	87216	02/03/2016 00:00:00	29/12/2016 19:55:00
+1	02/03/2016 00:00:00	15.33	-0.06	0.00	0.00	1466.34
+2	02/03/2016 00:05:00	15.46	-0.06	0.00	0.00	1466.77
+3	02/03/2016 00:10:00	15.61	-0.06	0.00	0.00	1467.29
+4	02/03/2016 00:15:00	15.82	-0.06	0.00	0.00	1468.03
+5	02/03/2016 00:20:00	16.00	-0.06	0.00	0.00	1468.65
+6	02/03/2016 00:25:00	16.18	-0.06	0.00	0.00	1469.27
+7	02/03/2016 00:30:00	16.36	-0.06	0.00	0.00	1469.89
+8	02/03/2016 00:35:00	16.54	-0.06	0.00	0.00	1470.50
+9	02/03/2016 00:40:00	16.72	-0.06	0.00	0.00	1471.11
+10	02/03/2016 00:45:00	16.93	-0.07	0.00	0.00	1471.81
 ```
 
 ## ReefNet Sensus Ultra logger ##
