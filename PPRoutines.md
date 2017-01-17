@@ -205,9 +205,9 @@ The algorithm selects the nearest neighbours and displays the default choices in
 
 [![depthPP_default.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/depthPP_default.png)](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/depthPP_default.png)
 
-We can see that the first line within the window reflects our choices in depthPP.txt. Most of the instruments have pressure measurements from which DEPTH will be computed, except for the first one. Unfortunatelly for this one, we have only one nearest pressure sensor (no need to take into accound the second one in this case since it is lying above the instrument too).
+We can see that the first line within the window reflects our choices in depthPP.txt (any family, but no ADCP). Most of the instruments have pressure measurements from which DEPTH will be computed, except for the first one. Unfortunatelly for this one, we have only one nearest pressure sensor (no need to take into accound the second one in this case since it is lying above the instrument too).
 
-If we were to change the content of depthPP.txt and wanted the window to reflect this, we would have to click on ithe button "Reset parameters, restart from depthPP.txt".
+If we were to change the content of depthPP.txt and wanted the window to reflect this, we would have to click on the button "Reset parameters, restart from depthPP.txt".
 
 We can update the nearest neighbours that should be taken into account:
 
@@ -216,6 +216,8 @@ We can update the nearest neighbours that should be taken into account:
 Or update the method used from which DEPTH will be computed:
 
 [![depthPP_changeMethod.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/depthPP_changeMethod.png)](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/depthPP_changeMethod.png)
+
+To get back to the default mapping of methods and neighbours, just click on the button "Reset to current default mapping".
 
 ## Salinity calculation - salinityPP ##
 
