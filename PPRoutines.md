@@ -150,19 +150,19 @@ Here, the default value -10.1325 is the actual value applied by Seabird on all t
 
 ## Depth calculation - depthPP ##
 
-depthPP adds a DEPTH variable to the given data sets, if not already exist. Useful as during strong current event, an instrument on a mooring is not likely to stay at its nominal depth but may record data at lower depth as the mooring is laying down.
+depthPP adds a DEPTH variable to the given data set, if not already exist. Useful as during strong current event, an instrument on a mooring is not likely to stay at its nominal depth but may record data at lower depth as the mooring is laying down.
 
 ![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/Mooring_knocked_down3.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/Mooring_knocked_down3.png)
 
 This function uses the [Gibbs-SeaWater toolbox (TEOS-10)](http://www.teos-10.org/) to derive depth data from pressure and latitude.
 
-When a data set is loaded without using a deployment database, DEPTH will be calculated from PRES or PRES\_REL variables present in the dataset. Without any latitude metadata information, 1 dbar ~= 1 m is assumed. If latitude metadata information is documented then DEPTH will be updated taking this new information into account using the !Gibbs-SeaWater toolbox.
+When a data set is loaded without using a deployment database, DEPTH will be calculated from PRES or PRES\_REL variables present in the dataset. Without any latitude metadata information, 1 dbar ~= 1 m is assumed. If latitude metadata information is documented then DEPTH will be updated taking this new information into account using the Gibbs-SeaWater toolbox.
 
-When a data set is loaded using a deployment database, DEPTH will be calculated from PRES or PRES\_REL variables present in the current instrument dataset or in the ones from the nearest pressure sensor on the mooring (1 or 2 nearest pressure sensors are used when possible). Latitude metadata information si taken into account using the !Gibbs-SeaWater toolbox. If latitude metadata information is updated then DEPTH will be updated taking this new information into account.
+When a data set is loaded using a deployment database, DEPTH will be calculated from PRES or PRES\_REL variables present in the current instrument dataset or in the ones from the nearest pressure sensor on the mooring (1 or 2 nearest pressure sensors are used when possible). Latitude metadata information si taken into account using the Gibbs-SeaWater toolbox. If latitude metadata information is updated then DEPTH will be updated taking this new information into account.
 
 When an instrument data set doesn't contain any pressure/depth information, then the nearest pressure sensor (1 or 2 when possible) data on the mooring is considered and depth for the current instrument is linearly interpolated knowing the geometry/design of the mooring. Indeed, either global attributes instrument\_nominal\_height or instrument\_nominal\_depth must be documented for each instrument so that this routine can be performed properly.
 
-A depthPP.txt configuration file allows the user to define which pressure sensor can be taken into account in order to compute the depth of an instrument without any pressure information. See example below :
+A depthPP.txt configuration file allows the user to define which pressure sensor can be taken into account in order to compute the depth of an instrument that wouldn't have any pressure measurement. See example below :
 
 ```
 % This file specifies how Depth should be computed when an instrument on a 
@@ -198,6 +198,24 @@ same_family,   no
 include,        
 exclude,       ADCP
 ```
+
+In the case above, for any instrument without pressure measurements, any neighbouring instrument equipped with a pressure sensor (not necessarily same family) that is not an ADCP (their pressure sensor can be of poor quality) can be considered.
+
+The algorithm selects the nearest neighbours and displays the default choices in the window below:
+
+![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/depthPP_default.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/depthPP_default.png)
+
+We can see that the first line within the window reflects our choices in depthPP.txt. Most of the instruments have pressure measurements from which DEPTH will be computed, except for the first one. Unfortunatelly for this one, we have only one nearest pressure sensor (no need to take into accound the second one in this case since it is lying above the instrument too).
+
+If we were to change the content of depthPP.txt and wanted the window to reflect this, we would have to click on ithe button "Reset parameters, restart from depthPP.txt".
+
+We can update the nearest neighbours that should be taken into account:
+
+![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/depthPP_changeNeighbour.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/depthPP_changeNeighbour.png)
+
+Or update the method used from which DEPTH will be computed:
+
+![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/depthPP_changeMethod.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/depthPP_changeMethod.png)
 
 ## Salinity calculation - salinityPP ##
 
