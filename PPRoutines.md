@@ -203,7 +203,7 @@ In the case above, for any instrument without pressure measurements, any neighbo
 
 The algorithm selects the nearest neighbours and displays the default choices in the window below:
 
-![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/depthPP_default.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/depthPP_default.png)
+[![depthPP_default.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/depthPP_default.png)](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/depthPP_default.png)
 
 We can see that the first line within the window reflects our choices in depthPP.txt. Most of the instruments have pressure measurements from which DEPTH will be computed, except for the first one. Unfortunatelly for this one, we have only one nearest pressure sensor (no need to take into accound the second one in this case since it is lying above the instrument too).
 
@@ -211,11 +211,11 @@ If we were to change the content of depthPP.txt and wanted the window to reflect
 
 We can update the nearest neighbours that should be taken into account:
 
-![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/depthPP_changeNeighbour.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/depthPP_changeNeighbour.png)
+[![depthPP_changeNeighbour.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/depthPP_changeNeighbour.png)](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/depthPP_changeNeighbour.png)
 
 Or update the method used from which DEPTH will be computed:
 
-![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/depthPP_changeMethod.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/depthPP_changeMethod.png)
+[![depthPP_changeMethod.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/depthPP_changeMethod.png)](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/depthPP_changeMethod.png)
 
 ## Salinity calculation - salinityPP ##
 
