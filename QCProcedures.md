@@ -445,12 +445,12 @@ This same methodology has been applied for the Quality Control of the mooring da
 
 imosEchoIntensityVelocitySetQC looks at the difference in echo intensity between adjacent vertical bins. When this difference is greater than a certain threshold for at least 3 beams, this means an obstacle (surface or bottom) is detected and from there, any further bin is flagged bad. This test is available at ones discretion who is fully aware of the algorithm and <b>demands expertise to set relevant thresholds for each dataset</b>.<br>
 <br>
-This test raises a warning if applied without ABSIn being vertically bin-mapped.<br>
+This test raises a warning if applied without ABSICn being vertically bin-mapped.<br>
 <br>
 <table><thead><th> <b>Parameters checked</b> </th><th> <b>Pass test flag</b> </th><th> <b>Fail test flag</b> </th></thead><tbody>
 <tr><td>UCUR, VCUR, WCUR, CSPD, CDIR</td><td>1-Good data            </td><td>4-Bad data             </td></tr></tbody></table>
 
-<ol><li><code>ABSIn(current bin)-ABSIn(previous bin) 	&lt;= ea_thresh</code> (performed on the 4 beams, we look at the difference in amplitude between vertically consecutive pair of bins. At least 3 beams differences must be less than ea_thresh in order to pass the test. When a bin is flagged bad, then all the bins further it are flagged bad as well.).</li></ol>
+<ol><li><code>ABSICn(current bin)-ABSICn(previous bin) 	&lt;= ea_thresh</code> (performed on the 4 beams, we look at the difference in amplitude between vertically consecutive pair of bins. At least 3 beams differences must be less than ea_thresh in order to pass the test. When a bin is flagged bad, then all the bins further it are flagged bad as well.).</li></ol>
 
 With <b><code>ea_thresh</code> default value of 30 counts</b> suggested by Janet Sprintal for the RDI Workhorse Quatermaster ADCP 300kHz. <b>However relevant threshold value needs to be set for each dataset!</b> It is stored in imosEchoIntensityVelocitySetQC.txt.<br>
 <br>
