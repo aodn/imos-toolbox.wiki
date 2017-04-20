@@ -139,11 +139,17 @@ If one of the displayed parameter has 2 dimensions (like UCUR) then you can left
 
 ![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/2DVarSectionPlot.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/2DVarSectionPlot.png)
 
-If your data set has a depth dimension or variable, you can view the data as a depth profile, by selecting 'DepthProfile' (default view in profile mode) from the graph list at the top right of the window:
+If your data set has a depth dimension or variable, you can view the data as a depth profile, by selecting 'DepthProfile' from the graph list at the top right of the window. This is the default view in profile mode:
 
 ![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_depth_profile.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_depth_profile.png)
 
+but this can also be accessed in timeSeries mode:
+
 ![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_depth_profile_for_timeseries.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_depth_profile_for_timeseries.png)
+
+Finally, variables that share the same dimensions can be plotted against each other by selecting 'XvY' from the graph list at the top right of the window. For example in timeSeries mode:
+
+![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_xvy_for_timeseries.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_xvy_for_timeseries.png)
 
 ## Metadata ##
 
