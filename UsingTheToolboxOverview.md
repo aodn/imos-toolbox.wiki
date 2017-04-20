@@ -143,6 +143,8 @@ If your data set has a depth dimension or variable, you can view the data as a d
 
 ![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_depth_profile.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_depth_profile.png)
 
+![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_depth_profile_for_timeseries.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_depth_profile_for_timeseries.png)
+
 ## Metadata ##
 
 By clicking on the 'Metadata' button on the left, you can view and modify metadata (common metadata entries can even be replicated accross data sets from the current one being displayed by clicking on the 'Replicate' button):
