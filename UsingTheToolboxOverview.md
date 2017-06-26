@@ -19,6 +19,13 @@ Before starting the toolbox, keep in mind that you will need to [[configure|Tool
 >> imosToolbox
 ```
 
+### Display version ###
+
+It is possible to retrieve the toolbox's version being currently used by running the following within Matlab:
+```
+>> imosToolbox version
+```
+
 ### Automated/Batch execution ###
 
 The toolbox can be executed in a fully automated manner, by passing some arguments to the `imosToolbox` function. A deployment database must be present in order to run the toolbox automatically. When you pass the string `'auto'` to the `imosToolbox` function, the toolbox will import all of the files specified in the deployment database, using the field trip and data directory last specified in `toolboxProperties.txt` for its current mode (profile or timeSeries), run the data sets through the last chosen set of pre-processing and QC routines, and export the data sets as NetCDF to the last specified export directory :
