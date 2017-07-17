@@ -267,7 +267,7 @@ Indeed, a greater range should be allowed for instruments close to the surface a
 
 The allowed maximum mismatch between nominal and actual depth and allowed maximum knock down angle values can be modified in the imosImpossibleDepth.txt parameter file. Default values have been set respectively to 15m and 70deg. These values are based on experience should be updated if greater values are experienced.<br>
 <br>
-Finally, the resulting possible depth range cannot be out of the water or deeper than 20% of the relevant site nominal depth.<br>
+Finally, the resulting possible depth range cannot be out of the water or deeper than the relevant site nominal depth + allowed maximum mismatch between nominal and actual depth.<br>
 <br>
 If the site nominal depth is not documented, then the site depth at deployment is used.<br>
 If the instrument nominal depth is not documented, then the instrument nominal height and site nominal depth (or site depth at deployment) are used.<br>

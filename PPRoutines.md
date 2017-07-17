@@ -103,22 +103,7 @@ variableOffsetPP allows the user to apply a linear offset and scale to a variabl
 It displays a dialog which allows the user to apply linear offsets and scales to any variable in the given data sets. The variable data is modified as follows:
 
 ```
-   data = offset + (scale * data)
-```
-
-A variableOffsetPP.txt configuration file allows the user to define default scale/offset values for identified variables. See example below :
-
-```
-% Default scale/offset values used by variableOffsetPP for different variable 
-% types. Each entry is of the form:
-%
-%   variable_name = offset_value, scale_value
-%
-% If a variable is not listed in this file, offset/scale values of 0.0/1.0 
-% are used.
-%
-
-CNDC = 0, 0.01
+   new_data = offset + (scale * data)
 ```
 
 ## Relative pressure calculation - pressureRelPP ##
@@ -207,7 +192,7 @@ The algorithm selects the nearest neighbours and displays the default choices in
 
 We can see that the first line within the window reflects our choices in depthPP.txt (any family, but no ADCP). Most of the instruments have pressure measurements from which DEPTH will be computed, except for the first one. Unfortunatelly for this one, we have only one nearest pressure sensor (no need to take into accound the second one in this case since it is lying above the instrument too).
 
-If we were to change the content of depthPP.txt and wanted the window to reflect this, we would have to click on the button "Reset parameters, restart from depthPP.txt".
+If we were to change the content of depthPP.txt and wanted the window to reflect this, we would have to click on the button "Reset to default mapping (delete last saved)".
 
 We can update the nearest neighbours that should be taken into account:
 
@@ -217,7 +202,7 @@ Or update the method used from which DEPTH will be computed:
 
 [![depthPP_changeMethod.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/depthPP_changeMethod.png)](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/depthPP_changeMethod.png)
 
-To get back to the default mapping of methods and neighbours, just click on the button "Reset to current default mapping".
+To get back to the last saved/performed mapping of methods and neighbours, just click on the button "Reset to last performed mapping (saved) if any".
 
 ## Salinity calculation - salinityPP ##
 
