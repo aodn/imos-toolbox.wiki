@@ -98,13 +98,15 @@ Correction for each sample is applied linearly between the first and last sample
 
 ## Variable scale/offset - variableOffsetPP ##
 
-variableOffsetPP allows the user to apply a linear offset and scale to a variable in the given data sets. The output data in the NetCDF file for this variable will be different from the input data present in the original file.
+variableOffsetPP allows the user to apply a linear offset and scale to a variable in the given data sets. The output data in the NetCDF FV01 file for this variable will be different from the input data present in the original file and in the NetCDF FV00 file.
 
 It displays a dialog which allows the user to apply linear offsets and scales to any variable in the given data sets. The variable data is modified as follows:
 
 ```
    new_data = offset + (scale * data)
 ```
+
+The GUI not only can take scalar values but also any Matlab statement, including the sam data structure representing the currently selected instrument.
 
 ## Relative pressure calculation - pressureRelPP ##
 

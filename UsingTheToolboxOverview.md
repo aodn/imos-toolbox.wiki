@@ -134,6 +134,10 @@ You can use MATLAB's data cursor feature in the up-left corner of the main windo
 
 ![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_main_window_data_cursor.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_main_window_data_cursor.png)
 
+You can display an extra dataset from a different instrument for cross-validation by enabling "Graph extra instrument (black)" in the top right corner:
+
+![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_extraDataset.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_extraDataset.png)
+
 You can tune the colorbar colormap and color range settings by right-clicking on the colorbar and using the context menu. Each family of parameters has it own context menu with different default settings:
 
 ![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_colorbar_colormap.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_colorbar_colormap.png)
