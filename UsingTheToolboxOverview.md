@@ -252,6 +252,10 @@ useful to monitor instruments measurements against each others:
 
 ![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_mooring_instruments_scatter_current_direction.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_mooring_instruments_scatter_current_direction.png)
 
+![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_mooring_instruments_temperature_vs_depth_diagram.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_mooring_instruments_temperature_vs_depth_diagram.png)
+
+![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_mooring_instruments_current_speed_vs_depth_diagram.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_mooring_instruments_current_speed_vs_depth_diagram.png)
+
 ## Export ##
 
 At any time, you can click the 'Export NetCDF' button to export the data sets to IMOS compliant NetCDF files. You can choose to omit specific variables, and to export non QC'd data, QC'd data or both:

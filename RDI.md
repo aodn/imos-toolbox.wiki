@@ -45,6 +45,7 @@ The toolbox reads in all of the ensembles and extracts the following:
   * Pitch (at each time, if present)
   * Roll (at each time, if present)
   * Heading (at each time, if present)
+  * Transmit voltage (at each time, if present)
 
 The conversion from the ADCP velocity values currently assumes that the ADCP is using earth coordinates (see section 13.4 'Velocity Data Format' of the Workhorse H-ADCP Operation Manual).
 
