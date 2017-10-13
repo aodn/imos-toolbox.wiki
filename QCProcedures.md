@@ -364,9 +364,9 @@ The samples with consecutive equal values that pass the test are the ones verify
 <br>
 It is only considering adjacent samples with flags lower or equal to 3 (Bad data that are potentially correctable).<br>
 <br>
-<h3>flag inheritance test on Salinity - <a href='https://github.com/aodn/imos-toolbox/blob/2.5/AutomaticQC/imosSalinityFromPTQC.m'>imosSalinityFromPTQC</a> - Compulsory</h3>
+<h3>Flag inheritance test on Salinity - <a href='https://github.com/aodn/imos-toolbox/blob/2.5/AutomaticQC/imosSalinityFromPTQC.m'>imosSalinityFromPTQC</a> - Compulsory</h3>
 
-imosSalinityFromPTQC checks that any salinity measurement has its flag equals or greater than any pressure/depth and temperature measurements on the same sample. If not, it gives the highest observed flag.<br>
+imosSalinityFromPTQC checks that any salinity measurement has its flag equals or greater than any pressure/depth, conductivity and temperature measurements on the same sample. If not, it gives the highest observed flag. When depth exists, pressure flags are not taken into accountso that re-calculated "good" depth from nearby P sensor has priority over a failing pressure.<br>
 <br>
 <table><thead><th> <b>Parameters checked</b> </th><th> <b>Pass test flag</b> </th><th> <b>Fail test flag</b> </th></thead><tbody>
 <tr><td>PSAL                       </td><td>1-Good data            </td><td>highest flag from temperature, depth and pressure measurements of the same sample</td></tr></tbody></table>
