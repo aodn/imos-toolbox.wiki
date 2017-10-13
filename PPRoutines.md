@@ -14,6 +14,7 @@ The following routines are available in the Toolbox version 2.5:
 </li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#relative-pressure-calculation---pressurerelpp'>pressureRelPP</a> (optional)<br>
 </li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#depth-calculation---depthpp'>*depthPP*</a> (compulsory)<br>
 </li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#salinity-calculation---salinitypp'>*salinityPP*</a> (compulsory)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#oxygen-calculation---oxygenpp'>*oxygenPP*</a> (compulsory)<br>
 </li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#assess-ctd-cast-surface-soak---soakstatuspp'>soakStatusPP</a> (optional)<br>
 </li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#ctd-cast-vertical-binning---ctddepthbinpp'>ctdDepthBinPP</a> (optional)<br>
 </li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#rinko-dissolved-oxygen-conversion-from-analog-to-si-units---rinkodopp'>rinkoDoPP</a> (optional)<br>
@@ -145,7 +146,7 @@ This function uses the [Gibbs-SeaWater toolbox (TEOS-10)](http://www.teos-10.org
 
 When a data set is loaded without using a deployment database, DEPTH will be calculated from PRES or PRES\_REL variables present in the dataset. Without any latitude metadata information, 1 dbar ~= 1 m is assumed. If latitude metadata information is documented then DEPTH will be updated taking this new information into account using the Gibbs-SeaWater toolbox.
 
-When a data set is loaded using a deployment database, DEPTH will be calculated from PRES or PRES\_REL variables present in the current instrument dataset or in the ones from the nearest pressure sensor on the mooring (1 or 2 nearest pressure sensors are used when possible). Latitude metadata information si taken into account using the Gibbs-SeaWater toolbox. If latitude metadata information is updated then DEPTH will be updated taking this new information into account.
+When a data set is loaded using a deployment database, DEPTH will be calculated from PRES or PRES\_REL variables present in the current instrument dataset or in the ones from the nearest pressure sensor on the mooring (1 or 2 nearest pressure sensors - 1 above and 1 below - are used when possible). Latitude metadata information si taken into account using the Gibbs-SeaWater toolbox. If latitude metadata information is updated then DEPTH will be updated taking this new information into account.
 
 When an instrument data set doesn't contain any pressure/depth information, then the nearest pressure sensor (1 or 2 when possible) data on the mooring is considered and depth for the current instrument is linearly interpolated knowing the geometry/design of the mooring. Indeed, either global attributes instrument\_nominal\_height or instrument\_nominal\_depth must be documented for each instrument so that this routine can be performed properly.
 
@@ -211,6 +212,21 @@ To get back to the last saved/performed mapping of methods and neighbours, just 
 salinityPP adds a salinity variable to the given data sets, if they contain conductivity, temperature and pressure/depth/nominal depth variables.
 
 This function uses the [Gibbs-SeaWater toolbox (TEOS-10)](http://www.teos-10.org/) to derive salinity data from conductivity, temperature and pressure/depth/nominal depth. It adds the salinity data as a new variable in the data sets. Data sets which do not contain conductivity, temperature and pressure/depth/nominal depth variables or which already contain a salinity variable are left unmodified.
+
+## Oxygen calculation - oxygenPP ##
+
+oxygenPP adds consistent oxygen variables to the given data sets. Whatever the original oxygen measurement is, new oxygen saturation variable (DOXS), oxygen solubility at atmospheric pressure variable (OXSOL_SURFACE), and finally oxygen variables expressed in umol/l (DOX1) and umol/kg (DOX2) will be added when possible.
+
+This function uses the [Gibbs-SeaWater toolbox (TEOS-10)](http://www.teos-10.org/) to derive consistent oxygen data when possible from salinity, temperature and pressure. It adds oxygen data as new variables in the data sets. Data sets which do not contain oxygen, temperature, pressure and depth variables or nominal depth information are left unmodified.
+
+From Argo document [http://doi.org/10.13155/39795](http://doi.org/10.13155/39795):
+
+> Oxygen data unit provided by Argo is umol/kg but the oxygen measurements are sent from Argo floats in another unit such as umol/L for the Optode and ml/L for the SBE-IDO. Thus the unit conversion is carried out by DACs as follows:
+>   O2 [umol/L] = 44.6596 . O2 [ml/L]
+>   O2 [umol/kg] = O2 [umol/L] / pdens
+> Here, pdens is the potential density of water [kg/L] at zero pressure and at the potential temperature (e.g., 1.0269 kg/L; e.g., UNESCO, 1983). The value of 44.6596 is derived from the molar volume of the oxygen gas, 22.3916 L/mole, at standard temperature and pressure (0 C, 1 atmosphere; e.g., Garcia and Gordon, 1992). 
+> This unit conversion follows the "Recommendations on the conversion between oxygen quantities for Bio-Argo floats and other autonomous sensor platforms" by SCOR Working Group 142 on "Quality Control Procedures for Oxygen and Other Biogeochemical Sensors on Floats and Gliders" [RD13]. 
+> The unit conversion should always be done with the best available temperature, i.e., the one of the CTD unit.
 
 ## Assess CTD cast surface soak - soakStatusPP ##
 

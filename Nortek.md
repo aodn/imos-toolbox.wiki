@@ -62,7 +62,7 @@ For the **Signature** ADCPs, the following data is extracted:
 
 ### Wave ###
 
-In order to read wave data from an AWAC/AWACAST, you can use the AWAC/AWACAST program to perform a data conversion and select "wave" output to create .whd and .wad file. Then use QuickWave or Storm software to generate the processed wave data files (.wap, .wdr, .was and .wds).
+In order to read wave data from an AWAC/AWACAST, you can use the AWAC/AWACAST program to perform a data conversion and select "wave" output to create .whd and .wad file. Then use QuickWave or Storm software to generate the processed wave data files (.whr, .wap, .wdr, .was and .wds).
 
 If these files are presents, the following data is extracted. The AWAC wave data is loaded separately from the profile data, as it is on a different time scale:
 
@@ -85,7 +85,7 @@ If these files are presents, the following data is extracted. The AWAC wave data
 
 To read wave data, the parsers assumes :
 
-  * the .whd, .wap, .was, .wdr and .wds exist and are in the same directory as the .wpr file.
+  * the .whd, .whr, .wap, .was, .wdr and .wds exist and are in the same directory as the .wpr file.
   * the .wds file contains 90 rows per frequency.
   * the files adhere to the layouts as follow.
 
@@ -119,9 +119,19 @@ The toolbox currently assumes that the wave data `.whd` file columns adhere to t
 |22          |Noise amplitude beam 4   |counts     |
 |23          |AST window start         |m          |
 
+#### `.whr` file format ####
+
+This file is read in order to find out whether the waves processing has had compass/directional offset applied or not. It is expected to find this information in the following format:
+
+```Compass offset                        0.0 deg```
+
+and / or:
+
+```Directional Offset                    0.00 deg```
+
 #### `.wap` file format ####
 
-The toolbox currently assumes that the wave data `.wap` file columns adhere to the following format:
+The toolbox currently assumes that the wave data `.wap` file columns adhere to one or the other following formats:
 
 | **Column** | **Field**                       | **Unit** |
 |:-----------|:--------------------------------|:---------|
@@ -156,6 +166,24 @@ The toolbox currently assumes that the wave data `.wap` file columns adhere to t
 |29  		      |Current speed (wave cell)        |(m/s)     |
 |30  		      |Current direction (wave cell)    |(deg)     |
 |31          |Error Code                       |          |
+
+| **Column** | **Field**                       | **Unit** |
+|:-----------|:--------------------------------|:---------|
+|1           |Month                            |1-12      |
+|2           |Day                              |1-31      |
+|3           |Year                             |          |
+|4           |Hour                             |0-23      |
+|5           |Minute                           |0-59      |
+|6           |Second                           |0-59      |
+|7                    |Significant height (Hs)         |(m)       |
+|8                   |Mean zerocrossing period (Tm02)              |(s)       |
+|9                   |Peak period (Tp)                 |(s)       |
+|10                   |Peak direction (DirTp)           |(deg)     |
+|11                   |Directional spread (Spr1)       |(deg)     |
+|12                   |Mean direction (Mdir)            |(deg)     |
+|13                   |Mean Pressure                    |(dbar)    |
+|14  		      |Unidirectivity index 			         |          |
+|15          |Error Code                       |          |
 
 #### `.wdr` file format ####
 
