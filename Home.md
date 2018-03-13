@@ -4,7 +4,7 @@
 
 > _IMOS is an initiative of the Australian Government being conducted as part of the National Collaborative Research Infrastructure Strategy._
 
-The IMOS Matlab Toolbox aims to provide an automated, easy to use interface for converting raw [[instrument data|SupportedInstruments]] into [IMOS](http://www.imos.org.au) compatible Quality Controlled NetCDF files, ready for handover to [AODN](http://imos.org.au/aodn.html). The toolbox is designed to process data which is manually retrieved from long-term mooring sites.
+The IMOS Matlab Toolbox aims to provide an automated, easy to use interface for converting raw [[instrument data|SupportedInstruments]] into [IMOS](http://www.imos.org.au) compatible Quality Controlled NetCDF files, ready for handover to [AODN](http://imos.org.au/aodn.html). The toolbox is designed by [ANMN](http://imos.org.au/anmn.html) and [AODN](http://imos.org.au/aodn.html) to process data which is manually retrieved from long-term mooring sites.
 
 ![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/IMOS-Toolbox_context.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/IMOS-Toolbox_context.png)
 
