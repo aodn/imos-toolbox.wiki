@@ -40,7 +40,7 @@ See how to [[install|ToolboxInstallation]], [[configure|ToolboxConfiguration]] a
 
 The provided deployment database is a MS Access database which is local to each ANMN regional node, and which conforms to the deployment database schema developed at AIMS. The deployment database is used to store metadata for every deployment of interest to the site. The toolbox should always be used with a deployment database, otherwise more work is required by the user in filling out metadata for each data set and some important pre-processing/quality control procedures won't be available.
 
-The deployment database contains metadata for all aspects of a deployment, including instrument/sensor/platform model and serial number, and deployment location/depth. This information is used by the Toolbox for the generation of MEST compatible metadata documents, and metadata fields in the NetCDF files. See [deployment database conventions](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/deployment_database_conventions.pdf) to have an idea on how to document your local deployment database.
+The deployment database contains metadata for all aspects of a deployment, including instrument/sensor/platform model and serial number, and deployment location/depth. This information is used by the Toolbox for the generation of MEST compatible metadata documents, and metadata fields in the NetCDF files. See [deployment database manual](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/OceanDBManual_2017_IMOS.pdf) to have an idea on how to document your local deployment database.
 
 ## Supported instruments ##
 
