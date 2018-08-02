@@ -45,7 +45,7 @@ Now you have a clone of the 2.5 branch of the toolbox and any time there is a cr
 git pull
 ```
 
-If you have created a GitHub account then you can [watch](https://help.github.com/articles/watching-repositories/) the toolbox GitHub repo and be notified about anything that is happening related to the toolbox. This is also how you will be notified of new releases.
+If you have created a GitHub account then you can [watch](https://help.github.com/articles/watching-repositories/) the toolbox GitHub repo and be notified about anything that is happening related to the toolbox. Unfortunately, Github doesn't provide notification for the publication of a new release. Websites like [coderelease](https://coderelease.io/) can provide you with this service though for any of your watched repositories. 
 
 Most of the time there shouldn't be any conflict with your configuration files so you can keep your configuration intact across updated sub-versions. See an [[example of conflict|GitPullConflictExample]].
 
