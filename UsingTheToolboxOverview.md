@@ -134,6 +134,14 @@ You can use MATLAB's data cursor feature in the up-left corner of the main windo
 
 ![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_main_window_data_cursor.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_main_window_data_cursor.png)
 
+As soon as you hit the "QC data" button and QC routines have ran, all the QC flags are displayed by default on top of the data. 
+
+![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_main_window_qc_default.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_main_window_qc_default.png)
+
+If you wish to disable the display of the QC flags just untick "Show data flag if any" in the top right corner of the window. Ticking "Hide bad data" will also make any data with flag >= 3 invisible to the graph and the colorbar range will be adjusted automatically.
+
+![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_main_window_qc_no_flag_no_bad_data.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_main_window_qc_no_flag_no_bad_data.png)
+
 You can display an extra dataset from a different instrument for cross-validation by enabling "Graph extra instrument (black)" in the top right corner:
 
 ![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_extraDataset.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/gui_extraDataset.png)
