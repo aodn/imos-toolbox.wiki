@@ -66,6 +66,7 @@ In addition to the IMOS <a href='http://imos.org.au/fileadmin/user_upload/shared
 </li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#impossible-depth-test---imosimpossibledepthqc---compulsory'>*imosImpossibleDepthQC*</a> (compulsory)<br>
 </li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#regional-range-test---imosregionalrangeqc---optional'>imosRegionalRangeQC</a> (optional)<br>
 </li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#vertical-spike-test---imosverticalspikeqc---optional'>imosVerticalSpikeQC</a> (optional)<br>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#density-inversion-test---imosdensityinversionsetqc---optional'>imosDensityInversionSetQC</a> (optional)<br>
 </li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#flag-inheritance-test-on-salinity---imossalinityfromptqc---compulsory'>*imosSalinityFromPTQC*</a> (compulsory)<br>
 </li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#historical-manual-qc-test---imoshistoricalmanualsetqc---compulsory'>*imosHistoricalManualSetQC*</a> (compulsory)</li></ol>
 
@@ -312,6 +313,32 @@ PABIM is equivalent to the following formula :<br>
 </code></pre>
 
 Threshold values have been set based on suggested values from the following documents : <a href='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/argo-quality-control-manual-V2.7.pdf'>Argo quality control manual - Version 2.7, 3 January 2012</a>, <a href='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/Recommendations_for_RTQC_procedures_V1_2.pdf'>EuroGOOS Recommendations for in-situ data Near Real Time Quality Control - Version 1.2, December 2010</a> and <a href='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/PABIM_white_book_version1.3.pdf'>PABIM White Book on Oceanic Autonomous Platforms for Biogchemical Studies: Instrumentation and Measure - Version 1.3, February 2010</a>.<br>
+<br>
+<h3>Density inversion test - <a href='https://github.com/aodn/imos-toolbox/blob/2.5/AutomaticQC/imosDensityInversionSetQC.m'>imosDensityInversionSetQC</a> - Optional</h3>
+
+imosDensityInversionSetQC flags bad any PSAL + TEMP + CNDC + DENS value that shows an inversion in density or an increase/decrease in density that is greater than a threshold set in imosDensityInversionSetQC.txt.<b>This test is for profile mode only</b> and is available at one's discretion who is fully aware of the algorithm and flags used.<br>
+<br>
+<table><thead><th> <b>Parameters checked</b> </th><th> <b>Pass test flag</b> </th><th> <b>Fail test flag</b> </th></thead><tbody>
+<tr><td>TEMP, PSAL, CNDC, DENS</td><td>1-Good data            </td><td>4-Bad data</td></tr></tbody></table>
+
+The algorithm used here is the same used by Argo Quality Control manual v2.7:<br>
+<br>
+<code>This test compares potential density between valid measurements in a profile, in both
+directions, i.e. from top to bottom, and from bottom to top. Values of temperature and
+salinity at the same pressure level P i should be used to compute potential density ρ i (or σ i
+= ρ i − 1000) kg m −3 , referenced to the mid-point between P i and the next valid pressure
+level P i+1 . A threshold of 0.03 kg m −3 should be allowed for small density inversions.
+Action: From top to bottom, if the potential density calculated at the greater pressure is
+less than that calculated at the lesser pressure by more than 0.03 kg m −3 , both the
+temperature and salinity values should be flagged as bad data. From bottom to top, if the
+potential density calculated at the lesser pressure is greater than that calculated at the
+greater pressure by more than 0.03 kg m −3 , both the temperature and salinity values
+should be flagged as bad data. Bad temperature and salinity values should be removed
+from the TESAC distributed on the GTS.</code>.<br>
+<br>
+An imosDensityInversionSetQC.txt parameter file allows the user to define the threshold values to use. See default parameter file below :<br>
+<br>
+<pre><code>threshold = 0.03</code></pre>
 <br>
 <h3>Rate of change test - <a href='https://github.com/aodn/imos-toolbox/blob/2.5/AutomaticQC/imosRateOfChangeQC.m'>imosRateOfChangeQC</a> - Optional</h3>
 
