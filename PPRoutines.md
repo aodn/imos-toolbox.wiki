@@ -107,7 +107,15 @@ It displays a dialog which allows the user to apply linear offsets and scales to
    new_data = offset + (scale * data)
 ```
 
+![https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/variableOffsetPP.png](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/variableOffsetPP.png)
+
 The GUI not only can take scalar values but also any Matlab statement, including the sam data structure representing the currently selected instrument.
+
+The GUI shows for each parameter the minimum, maximum and mean value found for the current dataset. A mean difference with the nearest available sensor is shown when possible. If one would like to offset a parameter of the current instrument ibased on the mean difference with the nearest same sensor then the offset should be set such that:
+
+```
+   offset = - mean diff
+```
 
 ## Relative pressure calculation - pressureRelPP ##
 
