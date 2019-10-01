@@ -1,6 +1,12 @@
-
-
 # Troubleshooting #
+
+For bug reporting and support, please remember the following are usually required:
+
+1. Report the toolbox version and how you use (stand-alone binary, matlab interactive, batch mode).
+2. Provide the Component of the toolbox where the error occur (Parser, GUI, Processing, QC, etc).
+3. Provide the reproduction steps.
+4. Provide the file, database file, parameter/config/templates files ( if applicable). This way we avoid ping-poing asking for the files).
+
 
 ## java.lang.OutOfMemoryError: Java heap space ##
 
