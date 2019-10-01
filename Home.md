@@ -11,18 +11,24 @@ The IMOS Matlab Toolbox aims to provide an automated, easy to use interface for 
 Typical usage of the Toolbox would proceed as follows:
 
   1. **Import** and **pre-process** instrument data set applying calculations or transformations like local to UTC time conversion.
-  1. **Automatically quality control** data using automated and semi-automated QC procedures such as impossible date and location checks, in/out of water flagging, outlier, spikes and flatlines detections.
-  1. **Manually quality control** data via interactive display.
+  1. **Automatically quality control** data using automated and semi-automated QC procedures such as the impossible date and location checks, in/out of water flagging, outlier, spikes, and flatlines detections.
+  1. **Manually quality control** data via an interactive display.
   1. IMOS compliant set of **NetCDF files are output** and include both original and modified plus QC'd data sets.
 
 ## Getting started ##
 
-**Important**: [OceanDB2018](http://content.aodn.org.au/?prefix=Binaries/imos-toolbox/) (MS-Access or CSV) deployment database is now available (note that it contains dummy examples), however toolbox versions below 2.3 included **will not work** with this database. If you wish to use this new deployment database, we recommend you use the latest toolbox version.
+The best way to start is to [download](https://github.com/aodn/imos-toolbox/releases/latest) the latest **stable** version of the toolbox and to follow the [installation documentation](https://github.com/aodn/imos-toolbox/wiki/ToolboxInstallation).
 
-  * Grab the latest toolbox using Git by checking out the current [2.5 branch](https://github.com/aodn/imos-toolbox/tree/2.5) or downloading the [latest release](https://github.com/aodn/imos-toolbox/releases/latest). See [installation documentation](https://github.com/aodn/imos-toolbox/wiki/ToolboxInstallation).
-  * Optionally, download the [deployment database template](http://content.aodn.org.au/?prefix=Binaries/imos-toolbox/) (MS-Access or CSV), and populate it with some metadata following this [manual](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/OceanDBManual_2017_IMOS.pdf). The IMOS [NetCDF Conventions](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/IMOS_netCDF-usermanual_current/IMOS_NetCDF_Conventions.pdf) includes a list of IMOS facility and platform codes.
-  * Read the wiki pages for [[installing|ToolboxInstallation]], [[configuring|ToolboxConfiguration]] and [[using|UsingTheToolboxOverview]] the toolbox.
-  * If something goes wrong, send me an [email](mailto:guillaume.galibert@utas.edu.au), or [submit an issue](https://github.com/aodn/imos-toolbox/issues).
+
+If you wish to use a database to populate meta-data parameters, you will need to create a database file that is compatible with the [IMOS schema](https://github.com/aodn/imos-toolbox/wiki/DeploymentDatabase). A template also exists ([OceanDB2018](http://content.aodn.org.au/?prefix=Binaries/imos-toolbox/)), and you can populate it with some metadata following this [manual](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/OceanDBManual_2017_IMOS.pdf). Support is currently limited to MS-Access databases or a similar CSV file following the [IMOS schema](https://github.com/aodn/imos-toolbox/wiki/DeploymentDatabase).
+
+**Important**: [OceanDB2018](http://content.aodn.org.au/?prefix=Binaries/imos-toolbox/) (MS-Access or CSV) deployment database is available with dummy examples. Toolbox versions below 2.3 **will not work** with this database. If you wish to use this new deployment database, we recommend you use the latest toolbox version.
+
+You may also need some information located in the wiki pages, particularly [[configuring|ToolboxConfiguration]] and [[using|UsingTheToolboxOverview]] the Toolbox.
+
+Finally, you may also be required to know a bit of the [IMOS NetCDF Conventions](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/IMOS_netCDF-usermanual_current/IMOS_NetCDF_Conventions.pdf). The toolbox repository also holds several information regarding IMOS facility, platform codes and instrument details.
+
+If something goes wrong, send [Hugo](mailto:hugo.oliveira@utas.edu.au) or [Laurent](mailto:laurent.besnard@utas.edu.au) an email or [submit an issue](https://github.com/aodn/imos-toolbox/issues).
 
 ## Going further ##
 
