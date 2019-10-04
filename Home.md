@@ -19,6 +19,7 @@ Typical usage of the Toolbox would proceed as follows:
 
 The best way to start is to [download](https://github.com/aodn/imos-toolbox/releases/latest) the latest **stable** version of the toolbox and to follow the [installation documentation](https://github.com/aodn/imos-toolbox/wiki/ToolboxInstallation).
 
+Please note that, if you are using the toolbox as a **stand-alone library**, Matlab R2018b+ is required (since version 2.6.1). This is not a requirement for the **stand-alone application** (binary packages/executables).
 
 If you wish to use a database to populate meta-data parameters, you will need to create a database file that is compatible with the [IMOS schema](https://github.com/aodn/imos-toolbox/wiki/DeploymentDatabase). A template also exists ([OceanDB2018](http://content.aodn.org.au/?prefix=Binaries/imos-toolbox/)), and you can populate it with some metadata following this [manual](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/OceanDBManual_2017_IMOS.pdf). Support is currently limited to MS-Access databases or a similar CSV file following the [IMOS schema](https://github.com/aodn/imos-toolbox/wiki/DeploymentDatabase).
 
