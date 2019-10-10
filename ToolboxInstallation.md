@@ -1,77 +1,115 @@
-
-
 # Toolbox Installation #
 
-This page provides an overview of the steps required in order to get the IMOS Toolbox up and running.
+This page provides an overview of the steps required to get the IMOS Toolbox up and running.
 
 ## Standalone installation ##
 
 ### Requirements ###
 
-  * Windows (either in 32bit or 64bit) or Linux 64bit operating system
-  * A relevant Matlab Component Runtime.
-  * A deployment database which contains some data (have a look at the deployment database [manual](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/OceanDBManual_2017_IMOS.pdf))
+The stable version requires:
+
+  * Windows or Linux (64bit operating system)
+  * The Matlab Component Runtime R2018 (MCR R2018 - v9.5) [click here](http://content.aodn.org.au/?prefix=Binaries/MCRInstaller/)
+
+For reading metadata from a database:
+
+  * A database with a proper schema and data entries - also known as a [deployment database](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/OceanDBManual_2017_IMOS.pdf)). We provide a basic template [here](http://content.aodn.org.au/?prefix=Binaries/imos-toolbox/).
   * Java JRE (1.6 or newer) to be able to query the deployment database with the toolbox.
-  * Microsoft Access 32bit if you use a 32bit operating system / Matlab, 64bit if you use a 64bit one (Optional, can be bypassed with UCanAccess, especially when using Linux)
+  
+Optional:
+  * Microsoft Access 64 bit (the UCanAccess library is used otherwise - e.g. Linux).
 
-### Install Matlab Component Runtime ###
+### The Matlab Component Runtime ###
 
-In order to run the standalone version of the Toolbox, you must first install the Matlab Component Runtime (MCR). You can download the proper MCR installer [here](http://content.aodn.org.au/?prefix=Binaries/MCRInstaller/) :
+The library provides all the hooks and dependencies to use the GUI and other Matlab internal functions within the Toolbox application. A hard-requirement is to install the correct version associated with the toolbox releases:
 
-  * imos-toolbox >= version 2.3 : MCRInstaller\_8.0, choose according to your operating system.
 
-You only need to run the installer once. For Windows, it comes as a straightforward executable, for Linux you need to unzip the archive, give executable permissions to the 'install' file and then execute it with root credentials. Then simply follow the instructions. During installation, you might be warned about requiring the .NET Framework - you may safely ignore this warning.
+  * For installations between ```v2.3 >= imos-toolbox < v2.6.1``` , use the MCRInstaller\_8.0.
+  * For versions ```>=2.6.1 ```: MCRInstaller\_R2018b\_v9.5
 
-### Install IMOS Toolbox ###
+You only need to run the installer once. 
 
-Two options are available:
+For Windows, it comes as a straightforward executable.
 
-  * Checkout the 2.5 branch from the GitHub repository:
+For Linux, you will need to execute the ```install``` application within the zip file. You may want to install the library as root or as a user. During installation, you might receive a warning about requiring the .NET Framework - you may safely ignore it.
 
-This option is the best to easily benefit from regular updates and fixes provided for the 2.5 branch. It assumes that you are familiar with using [Git](https://git-scm.com/about) and [GitHub](https://github.com/). Git can easily be installed on [Linux, Mac and Windows](https://git-scm.com/downloads). Git for Windows comes with Git BASH which provides a BASH environment like in any Linux/Unix/Mac terminal. 
+Installing with root credentials in the default installation path **may** automatically include the MCR applications into your PATH (but this is not guaranteed since it can be distribution dependent). 
 
-In command line, this is how you could set up the 2.5 branch of the toolbox:
+I recommend installing as a user within your local home folder. However, you will need to update your PATH environment. If using the bash shell, you may want to include this into your .bashrc file (or equivalent) after the installation finishes:
 
 ```bash
-cd PATH_TO_WHERE_I_WANT_THE_TOOLBOX/
-git clone https://github.com/aodn/imos-toolbox.git
-cd imos-toolbox
-git checkout 2.5
+MCR_ROOT="$HOME/apps/MATLAB/MATLAB_Runtime/v95"
+MCR_APPS="$MCR_ROOT/bin:$MCR_ROOT/glnxa64"
+export PATH="$PATH:$MCR_APPS"
 ```
 
-Now you have a clone of the 2.5 branch of the toolbox and any time there is a critical fix provided with this version, you can benefit from it without affecting you configuration files by just doing:
+## The IMOS Toolbox within Matlab (as a library/GUI) ##
+
+Another option is to use the Toolbox within Matlab, as a library and/or GUI. You will need to call the ```imosToolbox``` function within the command line interface to start the graphical interface.
+
+### Requirements ### 
+
+For stable releases after v.2.6.1, it's required to have a valid Matlab R2018b or newer installation.
+
+### Installation ### 
+
+There are two options:
+
+  * Obtain the latest stable release as a [zip file](https://github.com/aodn/imos-toolbox/releases), as required for the Stand-alone application.
+
+  * Checkout the stable, tagged version repository from gitHub, using git:
+  ```bash
+  cd PATH_TO_WHERE_I_WANT_THE_TOOLBOX/
+  git clone https://github.com/aodn/imos-toolbox.git
+  cd imos-toolbox
+  git checkout 2.6
+  ```
+
+Most of the users should use the first method. However, this requires you to regularly re-download the package at every major (minor) stable (hotfix) release. The latter option, using git, allows you to keep a local copy of the repository and regularly updated to any major/minor release. This requires some familiarity with [Git](https://git-scm.com/about).
+
+Git can be easily installed on [Linux, Mac and Windows](https://git-scm.com/downloads). Git for Windows comes with Git BASH which provides a BASH environment like in any Linux/Unix/Mac terminal, so the command above can be used to install the repository in both windows and Linux.
+
+### Regular updates with git ###
+
+Every quarter and/or minor release, we test the toolbox for stability and merge changes into the current major version branch. If you wish to update to the latest stable release, you have to position yourself in the respective branch and pull the new changes:
 
 ```bash
+git checkout 2.6
 git pull
 ```
 
-If you have created a GitHub account then you can [watch](https://help.github.com/articles/watching-repositories/) the toolbox GitHub repo and be notified about anything that is happening related to the toolbox. Unfortunately, Github doesn't provide notification for the publication of a new release. Websites like [coderelease](https://coderelease.io/) can provide you with this service though for any of your watched repositories. 
+The above will ensure you are at the "2.6" branch before pulling the changes locally into your directory.
+Now you have a clone of the 2.6 branch. Any critical fixes will require futures "pulls" or changes to a new branch (for example when a new major version branch happens).
 
-Most of the time there shouldn't be any conflict with your configuration files so you can keep your configuration intact across updated sub-versions. See an [[example of conflict|GitPullConflictExample]].
+Finally, we only encourange users to use the master branch if you are doing Toolbox developoment, plan to send Pull Requests, and confortable with git merges/rebases.
 
-  * Download and unzip an archive:
+If you have created a GitHub account, you can [watch](https://help.github.com/articles/watching-repositories/) the toolbox GitHub repo and be notified about anything that is happening related to the toolbox. You can watch for new releases by selecting "Releases Only" in the Watch button in the top-right corner of the main repository page. Websites like [coderelease](https://coderelease.io/) can also provide you with this service.
 
-This option is easier but the drawback is that you will have to re-install updated 2.5.x versions and especially port your configuration files from one version to the next manually.
+### Conflicts ###
 
-Download the [latest release](https://github.com/aodn/imos-toolbox/releases/latest). Most of the users should only use these releases. Archives of the [current unstable working copy](https://github.com/aodn/imos-toolbox/archive/master.zip) of the master branch should only be used for test purpose and not in any case to deliver data to AODN. Extract the archive to a directory of your choice.
+The toolbox has some configuration files that are open to change by any user. In this scenario, merge conflicts can occur: By pulling new changes, your config files will drift from the default options presented in the repo.
 
-### Configure Deployment Database ###
+If a conflict appears, you will need to resolve it - see [[example of conflict|GitPullConflictExample]].
 
-Since imos-toolbox version 2.0, in addition to the MS-Access deployment database (template provided in the [downloads](http://content.aodn.org.au/?prefix=Binaries/imos-toolbox/) page), it is also possible to connect to any user-specific database providing its schema complies to a minimum requirements.
+# Configure/Set the Deployment Database #
 
-Since version 2.5.8, a deployment database in CSV file format is also supported. A template with example entries can be found in the [downloads](http://content.aodn.org.au/?prefix=Binaries/imos-toolbox/) page).
+If you seek to pull metadata information from a deployment database, you need to make sure the database is correctly configured.  [[configure your database|ToolboxInstallation#configure-deployment-database]].
 
-Limitations have been observed such that it is not possible to open the current 32bit version of the deployment database with a Microsoft Access software 64bit. A workaround may be to convert the .mdb to .accdb. Be aware that once you convert to .accdb you cannot go back to .mdb without a fair amount of manual copying to rebuild the .mdb.
+Since imos-toolbox version 2.0, in addition to the MS-Access deployment database (template provided in the [downloads](http://content.aodn.org.au/?prefix=Binaries/imos-toolbox/) page), it is also possible to connect to any user-specific database, as long as its schema complies to minimum requirements.
 
-#### MS Access database ####
+Since version 2.5.8, a deployment database in CSV file format is supported. A template with example entries can be found in the [downloads](http://content.aodn.org.au/?prefix=Binaries/imos-toolbox/) page).
 
-The toolbox is able to read the MS Access deployment database using:
+Limitations have been observed such that it is not possible to open the current 32bit version of the deployment database with a Microsoft Access software 64bit. A workaround may be to convert the .mdb to .accdb. Be aware that once you convert to .accdb, you cannot go back to .mdb without a fair amount of manual copying to rebuild the .mdb.
+
+## MS Access database ##
+
+The toolbox can read the MS Access deployment database using:
   * Microsoft ODBC driver,
   * UCanAccess JDBC driver.
 
-##### With Microsoft Access ODBC drivers #####
+### Using the Microsoft Access ODBC drivers ###
 
-This solution is only recommended when the architecture version of Microsoft Access matches the one of Matlab or standalone binary architecture. For example if your Microsoft Access software is 32bit but your Matlab is 64bit then this won't work.
+This solution is only recommended when the architecture version of Microsoft Access matches the one of Matlab or standalone binary architecture. For example, if your Microsoft Access software is 32bit, but your Matlab is 64bit, then this won't work.
 
 | **Operating system** | **Microsof Access** | **Matlab or standalone binary** | **Compatibility** |
 |:---------------------|:--------------------|:--------------------------------|:------------------|
@@ -95,68 +133,62 @@ The Microsoft Access software comes with a Microsoft Access ODBC driver which ca
 
 Once you have configured the ddb as an ODBC source, set the `toolbox.ddb` property (in `toolboxProperties.txt`) to the ODBC Data Source Name.
 
-##### With UCanAccess JDBC drivers #####
-
-This is the preferred solution for Linux operating systems and when the above solution doesn't work.
+### With UCanAccess JDBC drivers ###
 
 Simply set the `toolbox.ddb` property (in `toolboxProperties.txt`) to your MS Access file full path.
 
-The main drawback here is the amount of Java Heap memory needed by the Java Virtual Machine and one may face a `java.lang.OutOfMemoryError: Java heap space` error message. The easiest fix is to tell Java to allocate sufficient heap space memory when the Java Virtual Machine starts up and this can be done in two ways:
+This is the only solution for Linux operating systems, and when the above solution doesn't work.
 
-  * Add a java.opts file in the root directory of the toolbox, that is to say next to imosToolbox.m, which includes (without the double quotes) : "-Xmx2g". This way we're telling Java to allocate 2Gb of Heap memory. Then start either Matlab or any standalone binary executable from the root directory of the toolbox. This is the preferred method and only available one for use in standalone.
-  * For non standalone instalation, in Matlab, via Preferences, in General -> Java Heap Memory and then set it to the maximum (2Gb is a minimum for AIMS database for example).
+The main drawback here is the amount of Java Heap memory needed by the Java Virtual Machine, and one may face a `java.lang.OutOfMemoryError: Java heap space` error message. The easiest fix is to tell Java to allocate sufficient heap space memory when the Java Virtual Machine starts up. This can be done in two ways:
 
-#### CSV files ####
+  * Add a java.opts file in the root directory of the toolbox, that is to say next to imosToolbox.m, which includes (without the double quotes): "-Xmx2g". This way we're telling Java to allocate 2Gb of Heap memory. Then start either Matlab or any standalone binary executable from the root directory of the toolbox. This is the preferred method and only available one for use in standalone.
+  * For non-standalone installation, in Matlab, via Preferences, in General -> Java Heap Memory and then set it to the maximum (2Gb is a minimum for AIMS database for example).
+
+## CSV files as Deployment databases ##
 
 A deployment database template (existing entries are provided as examples) is available [here](http://content.aodn.org.au/?prefix=Binaries/imos-toolbox/) and follows the structure of the MS-Access deployment database schema.
 
-In order to use it with the toolbox one must document the following entries in `toolboxProperties.txt`:
+Similarly to the case above, You need to inform the toolbox where the Deployment database is by setting the toolbox.ddb entry in the `toolboxProperties.txt` configuration file:
 
 ```
 toolbox.ddb = path_to_the_directory_where_you_keep_the_csv_files
 ```
 
-#### Other database ####
+## Other databases ##
 
-Your deployment database architecture has to follow a [[minimum interface requirements|DeploymentDatabase#interface-requirements]] to prevent the toolbox from crashing. Then to be able to query it through the toolbox, you must put the driver (.jar file) used to connect to it in the Java directory and set the relevant `toolbox.ddb.*` properties (in `toolboxProperties.txt`) properly. Since version 2.5, postgresql-9.4-1201.jdbc4.jar is included by default since Posgresql is used by CSIRO for their deployment database.
+Your deployment database architecture has to follow a [[minimum interface requirements|DeploymentDatabase#interface-requirements]] to prevent the toolbox from crashing. Then to be able to query it through the toolbox, you must put the driver (.jar file) used to connect to it in the Java directory and set the relevant `toolbox.ddb.*` properties (in `toolboxProperties.txt`) properly. Since version 2.5, postgresql-9.4-1201.jdbc4.jar is included by default since CSIRO uses Posgresql for their deployment database.
 
-### Startup ###
+# Startup #
 
-Start the toolbox by double clicking on the relevant executable according to your operating system (if any doubt try Windows 32bit):
+## Stand-alone application ##
 
-  * `imosToolbox_Win32.bat`  for Windows 32bit
-  * `imosToolbox_Win64.bat`  for Windows 64bit
-  * run `./imosToolbox_Linux64.sh $MCR` for Linux 64bit, where $MCR is the deployed MCR root path (e.g. /home/ggalibert/Matlab/MATLAB_Compiler_Runtime/v80/)
+Windows:
+ 
+Start the toolbox by double clicking on `imosToolbox_Win64.bat`. This is basically executing `imosToolbox_Win64.exe` within a prompt shell. This is the recommended way, otherwise any info,warning, or error message would not be visible.
 
-This is basically executing the relevant binary for your operating system but then will pause in the command window after exiting the toolbox so that you can have a look at any output message (info, warning or error).
+Linux:
 
-## Source installation ##
+  * run `./imosToolbox_Linux64.sh $MCR_ROOT` for Linux 64bit, where $MCR_ROOT is the deployed MCR root path (e.g. /home/ggalibert/apps/MATLAB/MATLAB_Compiler_Runtime/v95/)
 
-Only high level users should be interested in using the source code, for example users who would like to contribute to the development of the code. Users familiar with Git may also be interested in cloning/forking the [github repo](https://github.com/aodn/imos-toolbox)and then checkout the branch 2.5, this makes contribution to the code easier and it enables them to checkout the current stable version branch and benefit from its maintainance by pulling critical fixes when necessary.
+## within Matlab ##
 
-### Requirements ###
+You may want to add the root directory to your path:
 
-  * Windows (either in 32bit or 64bit) or Linux 64bit operating system
-  * Matlab (R2012b or newer)
-  * A deployment database which contains some data (have a look at the deployment database [manual](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/OceanDBManual_2017_IMOS.pdf))
-  * Java JRE (1.6 or newer) to be able to query the deployment database with the toolbox.
-  * Microsoft Access 32bit if you use a 32bit operating system / Matlab, 64bit if you use a 64bit one (Optional, can be bypassed with UCanAccess, especially when using Linux)
+```matlab
+TOOLBOX_ROOT='/the/path/to/the/imos_toolbox/'
+addpath(TOOLBOX_ROOT)
+```
 
-### Download and install ###
-
-Git fork or clone the [GitHub repo](https://github.com/aodn/imos-toolbox) and checkout branch 2.5 or download the [latest release](https://github.com/aodn/imos-toolbox/releases/latest). Most of the users should only use these releases. Archives of the [current unstable working copy](https://github.com/aodn/imos-toolbox/archive/master.zip) of the master branch should only be used for test purpose and not in any case to deliver data to AODN. Extract the archive to a directory of your choice.
-
-Before you can use the toolbox, you must configure the deployment database.
-
-### Matlab path ###
+before execute the ```imosToolbox``` function. Otherwise, you may go to the root directory and execute the function there. 
 
 Since version 2.5 there is no need to add the toolbox directory and it sub-directories to the Matlab path. This is automatically done every time you run the toolbox for the current Matlab session. If you plan to switch from one toolbox version to another, you will have to restart Matlab though.
 
-Notes below are for information only, regarding previous versions:
+Notes below are for information only, regarding previous versions or for development/debugging:
 
 The toolbox root, and every subdirectory within the toolbox root must be on the matlab path. In other words, you must add the following list of directories to your matlab path, either by setting the `MATLABPATH` environment variable, or, within matlab, using the 'Set Path' dialog, which is accessed via 'File'->'Set Path'.
 
-Assuming that the toolbox is installed in `C:\imos-toolbox`, you must add the following directories to the path:
+Assuming that the toolbox is installed in `C:\imos-toolbox`, you must add all the directories and subdirectories within the root path:
+
   * `C:\imos-toolbox\`
     * `C:\imos-toolbox\AutomaticQC`
     * `C:\imos-toolbox\DDB`
@@ -173,20 +205,20 @@ Assuming that the toolbox is installed in `C:\imos-toolbox`, you must add the fo
       * `C:\imos-toolbox\Preprocessing\Transform`
     * `C:\imos-toolbox\Seawater`
     * `C:\imos-toolbox\Util`
+      * `C:\imos-toolbox\Util\CellUtils`
+      * `C:\imos-toolbox\Util\StructUtils`
+      * `C:\imos-toolbox\Util\Schema`
 
 Be carefull not to keep links to several different toolbox versions in your Matlab path.
 
-### Deployment Database ###
+# Contributing #
 
-As with a standalone installation, you must [[configure your database|ToolboxInstallation#configure-deployment-database]].
+Please feel free to send any enhancements or proposals in the [github issues page](https://github.com/aodn/imos-toolbox/issues). 
 
-### Startup ###
+Pull Requests are also welcome but please be aware that we need to maintain consistency, check compatibility, and test the features before we merge then into the main repository. This may take some time, depending on the proposed changes, code consistency and testing.
 
-You should now be able to start Matlab and run the toolbox from its root directory :
-```
->> imosToolbox
-```
+If you would like to do further development for Push requests, we recommend you create a fork first and work from there, preferably from the master branch or the stable release (so the number of conflicts/rebases are reduced).
 
-You could run it from any directory within Matlab as long as the toolbox's root directory has been added to the Matlab Path. This doesn't work for standalone though.
+# Using the Toolbox #
 
 See the [[overview|UsingTheToolboxOverview]] on using the toolbox to get started.
