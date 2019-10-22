@@ -9,7 +9,8 @@ This page provides an overview of the steps required to get the IMOS Toolbox up 
 The stable version requires:
 
   * Windows or Linux (64bit operating system)
-  * The Matlab Component Runtime R2018 (MCR R2018 - v9.5) [click here](http://content.aodn.org.au/?prefix=Binaries/MCRInstaller/)
+  * The Matlab Component Runtime R2018b for your architecture - Win64 or GLNXA64 (Linux). The installer is called ```MCR_R2018b_{ARCH}_installer```, with version tag 9.5 or ```v95```). [click here to download ](http://content.aodn.org.au/?prefix=Binaries/MCRInstaller/)
+
 
 For reading metadata from a database:
 
@@ -22,7 +23,6 @@ Optional:
 ### The Matlab Component Runtime ###
 
 The library provides all the hooks and dependencies to use the GUI and other Matlab internal functions within the Toolbox application. A hard-requirement is to install the correct version associated with the toolbox releases:
-
 
   * For installations between ```v2.3 >= imos-toolbox < v2.6.1``` , use the MCRInstaller\_8.0.
   * For versions ```>=2.6.1 ```: MCRInstaller\_R2018b\_v9.5
@@ -43,9 +43,26 @@ MCR_APPS="$MCR_ROOT/bin:$MCR_ROOT/glnxa64"
 export PATH="$PATH:$MCR_APPS"
 ```
 
+## Stand-alone application  Start up ##
+
+Windows:
+ 
+Start the toolbox by double-clicking on `imosToolbox_Win64.bat`. The script will execute `imosToolbox_Win64.exe` within a prompt shell, so any messages thrown by the toolbox software are visible. This is the recommended way, since executing the ```.exe``` file will not provide any information, warning or error message that may be useful.
+
+Linux:
+
+A sh script ```imosToolbox_Linux64.sh``` is provided to setup the correct library paths to execute the stand-alone binary file. 
+You will need to provide the root folder of the Matlab Component Runtime as a first argument to the script:
+
+```bash
+./imosToolbox_Linux64.sh $MCR_ROOT
+```
+where $MCR_ROOT is the deployed MCR root path (e.g. /home/ggalibert/apps/MATLAB/MATLAB_Compiler_Runtime/v95)
+
+
 ## The IMOS Toolbox within Matlab (as a library/GUI) ##
 
-Another option is to use the Toolbox within Matlab, as a library and/or GUI. You will need to call the ```imosToolbox``` function within the command line interface to start the graphical interface.
+Another usage option is to use the Toolbox within Matlab, as a library and/or GUI. You will need to call the ```imosToolbox``` function within the command-line interface to start the graphical interface.
 
 ### Requirements ### 
 
@@ -67,9 +84,51 @@ There are two options:
 
 Most of the users should use the first method. However, this requires you to regularly re-download the package at every major (minor) stable (hotfix) release. The latter option, using git, allows you to keep a local copy of the repository and regularly updated to any major/minor release. This requires some familiarity with [Git](https://git-scm.com/about).
 
-Git can be easily installed on [Linux, Mac and Windows](https://git-scm.com/downloads). Git for Windows comes with Git BASH which provides a BASH environment like in any Linux/Unix/Mac terminal, so the command above can be used to install the repository in both windows and Linux.
+Git can be easily installed on [Linux, Mac and Windows](https://git-scm.com/downloads). Git for Windows comes with Git BASH which provides a BASH environment like in any Linux/Unix/Mac terminal. Hence, the command above can be used to install the repository in both windows and Linux.
 
-### Regular updates with git ###
+## Start up within Matlab ##
+
+You may want to add the root directory to your path:
+
+```matlab
+TOOLBOX_ROOT='/the/path/to/the/imos_toolbox/'
+addpath(TOOLBOX_ROOT)
+```
+
+before execute the ```imosToolbox``` function. Otherwise, you may go to the root directory and execute the function there. 
+
+Since version 2.5 there is no need to add the toolbox directory and it sub-directories to the Matlab path. This is automatically done every time you run the toolbox for the current Matlab session. If you plan to switch from one toolbox version to another, you will have to restart Matlab though.
+
+Notes below are for information only, regarding previous versions or for development/debugging:
+
+The toolbox root, and every subdirectory within the toolbox root must be on the matlab path. In other words, you must add the following list of directories to your matlab path, either by setting the `MATLABPATH` environment variable, or, within matlab, using the 'Set Path' dialog, which is accessed via 'File'->'Set Path'.
+
+Assuming that the toolbox is installed in `C:\imos-toolbox`, you must add all the directories and subdirectories within the root path:
+
+  * `C:\imos-toolbox\`
+    * `C:\imos-toolbox\AutomaticQC`
+    * `C:\imos-toolbox\DDB`
+    * `C:\imos-toolbox\FlowManager`
+    * `C:\imos-toolbox\GUI`
+    * `C:\imos-toolbox\Graph`
+      * `C:\imos-toolbox\Graph\DepthProfile`
+      * `C:\imos-toolbox\Graph\TimeSeries`
+      * `C:\imos-toolbox\Graph\Transect`
+    * `C:\imos-toolbox\IMOS`
+    * `C:\imos-toolbox\NetCDF`
+    * `C:\imos-toolbox\Parser`
+    * `C:\imos-toolbox\Preprocessing`
+      * `C:\imos-toolbox\Preprocessing\Transform`
+    * `C:\imos-toolbox\Seawater`
+    * `C:\imos-toolbox\Util`
+      * `C:\imos-toolbox\Util\CellUtils`
+      * `C:\imos-toolbox\Util\StructUtils`
+      * `C:\imos-toolbox\Util\Schema`
+
+Be carefull not to keep links to several different toolbox versions in your Matlab path.
+
+
+# Regular updates with git #
 
 Every quarter and/or minor release, we test the toolbox for stability and merge changes into the current major version branch. If you wish to update to the latest stable release, you have to position yourself in the respective branch and pull the new changes:
 
@@ -81,11 +140,11 @@ git pull
 The above will ensure you are at the "2.6" branch before pulling the changes locally into your directory.
 Now you have a clone of the 2.6 branch. Any critical fixes will require futures "pulls" or changes to a new branch (for example when a new major version branch happens).
 
-Finally, we only encourange users to use the master branch if you are doing Toolbox developoment, plan to send Pull Requests, and confortable with git merges/rebases.
+Finally, we only encourange users to use the master branch if you are confortable with git, plan to contribute/develop the toolbox further. We are happy to accept Pull requests.
 
 If you have created a GitHub account, you can [watch](https://help.github.com/articles/watching-repositories/) the toolbox GitHub repo and be notified about anything that is happening related to the toolbox. You can watch for new releases by selecting "Releases Only" in the Watch button in the top-right corner of the main repository page. Websites like [coderelease](https://coderelease.io/) can also provide you with this service.
 
-### Conflicts ###
+# Conflicts #
 
 The toolbox has some configuration files that are open to change by any user. In this scenario, merge conflicts can occur: By pulling new changes, your config files will drift from the default options presented in the repo.
 
@@ -158,58 +217,6 @@ toolbox.ddb = path_to_the_directory_where_you_keep_the_csv_files
 
 Your deployment database architecture has to follow a [[minimum interface requirements|DeploymentDatabase#interface-requirements]] to prevent the toolbox from crashing. Then to be able to query it through the toolbox, you must put the driver (.jar file) used to connect to it in the Java directory and set the relevant `toolbox.ddb.*` properties (in `toolboxProperties.txt`) properly. Since version 2.5, postgresql-9.4-1201.jdbc4.jar is included by default since CSIRO uses Posgresql for their deployment database.
 
-# Startup #
-
-## Stand-alone application ##
-
-Windows:
- 
-Start the toolbox by double clicking on `imosToolbox_Win64.bat`. This is basically executing `imosToolbox_Win64.exe` within a prompt shell. This is the recommended way, otherwise any info,warning, or error message would not be visible.
-
-Linux:
-
-  * run `./imosToolbox_Linux64.sh $MCR_ROOT` for Linux 64bit, where $MCR_ROOT is the deployed MCR root path (e.g. /home/ggalibert/apps/MATLAB/MATLAB_Compiler_Runtime/v95/)
-
-## within Matlab ##
-
-You may want to add the root directory to your path:
-
-```matlab
-TOOLBOX_ROOT='/the/path/to/the/imos_toolbox/'
-addpath(TOOLBOX_ROOT)
-```
-
-before execute the ```imosToolbox``` function. Otherwise, you may go to the root directory and execute the function there. 
-
-Since version 2.5 there is no need to add the toolbox directory and it sub-directories to the Matlab path. This is automatically done every time you run the toolbox for the current Matlab session. If you plan to switch from one toolbox version to another, you will have to restart Matlab though.
-
-Notes below are for information only, regarding previous versions or for development/debugging:
-
-The toolbox root, and every subdirectory within the toolbox root must be on the matlab path. In other words, you must add the following list of directories to your matlab path, either by setting the `MATLABPATH` environment variable, or, within matlab, using the 'Set Path' dialog, which is accessed via 'File'->'Set Path'.
-
-Assuming that the toolbox is installed in `C:\imos-toolbox`, you must add all the directories and subdirectories within the root path:
-
-  * `C:\imos-toolbox\`
-    * `C:\imos-toolbox\AutomaticQC`
-    * `C:\imos-toolbox\DDB`
-    * `C:\imos-toolbox\FlowManager`
-    * `C:\imos-toolbox\GUI`
-    * `C:\imos-toolbox\Graph`
-      * `C:\imos-toolbox\Graph\DepthProfile`
-      * `C:\imos-toolbox\Graph\TimeSeries`
-      * `C:\imos-toolbox\Graph\Transect`
-    * `C:\imos-toolbox\IMOS`
-    * `C:\imos-toolbox\NetCDF`
-    * `C:\imos-toolbox\Parser`
-    * `C:\imos-toolbox\Preprocessing`
-      * `C:\imos-toolbox\Preprocessing\Transform`
-    * `C:\imos-toolbox\Seawater`
-    * `C:\imos-toolbox\Util`
-      * `C:\imos-toolbox\Util\CellUtils`
-      * `C:\imos-toolbox\Util\StructUtils`
-      * `C:\imos-toolbox\Util\Schema`
-
-Be carefull not to keep links to several different toolbox versions in your Matlab path.
 
 # Contributing #
 
