@@ -43,7 +43,7 @@ MCR_APPS="$MCR_ROOT/bin:$MCR_ROOT/glnxa64"
 export PATH="$PATH:$MCR_APPS"
 ```
 
-## Stand-alone application  Start up ##
+### Stand-alone application Startup ###
 
 Windows:
  
@@ -86,7 +86,7 @@ Most of the users should use the first method. However, this requires you to reg
 
 Git can be easily installed on [Linux, Mac and Windows](https://git-scm.com/downloads). Git for Windows comes with Git BASH which provides a BASH environment like in any Linux/Unix/Mac terminal. Hence, the command above can be used to install the repository in both windows and Linux.
 
-## Start up within Matlab ##
+### Startup within Matlab ###
 
 You may want to add the root directory to your path:
 
