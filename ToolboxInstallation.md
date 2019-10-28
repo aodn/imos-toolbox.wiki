@@ -2,6 +2,43 @@
 
 This page provides an overview of the steps required to get the IMOS Toolbox up and running.
 
+## Updating your Installation via Git ##
+
+If you are using git, need to update to the latest stable release, and has no local changes in the toolbox code  that need to be kept, you can do the following without the root of the toolbox installation:
+
+```bash
+git fetch origin
+git checkout 2.6
+git pull
+```
+
+If you have local changes, git may block the checkout since some files would be overwritten. Git will warn you about stashing or committing the changes if this is the case. A simple way to circumvent this is to create a new branch to save your changes:
+
+```bash
+git checkout -b my_local_changes
+git add . 
+git commit -m 'my local changes before update to version 2.6.1'
+git checkout 2.6
+```
+
+After that, you can resolve the conflicts from your 'my_local_changes' branch the way you find more appropriate. For example, a simple diff can be viewed with:
+
+```bash
+git diff my_local_changes
+```
+
+You can then change the files manually, as in [here](https://github.com/aodn/imos-toolbox/wiki/GitPullConflictExample), or you may want to merge the branch 2.6 into the `my_local_branch`, and resolve conflicts (if any):
+
+```
+git checkout my_local_changes
+git merge 2.6
+#Resolve conflicts
+git merge --continue
+```
+
+This way, you will be located at your local branch ('my_local_changes') with merged updates from the latest stable release. Please note that conflict resolving may be problematic if changes are too complex - you need to be familiar with diffs, the way git mark the conflicts, and git conflict resolution.
+
+
 ## Standalone installation ##
 
 ### Requirements ###
@@ -133,8 +170,9 @@ Be carefull not to keep links to several different toolbox versions in your Matl
 Every quarter and/or minor release, we test the toolbox for stability and merge changes into the current major version branch. If you wish to update to the latest stable release, you have to position yourself in the respective branch and pull the new changes:
 
 ```bash
+git fetch origin
 git checkout 2.6
-git pull
+git pull 
 ```
 
 The above will ensure you are at the "2.6" branch before pulling the changes locally into your directory.
