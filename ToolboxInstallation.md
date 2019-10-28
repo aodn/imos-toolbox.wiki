@@ -4,7 +4,7 @@ This page provides an overview of the steps required to get the IMOS Toolbox up 
 
 ## Updating your Installation via Git ##
 
-If you are using git, need to update to the latest stable release, and has no local changes in the toolbox code  that need to be kept, you can do the following within the root of the toolbox installation:
+If you are using git, need to update to the latest stable release, and has no local changes in the toolbox code  that need to be kept, you can do the following within the toolbox root folder:
 
 ```bash
 git fetch origin
