@@ -47,6 +47,7 @@ The stable version requires:
 
   * Windows or Linux (64bit operating system)
   * The Matlab Component Runtime R2018b for your architecture - Win64 or GLNXA64 (Linux). The installer is called ```MCR_R2018b_{ARCH}_installer```, with version tag 9.5 or ```v95```). [click here to download ](http://content.aodn.org.au/?prefix=Binaries/MCRInstaller/)
+  * An disk partition win long filename support (filename > 160 characters long) (windows only).
 
 
 For reading metadata from a database:
