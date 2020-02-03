@@ -22,7 +22,7 @@ The script to build the binaries supports the following platforms:
 
   * Matlab R2018b
   * Matlab runtime v96
-  * A Java Development Kit, usually already provided by windows/Matlab (openJDK in linux).
+  * A Java Development Kit, usually already provided by windows/Matlab (OpenJDK in Linux).
   * Python 3.6+ and the ```docopt, git``` packages (installable with ```pip```).
 
 The binary is created by executing a python script with architecture arguments:
@@ -41,4 +41,4 @@ cd imos-toolbox
 build.py --arch=win64
 ```
 
-The script is very verbose, outputting some git status, the matlab compiler (```mcc```) call and other information. It will also **overwrite** the binary at the root folder of the toolbox.
+The script is very verbose, outputting some git status, the Matlab compiler (```mcc```) call and other information. It will also **overwrite** the binary at the root folder of the toolbox.
