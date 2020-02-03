@@ -41,4 +41,4 @@ cd imos-toolbox
 build.py --arch=win64
 ```
 
-The script is very verbose, outputting some git status, the Matlab compiler (```mcc```) call and other information. It will also **overwrite** the binary at the root folder of the toolbox.
+The script is very verbose, outputting some git status, the Matlab compiler (```mcc```) call, and other information. It will also **overwrite** the binary at the root folder of the toolbox.
