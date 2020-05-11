@@ -53,7 +53,8 @@ In order to have consistency over processed data files and to make results easie
 </li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#adcp-percent-good-test---imospercentgoodvelocitysetqc---optional'>imosPercentGoodVelocitySetQC</a> (optional)<br>
 </li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#adcp-error-velocity-test---imoserrorvelocitysetqc---optional'>imosErrorVelocitySetQC</a> (optional)<br>
 </li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#adcp-tier-2-profile-test---imostier2profilevelocitysetqc---optional'>imosTier2ProfileVelocitySetQC</a> (optional)<br>
-</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#historical-manual-qc-test---imoshistoricalmanualsetqc---compulsory'>*imosHistoricalManualSetQC*</a> (compulsory)</li></ol>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#historical-manual-qc-test---imoshistoricalmanualsetqc---compulsory'>*imosHistoricalManualSetQC*</a> (compulsory)</li>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#spike-detection-qc-test---imostimeseriesspikeqc---optional'>imosTimeSeriesSpikeQC</a> (optional)</li></ol>
 
 <h3>Profiles</h3>
 
@@ -632,3 +633,71 @@ ea_thresh = 30<br>
 <b>However relevant thresholds need to be set for each dataset and no default set of thresholds can cover all possible datasets!</b>
 
 This test raises a warning if applied without CMAGn and ABSIn being vertically bin-mapped.
+
+
+# ImosTimeSeriesSpikeQC<br>
+The IMOS TimeSeries Spike Quality Control Test.
+
+Starting with the 2.6.6 release, a new QC functionality was introduced: IMOSTimeSeriesSpikeQC.
+
+This general function allows one to detect and mark spikes in time series. At the moment, the test only works for non-burst data, but the release 2.6.7 will also allow some spike classification tests to run over burst sampling datasets. For more details see also ```test/AutomaticQC/test_SpikeClassifiers.m```.
+
+For Non-burst data, the following methods are available for spike classifications:
+
+- Despiking1 - OTSU Threshold method.
+
+The method works by computing a threshold based on the inter variance of histogram bins. The threshold is global and based on the maximum inter-bin variance. The method is useful to split bi-modal data, and in its original form depends only on the number of histogram bins. The typical usage here is to binary split a population based on the threshold. Here, we mark all values above the computed threshold as a spike. The canonical reference for the method is **Otsu1979**, and usage is extensively reported in the analytical chemistry and image processing.
+
+The implementation here depends on three parameters:
+
+	a. Number of bins - a integer of histogram bins.
+	b. Scale factor - a float weighting factor for the threshold.
+	c. Centralization - a boolean switch to centralize/average consecutive values above the threshold
+
+The naming convention (despiking1) was kept, with the addition of the algorithm name. The code was refactored from its original version. The original code was provided by Ken Ridgway.
+
+The method is useful for few and large amplitude spikes. In the presence of realistic signals, with trend and noise, the method usually fails for visible and limited amplitude spikes. The figure below shows how a simple global threshold, apart from detecting most spikes, still miss some relatively small amplitude ones.
+
+![otsu](https://user-images.githubusercontent.com/1202691/81620816-18954c00-9430-11ea-8126-eb15e09e8ff3.png)
+
+- Despiking2 - OTSU Thresholding with a Savitzky-Golay Filter.
+
+This method works by applying the OTSU threshold method on the high-frequency portion of a signal. These high-frequency samples are computed by filtering out the low-frequency response by a Savitzky-Golay filter. Hence, instead of computing the global OTSU threshold based on original data, the threshold is computing over a certain noise level, defined by the filter options. The Savitzky-Golay filter is a smoothing filter that uses a local least-squares polynomial approximation. It can be compared to a moving average, but with convolution weights defined by a polynomial. This dual-step method is also used in the same aspects of the OTSU threshold, although with significant variations.
+
+The method implemented here requires two more parameters, beyond the OTSU parameters:
+
+    a. A window - an odd integer to define the weight/coefficient distribution of the convolution.
+    b. Polynomial order - an integer to define the polynomial fit within the window (2-quadratic, 3-cubic, etc.)
+
+The naming convention was also kept. This method assumes that, 1. the spike is contained within a (high) frequency band (inside window) 2. its amplitude is high and significantly from the noise level. The method is useful to detect singleton spikes with high amplitude, given the windowing. However, the method may fail to detect small-amplitude spikes (given a global threshold), and is prone to false-positives, particularly if the signal is not smooth (sharp gradients relative to the window). The method is also not well-defined for non-equally spaced data.
+
+The implementation of the filter was kept as originally provided, for historical reasons. The execution of the filter followed by the OTSU threshold was refactored, however. Original code was provided by Ken Ridgway. The figure below exemplifies the case where this classifier create false-positives in presence of noise. Some of the false-positives can still be removed by using a large window, but at the expense of lower number of detections in other places.
+
+![otsu_savgol](https://user-images.githubusercontent.com/1202691/81620817-1a5f0f80-9430-11ea-88e1-07858e6799e3.png)
+
+- Hampel method.
+
+This is a robust (in the statistical sense) method that uses the concept of a moving median over a window to compute the position and the median absolute deviation (MAD) for scale (variability). It's comparable to the dual-step method above, but using robust statistical moments with a local threshold (within window). The robustness came from the ability of the estimators to be less sensitive to large variations within the window, and thus be less affected by outliers within the samples. Hence, the method is capable of identifying spikes of different amplitudes. For this reason, it's extensively used to filter spikes and instrument noise. A comparable method, although less robust, is the moving mean identifier. The canonical reference is **Hampel1974**, but a more practical reference is **Liu2004**
+
+
+The implementation here is just a wrapper from the Matlab signal toolbox function ```hampel```. The parameters are:
+
+    a. window - an integer defining the window
+    b. std factor - the variability scale factor.
+
+
+The method is very useful to detect spikes with different amplitudes, even within the same window. Hence, it's widely used for outlier removal, given that it could easily substitute the offending outlier by a median of the respective window. Another advantage over the other methods is the wide range (sensitivity) of its parameters and their representativeness (clear intent). The method can also lead to false positives, particular if spikes are very close together in the window or if the variability factor is too low. 
+
+The figure below shows how the Hampel method may miss some spikes without proper parameter tuning. An increased detection rates may be possible without false-positives (following figure). 
+
+![hampel](https://user-images.githubusercontent.com/1202691/81620812-16cb8880-9430-11ea-81d6-ecf2288046f8.png)
+![hampel2](https://user-images.githubusercontent.com/1202691/81623269-6f058900-9436-11ea-9c3b-4a4f31230d4e.png)
+
+
+References:
+
+Otsu, N., "A Threshold Selection Method from Gray-Level Histograms." IEEE Transactions on Systems, Man, and Cybernetics. Vol. 9, No. 1, 1979.
+
+Hampel, F. R. "The Influence Curve and Its Role in Robust Estimation." Journal of the American Statistical Association 69, no. 346, 1974.
+
+Liu, H. Shah, S., Jiang,  W. , "On-line outlier detection and data cleaning", Computers & Chemical Engineering, Volume 28, Issue 9, 2004.
