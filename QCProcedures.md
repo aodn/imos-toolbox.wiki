@@ -2,7 +2,7 @@
 
 # Automatic quality control procedures #
 
-The following automatic quality control policy and procedures are available in the Toolbox version 2.5:
+The following automatic quality control policy and procedures are available in the Toolbox since version 2.5:
 
 ## Flag management policy ##
 
