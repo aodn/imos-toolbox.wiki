@@ -27,7 +27,7 @@ If you wish to use a database to populate meta-data parameters, you will need to
 
 You may also need some information located in the wiki pages, particularly [[configuring|ToolboxConfiguration]] and [[using|UsingTheToolboxOverview]] the Toolbox.
 
-Finally, you may also be required to know a bit of the [IMOS NetCDF Conventions](https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/IMOS_netCDF-usermanual_current/IMOS_NetCDF_Conventions.pdf). The toolbox repository also holds several information regarding IMOS facility, platform codes and instrument details.
+Finally, you may also be required to know a bit of the [IMOS NetCDF Conventions](https://s3-ap-southeast-2.amazonaws.com/content.aodn.org.au/Documents/IMOS/Conventions/IMOS_NetCDF_Conventions.pdf). The toolbox repository also holds several information regarding IMOS facility, platform codes and instrument details.
 
 If something goes wrong, send [Hugo](mailto:hugo.oliveira@utas.edu.au) or [Laurent](mailto:laurent.besnard@utas.edu.au) an email or [submit an issue](https://github.com/aodn/imos-toolbox/issues).
 
