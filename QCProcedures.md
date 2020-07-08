@@ -635,7 +635,8 @@ ea_thresh = 30<br>
 This test raises a warning if applied without CMAGn and ABSIn being vertically bin-mapped.
 
 
-# ImosTimeSeriesSpikeQC<br>
+<h3>TimeSeries Spike QUality Control test - <a href='https://github.com/aodn/imos-toolbox/blob/2.6/AutomaticQC/imosTimeSeriesSpikeQC.m'>imosTimeSeriesSpikeQC</a> - Optional</h3>
+
 The IMOS TimeSeries Spike Quality Control Test.
 
 Starting with the 2.6.6 release, a new QC functionality was introduced: IMOSTimeSeriesSpikeQC.
