@@ -637,66 +637,125 @@ ea_thresh = 30<br>
 
 This test raises a warning if applied without CMAGn and ABSIn being vertically bin-mapped.
 
-
 <h3>TimeSeries Spike QUality Control test - <a href='https://github.com/aodn/imos-toolbox/blob/2.6/AutomaticQC/imosTimeSeriesSpikeQC.m'>imosTimeSeriesSpikeQC</a> - Optional</h3>
 
-The IMOS TimeSeries Spike Quality Control Test.
+The IMOS TimeSeries Spike Quality Control Test provides both an automatic and interactive way to detect spikes in Time series.
 
-Starting with the 2.6.6 release, a new QC functionality was introduced: IMOSTimeSeriesSpikeQC.
+The implementation of this test spans releases 2.6.6 (non-burst data) and 2.6.7 (burst data/interactivity) through the IMOSTimeSeriesSpikeQC function.
 
-This general function allows one to detect and mark spikes in time series. At the moment, the test only works for non-burst data, but the release 2.6.7 will also allow some spike classification tests to run over burst sampling datasets. For more details see also ```test/AutomaticQC/test_SpikeClassifiers.m```.
+This general function allows one to detect spikes in both burst and non-burst data, with different tests and parameters, in a per-variable basis. The selection of which spike test to use in each variable is handled by a UI element. Moreover, a preview option allows the operator to change test parameters and see results immediately.
+
 
 For Non-burst data, the following methods are available for spike classifications:
 
-- Despiking1 - OTSU Threshold method.
+- Despiking1 - OTSU Thresholding with a Savitzky-Golay Filter.
+
+This method works by applying the OTSU threshold method on the high-frequency portion of a signal. The high-frequency samples are computed by filtering out the low-frequency response with a Savitzky-Golay filter. Hence, the global OTSU threshold is computed only over a certain noise level, defined by the filter options. The Savitzky-Golay filter is a smoothing filter that uses a local least-squares polynomial approximation. It can be compared to a moving average, but with convolution weights defined by a polynomial. This dual-step method is used in the same aspects of the simpler method below, OTSU threshold, although allowing more parameter freedom.
+
+The method implemented here requires four parameters:
+
+    a. An odd window - an odd integer to define the weight/coefficient distribution of the convolution. If even windows are provided, the nearest lower odd number is used.
+    b. Polynomial order - an integer to define the polynomial fit within the window (2-quadratic, 3-cubic, etc.)
+    c. Number of Histogram bins - an integer number of histogram bins for the OTSU threshold.
+    d. scale factor - a float to scale the OTSU threshold.
+
+The naming convention was also kept. This method assumes that 1. the spike is contained within a (high) frequency band, 2. its amplitude is high and significant at the noise level, and 3. the spike is within the window. The method is useful to detect singleton spikes with high amplitude. However, the method may fail to detect small-amplitude spikes (given a global threshold), and is prone to false-positives, particularly if the signal is not smooth (sharp gradients relative to the window). The method is also not well-defined for non-equally spaced data. Bigger windows may also lead to no detections in the start/beginning of the time series.
+
+The implementation of the filter was kept as originally provided, but with slight modifications and refactoring. These modifications are mostly to allow 1. dynamical values for histogram bins and scale parameters (c,d).  Original code was provided by Ken Ridgway. The figure below exemplifies the case where this classifier creates false-positives in the presence of noise. Some of the false-positives can still be removed by using a large window, but at the expense of a lower number of detections in other places.
+
+![otsu_savgol](https://user-images.githubusercontent.com/1202691/87519746-6135e380-c6c5-11ea-9730-456b9fdb7e24.png)
+
+
+- Despiking2 - OTSU Threshold method.
 
 The method works by computing a threshold based on the inter variance of histogram bins. The threshold is global and based on the maximum inter-bin variance. The method is useful to split bi-modal data, and in its original form depends only on the number of histogram bins. The typical usage here is to binary split a population based on the threshold. Here, we mark all values above the computed threshold as a spike. The canonical reference for the method is **Otsu1979**, and usage is extensively reported in the analytical chemistry and image processing.
 
 The implementation here depends on three parameters:
 
-	a. Number of bins - a integer of histogram bins.
+	a. Number of Histogram bins - an integer number of histogram bins.
 	b. Scale factor - a float weighting factor for the threshold.
-	c. Centralization - a boolean switch to centralize/average consecutive values above the threshold
+	c. Centralisation - a boolean switch to centralize/average consecutive values above the threshold
 
-The naming convention (despiking1) was kept, with the addition of the algorithm name. The code was refactored from its original version. The original code was provided by Ken Ridgway.
+The naming convention (despiking2) was kept, with the addition of the algorithm name. The code was refactored from its original version and a the centralisation was shifted from leftmost index to rightmost index, since the signal is differentiated (```ceiling```). The original code was provided by Ken Ridgway.
 
 The method is useful for few and large amplitude spikes. In the presence of realistic signals, with trend and noise, the method usually fails for visible and limited amplitude spikes. The figure below shows how a simple global threshold, apart from detecting most spikes, still miss some relatively small amplitude ones.
 
-![otsu](https://user-images.githubusercontent.com/1202691/81620816-18954c00-9430-11ea-8126-eb15e09e8ff3.png)
+![otsu](https://user-images.githubusercontent.com/1202691/87519752-62671080-c6c5-11ea-92c6-5f8cdd15e769.png)
 
-- Despiking2 - OTSU Thresholding with a Savitzky-Golay Filter.
-
-This method works by applying the OTSU threshold method on the high-frequency portion of a signal. These high-frequency samples are computed by filtering out the low-frequency response by a Savitzky-Golay filter. Hence, instead of computing the global OTSU threshold based on original data, the threshold is computing over a certain noise level, defined by the filter options. The Savitzky-Golay filter is a smoothing filter that uses a local least-squares polynomial approximation. It can be compared to a moving average, but with convolution weights defined by a polynomial. This dual-step method is also used in the same aspects of the OTSU threshold, although with significant variations.
-
-The method implemented here requires two more parameters, beyond the OTSU parameters:
-
-    a. A window - an odd integer to define the weight/coefficient distribution of the convolution.
-    b. Polynomial order - an integer to define the polynomial fit within the window (2-quadratic, 3-cubic, etc.)
-
-The naming convention was also kept. This method assumes that, 1. the spike is contained within a (high) frequency band (inside window) 2. its amplitude is high and significantly from the noise level. The method is useful to detect singleton spikes with high amplitude, given the windowing. However, the method may fail to detect small-amplitude spikes (given a global threshold), and is prone to false-positives, particularly if the signal is not smooth (sharp gradients relative to the window). The method is also not well-defined for non-equally spaced data.
-
-The implementation of the filter was kept as originally provided, for historical reasons. The execution of the filter followed by the OTSU threshold was refactored, however. Original code was provided by Ken Ridgway. The figure below exemplifies the case where this classifier create false-positives in presence of noise. Some of the false-positives can still be removed by using a large window, but at the expense of lower number of detections in other places.
-
-![otsu_savgol](https://user-images.githubusercontent.com/1202691/81620817-1a5f0f80-9430-11ea-88e1-07858e6799e3.png)
 
 - Hampel method.
 
-This is a robust (in the statistical sense) method that uses the concept of a moving median over a window to compute the position and the median absolute deviation (MAD) for scale (variability). It's comparable to the dual-step method above, but using robust statistical moments with a local threshold (within window). The robustness came from the ability of the estimators to be less sensitive to large variations within the window, and thus be less affected by outliers within the samples. Hence, the method is capable of identifying spikes of different amplitudes. For this reason, it's extensively used to filter spikes and instrument noise. A comparable method, although less robust, is the moving mean identifier. The canonical reference is **Hampel1974**, but a more practical reference is **Liu2004**
+This is a robust (in the statistical sense) method that uses the concept of a moving median over a window to compute the position and the median absolute deviation (MAD) for scale (variability). It's comparable to the dual-step method above, but using robust statistical moments with a local threshold (within a window). The robustness came from the ability of the estimators to be less sensitive to large variations within the window, and thus be less affected by outliers within the samples. Hence, the method is capable of identifying spikes of different amplitudes. For this reason, it's extensively used to filter spikes and instrument noise. A comparable method, although less robust, is the moving mean identifier. The canonical reference is **Hampel1974**, but a more practical reference is **Liu2004**
+
+The implementation here is just a wrapper from the Matlab signal toolbox function ```hampel```, although with extra parameters:
+
+    a. half window width - an integer defining the one-side window length.
+    b. mad factor - a scale for the mean absolute deviation which values above will be marked as spike.
+    c. lower mad limit - a lower hard limit on the computed mad. MAD values below this are ignored.
 
 
-The implementation here is just a wrapper from the Matlab signal toolbox function ```hampel```. The parameters are:
+The full window in the hampel method is ```fullwindow = 1+2*half_window_width```. The lower mad limit parameter is useful to ignore very small deviations of the signal, such as within bursts or in periods where the signal variability is very low, almost constant, or close to the instrument precision range. 
 
-    a. window - an integer defining the window
-    b. std factor - the variability scale factor.
-
-
-The method is very useful to detect spikes with different amplitudes, even within the same window. Hence, it's widely used for outlier removal, given that it could easily substitute the offending outlier by a median of the respective window. Another advantage over the other methods is the wide range (sensitivity) of its parameters and their representativeness (clear intent). The method can also lead to false positives, particular if spikes are very close together in the window or if the variability factor is too low. 
+The method is very useful to detect spikes with different amplitudes, even within the same window. Hence, it's widely used for outlier removal, given that it could easily substitute the offending outlier by a median of the respective window. Another advantage over the other methods is the wide range (sensitivity) of its parameters and their representativeness (clear intent). The method can also lead to false positives, particular if spikes are very close together in the window or if the mad factor is too low. 
 
 The figure below shows how the Hampel method may miss some spikes without proper parameter tuning. An increased detection rates may be possible without false-positives (following figure). 
 
 ![hampel](https://user-images.githubusercontent.com/1202691/81620812-16cb8880-9430-11ea-81d6-ecf2288046f8.png)
 ![hampel2](https://user-images.githubusercontent.com/1202691/81623269-6f058900-9436-11ea-9c3b-4a4f31230d4e.png)
 
+
+For Burst data, the following methods are available for spike classifications:
+
+- BurstHampel method.
+
+This method is similar to the Hampel method in the non-burst data, although with extra parameters to customise the handling of burst data.
+
+Parameters:
+
+    a. use burst window - a boolean to consider the the window over burst numbers or over individual samples.
+    b. half window width - an integer defining the one-side window length (bursts or samples).
+    c. mad factor - a scale for the mean absolute deviation which values above will be marked as spike.
+    d. lower mad limit - a lower hard limit on the computed mad. MAD values below this are ignored.
+    e. repeated only - a boolean to consider spikes only the repeated entries detected.
+
+The implementation here allows three major operations over burst data - 1. individual burst handling, 2. consideration of ensemble of bursts, and 3. ignoring the burst spacing.
+
+For individual burst handling, ```use_burst_window``` needs to be equals to 1 and ```half_window_width``` equals to 0. This way, the hampel method will be applied to every individual burst (sandboxed). This is useful to granularly mark spikes within bursts.
+
+An ensemble of bursts is used if the same configuration above is changed to any positive interger over the ```half_window_width``` parameter,  which will apply the window at burst level (e.g. ```half_window_width==1``` will use all samples within the t-1,t,t+1 bursts). This is useful for example if an entire burst is a spike, or if one seeks to include more bursts on a window (all the samples in the bursts are considered). The last parameter ```repeated_only``` is useful here, and ignored otherwise, since when marshalling the window, one may seek to only include spikes which are found more than one time. This allows the filter to perform slightly better if sharp gradients in MAD are present.
+
+Finally, to ignore the burst spacing, ```use_burst_window``` needs to be equal to 0. The ```half_window_width``` parameter is then considered to be the window in terms of samples (as in the Hampel method for non-burst data). This is useful if the number of burst samplings is high and burst sampling interval is small (or could be ignored). The mad factor needs to be tuned to account for the burst-to-burst variability, however.
+
+The method works faster if burst spacing is ignored since there is considerable overhead of applying the same function sandboxed to a number of individual bursts. Unless one needs to be very granular and mark samples within a burst as spikes, tunning the scale parameter to account for the burst-to-burst variability and not using burst windows is very practical.
+
+The figures below shows the BurstHampel method detecting a singleton spike within a burst and an "entire burst as spike" case.
+
+![bursthampel_individual_spike](https://user-images.githubusercontent.com/1202691/87527083-f5f10f00-c6ce-11ea-961e-0ec5e4173c4c.png)
+![bursthampel_entire_burst_as_spike](https://user-images.githubusercontent.com/1202691/87527359-5bdd9680-c6cf-11ea-9b68-d09e29262724.png)
+
+
+
+- RunningStats method.
+
+This method is a generalisation of the Running Statistical method implemented in the BurstQCStats branch. It's a simple function that marshals over every individual burst and computes a threshold with a scale (e.g. mean) and dispersion (e.g. standard_deviation) functions, marking everything above/below as a spike. The method differs slightly from the one in the alternative branch, however, since the burst detection is more robust and handle bursts with different lengths (if any). Hence, the implementation here permits future development of further statistical operations at a granular/burst level, although available functions are limited (see below).
+
+The overall parametrisation is:
+
+``` threshold = scale_function(iburst) +- scale*dispersion_function(iburst) ```
+
+The free parameters are:
+
+    a. scale function - a function handle to compute scale.
+    b. dispersion function - a function handle to compute dispersion.
+    c. dispersion factor - a scale for the dispersion.
+
+The supported functions for scale are ```nanmean,nanmedian```. Dispersion functions available are ```nanstd,mad_median,mad_mean```. The naming ```mad_median/mad_mean``` is explicit to differentiate the **median absolute deviation** from the *mean absolute deviation* computations.
+
+For compatibility with the BurstStatsQC branch, the operator needs to configure the scale function to be ```nanmean``` and the dispersion function to be ```nanstd```, plus dispersion factor equals to 2. This was the typical filter applied to TEMP and PSAL. Note that a more robust behaviour can be reached by using the median/mad_median pair.
+
+The figure below shows the same result as the BurstHampel method for an individual spike within a burst.
+
+![running_stats](https://user-images.githubusercontent.com/1202691/87527108-01dcd100-c6cf-11ea-8259-051764017832.png)
 
 References:
 
