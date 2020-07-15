@@ -645,6 +645,8 @@ The implementation of this test spans releases 2.6.6 (non-burst data) and 2.6.7 
 
 This general function allows one to detect spikes in both burst and non-burst data, with different tests and parameters, in a per-variable basis. The selection of which spike test to use in each variable is handled by a UI element. Moreover, a preview option allows the operator to change test parameters and see results immediately.
 
+This method is optional. It's also particular in the sense that it can use other QC results, such as from InOutOfWaterQC, to clip the series and ignore invalid data that occurs continuously from the start and towards the end of the series. This clipping is done only with continuous invalid data, while any manual or intermittent bad QC values found in between are used within the QC test.
+
 
 For Non-burst data, the following methods are available for spike classifications:
 
