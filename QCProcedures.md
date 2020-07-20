@@ -696,7 +696,8 @@ The implementation here is just a wrapper from the Matlab signal toolbox functio
     c. lower mad limit - a lower hard limit on the computed mad. MAD values below this are ignored.
 
 
-The full window in the hampel method is ```fullwindow = 1+2*half_window_width```. The lower mad limit parameter is useful to ignore very small deviations of the signal, such as within bursts or in periods where the signal variability is very low, almost constant, or close to the instrument precision range. 
+The full window in the hampel method is ```fullwindow = 1+2*half_window_width```. The lower mad limit parameter may be useful to ignore very small deviations of the signal, such as when the signal variability is very low or close to the instrument precision range. However, the lower mad limit is an aposteriori limit, and may cause some positive detections to be disregard. One may need to tune the lower mad limit to very low values together with the mad factor parameter.
+
 
 The method is very useful to detect spikes with different amplitudes, even within the same window. Hence, it's widely used for outlier removal, given that it could easily substitute the offending outlier by a median of the respective window. Another advantage over the other methods is the wide range (sensitivity) of its parameters and their representativeness (clear intent). The method can also lead to false positives, particular if spikes are very close together in the window or if the mad factor is too low. 
 
