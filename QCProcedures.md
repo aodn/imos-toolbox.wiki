@@ -729,7 +729,7 @@ An ensemble of bursts is used if the same configuration above is changed to any 
 
 Finally, to ignore the burst spacing, ```use_burst_window``` needs to be equal to 0. The ```half_window_width``` parameter is then considered to be the window in terms of samples (as in the Hampel method for non-burst data). This is useful if the number of burst samplings is high and burst sampling interval is small (or could be ignored). The mad factor needs to be tuned to account for the burst-to-burst variability, however.
 
-The method works faster if burst spacing is ignored since there is considerable overhead of applying the same function sandboxed to a number of individual bursts. Unless one needs to be very granular and mark samples within a burst as spikes, tunning the scale parameter to account for the burst-to-burst variability and not using burst windows is very practical.
+The method works faster if burst spacing is ignored since there is considerable overhead of applying the same function sandboxed to a number of individual bursts. Unless one needs to be very granular and mark samples within a burst as spikes, tunning the scale parameter to account for the burst-to-burst variability and avoid using burst windows is very practical.
 
 The figures below shows the BurstHampel method detecting a singleton spike within a burst and an "entire burst as spike" case.
 
