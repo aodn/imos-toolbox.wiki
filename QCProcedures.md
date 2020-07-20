@@ -643,7 +643,13 @@ The IMOS TimeSeries Spike Quality Control Test provides both an automatic and in
 
 The implementation of this test spans releases 2.6.6 (non-burst data) and 2.6.7 (burst data/interactivity) through the IMOSTimeSeriesSpikeQC function.
 
-This general function allows one to detect spikes in both burst and non-burst data, with different tests and parameters, in a per-variable basis. The selection of which spike test to use in each variable is handled by a UI element. Moreover, a preview option allows the operator to change test parameters and see results immediately.
+This general function allows one to detect spikes in both burst and non-burst data, with different tests and parameters, on a per variable basis. The selection of which spike test to use in each variable is handled by a UI element. Moreover, a preview option allows the operator to change test parameters and see results immediately.
+
+
+![spikeqc_preview_window](https://user-images.githubusercontent.com/1202691/87906896-d7ac5a00-caa6-11ea-967f-7c349d4ca28c.png)
+
+The figure above shows a typical preview window of the imosTimeSeriesSpikeQC test for burst-data.
+
 
 This method is optional. It's also particular in the sense that it can use other QC results, such as from InOutOfWaterQC, to clip the series and ignore invalid data that occurs continuously from the start and towards the end of the series. This clipping is done only with continuous invalid data, while any manual or intermittent bad QC values found in between are used within the QC test.
 
@@ -692,16 +698,16 @@ This is a robust (in the statistical sense) method that uses the concept of a mo
 The implementation here is just a wrapper from the Matlab signal toolbox function ```hampel```, although with extra parameters:
 
     a. half window width - an integer defining the one-side window length.
-    b. mad factor - a scale for the mean absolute deviation which values above will be marked as spike.
+    b. mad factor - a scale for the mean absolute deviation which values above will be marked as a spike.
     c. lower mad limit - a lower hard limit on the computed mad. MAD values below this are ignored.
 
 
-The full window in the hampel method is ```fullwindow = 1+2*half_window_width```. The lower mad limit parameter may be useful to ignore very small deviations of the signal, such as when the signal variability is very low or close to the instrument precision range. However, the lower mad limit is an aposteriori limit, and may cause some positive detections to be disregard. One may need to tune the lower mad limit to very low values together with the mad factor parameter.
+The full window in the hampel method is ```fullwindow = 1+2*half_window_width```. The lower mad limit parameter may be useful to ignore very small deviations of the signal, such as when the signal variability is very low or close to the instrument precision range. However, the lower mad limit is an aposteriori limit and may cause some positive detections to be disregard. One may need to tune the lower mad limit to very low values together with the mad factor parameter.
 
 
 The method is very useful to detect spikes with different amplitudes, even within the same window. Hence, it's widely used for outlier removal, given that it could easily substitute the offending outlier by a median of the respective window. Another advantage over the other methods is the wide range (sensitivity) of its parameters and their representativeness (clear intent). The method can also lead to false positives, particular if spikes are very close together in the window or if the mad factor is too low. 
 
-The figure below shows how the Hampel method may miss some spikes without proper parameter tuning. An increased detection rates may be possible without false-positives (following figure). 
+The figure below shows how the Hampel method may miss some spikes without proper parameter tuning. Increased detection rates may be possible without false-positives (the following figure). 
 
 ![hampel](https://user-images.githubusercontent.com/1202691/81620812-16cb8880-9430-11ea-81d6-ecf2288046f8.png)
 ![hampel2](https://user-images.githubusercontent.com/1202691/81623269-6f058900-9436-11ea-9c3b-4a4f31230d4e.png)
@@ -715,23 +721,23 @@ This method is similar to the Hampel method in the non-burst data, although with
 
 Parameters:
 
-    a. use burst window - a boolean to consider the the window over burst numbers or over individual samples.
+    a. use burst window - a boolean to consider the window over burst numbers or over individual samples.
     b. half window width - an integer defining the one-side window length (bursts or samples).
-    c. mad factor - a scale for the mean absolute deviation which values above will be marked as spike.
+    c. mad factor - a scale for the mean absolute deviation which values above will be marked as a spike.
     d. lower mad limit - a lower hard limit on the computed mad. MAD values below this are ignored.
     e. repeated only - a boolean to consider spikes only the repeated entries detected.
 
 The implementation here allows three major operations over burst data - 1. individual burst handling, 2. consideration of ensemble of bursts, and 3. ignoring the burst spacing.
 
-For individual burst handling, ```use_burst_window``` needs to be equals to 1 and ```half_window_width``` equals to 0. This way, the hampel method will be applied to every individual burst (sandboxed). This is useful to granularly mark spikes within bursts.
+For individual burst handling, ```use_burst_window``` needs to be equals to 1 and ```half_window_width``` equals to 0. This way, the Hampel method will be applied to every individual burst (sandboxed). This is useful to granularly mark spikes within bursts.
 
-An ensemble of bursts is used if the same configuration above is changed to any positive interger over the ```half_window_width``` parameter,  which will apply the window at burst level (e.g. ```half_window_width==1``` will use all samples within the t-1,t,t+1 bursts). This is useful for example if an entire burst is a spike, or if one seeks to include more bursts on a window (all the samples in the bursts are considered). The last parameter ```repeated_only``` is useful here, and ignored otherwise, since when marshalling the window, one may seek to only include spikes which are found more than one time. This allows the filter to perform slightly better if sharp gradients in MAD are present.
+An ensemble of bursts is used if the same configuration above is changed to any positive integer over the ```half_window_width``` parameter,  which will apply the window at burst level (e.g. ```half_window_width==1``` will use all samples within the t-1,t,t+1 bursts). This is useful for example if an entire burst is a spike, or if one seeks to include more bursts on a window (all the samples in the bursts are considered). The last parameter ```repeated_only``` is useful here, and ignored otherwise, since when marshalling the window, one may seek to only include spikes which are found more than one time. This allows the filter to perform slightly better if sharp gradients in MAD are present.
 
 Finally, to ignore the burst spacing, ```use_burst_window``` needs to be equal to 0. The ```half_window_width``` parameter is then considered to be the window in terms of samples (as in the Hampel method for non-burst data). This is useful if the number of burst samplings is high and burst sampling interval is small (or could be ignored). The mad factor needs to be tuned to account for the burst-to-burst variability, however.
 
-The method works faster if burst spacing is ignored since there is considerable overhead of applying the same function sandboxed to a number of individual bursts. Unless one needs to be very granular and mark samples within a burst as spikes, tunning the scale parameter to account for the burst-to-burst variability and avoid using burst windows is very practical.
+The method works faster if burst spacing is ignored since there is a considerable overhead of applying the same function sandboxed to a number of individual bursts. Unless one needs to be very granular and mark samples within a burst as spikes, tunning the scale parameter to account for the burst-to-burst variability and avoid using burst windows is very practical.
 
-The figures below shows the BurstHampel method detecting a singleton spike within a burst and an "entire burst as spike" case.
+The figures below show the BurstHampel method detecting a singleton spike within a burst and an "entire burst as a spike" case.
 
 ![bursthampel_individual_spike](https://user-images.githubusercontent.com/1202691/87527083-f5f10f00-c6ce-11ea-961e-0ec5e4173c4c.png)
 ![bursthampel_entire_burst_as_spike](https://user-images.githubusercontent.com/1202691/87527359-5bdd9680-c6cf-11ea-9b68-d09e29262724.png)
