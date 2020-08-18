@@ -57,7 +57,7 @@ In order to have consistency over processed data files and to make results easie
 </li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#adcp-error-velocity-test---imoserrorvelocitysetqc---optional'>imosErrorVelocitySetQC</a> (optional)<br>
 </li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#adcp-tier-2-profile-test---imostier2profilevelocitysetqc---optional'>imosTier2ProfileVelocitySetQC</a> (optional)<br>
 </li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#historical-manual-qc-test---imoshistoricalmanualsetqc---compulsory'>*imosHistoricalManualSetQC*</a> (compulsory)</li>
-</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#spike-detection-qc-test---imostimeseriesspikeqc---optional'>imosTimeSeriesSpikeQC</a> (optional)</li></ol>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#timeseries-spike-quality-control-test---imostimeseriesspikeqc---optional'>imosTimeSeriesSpikeQC</a> (optional)</li></ol>
 
 <h3>Profiles</h3>
 
