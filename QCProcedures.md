@@ -637,7 +637,7 @@ ea_thresh = 30<br>
 
 This test raises a warning if applied without CMAGn and ABSIn being vertically bin-mapped.
 
-<h3>TimeSeries Spike QUality Control test - <a href='https://github.com/aodn/imos-toolbox/blob/2.6/AutomaticQC/imosTimeSeriesSpikeQC.m'>imosTimeSeriesSpikeQC</a> - Optional</h3>
+<h3>TimeSeries Spike Quality Control test - <a href='https://github.com/aodn/imos-toolbox/blob/2.6/AutomaticQC/imosTimeSeriesSpikeQC.m'>imosTimeSeriesSpikeQC</a> - Optional</h3>
 
 The IMOS TimeSeries Spike Quality Control Test provides both an automatic and interactive way to detect spikes in Time series.
 
