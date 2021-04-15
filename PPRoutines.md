@@ -4,7 +4,7 @@
 
 All pre-processing routines are applied to the FV01 product only, except [[timeOffsetPP|PPRoutines#data-time-offset---timeoffsetpp]] and [[timeMetaOffsetPP|PPRoutines#metadata-time-offset---timemetaoffsetpp]] which are applied to both FV00 and FV01 products (see [[IMOS data process level definitions|ProcessLevelsAndQC#imos-data-process-level-definitions]]). The FV00 product doesn't include any modification from the original dataset except the conversion of time information from local to UTC. 
 
-The following routines are available in the Toolbox version 2.5:
+The following routines are available in the Toolbox version 2.6:
 
 <ol><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#data-time-start-redefinition---timestartpp'>timeStartPP</a> (optional)<br>
 </li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#data-time-offset---timeoffsetpp'>timeOffsetPP</a> (optional)<br>
@@ -25,6 +25,7 @@ The following routines are available in the Toolbox version 2.5:
 </li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#coordinate-transformation-from-enu-to-beam-of-nortek-adcp-velocity-data---adcpnortekvelocityenu2beampp'>*adcpNortekVelocityEnu2BeamPP*</a> (compulsory)<br>
 </li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#vertical-bin-mapping-tilt-correction-of-adcp-data-in-beam-coordinates---adcpbinmappingpp'>*adcpBinMappingPP*</a> (compulsory)<br>
 </li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#coordinate-transformation-from-beam-to-enu-of-nortek-adcp-velocity-data---adcpnortekvelocitybeam2enupp'>*adcpNortekVelocityBeam2EnuPP*</a> (compulsory)</li></ol>
+</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#coordinate-transformation-from-beam-to-enu-of-teledyne-adcp-velocity-data---adcpworkhorsevelocitybeam2enupp'>*adcpWorkhorseVelocityBeam2EnuPP*</a> (compulsory)</li></ol>
 
 ## Data time start redefinition - timeStartPP ##
 
@@ -356,3 +357,5 @@ This routine transforms Nortek velocity data (except for Signature ADCPs) expres
 ## Coordinate transformation from Beam to ENU of Nortek ADCP velocity data - adcpNortekVelocityBeam2EnuPP ##
 
 This routine transforms Nortek velocity data (except for Signature ADCPs) expressed in Beam coordinates to Easting Northing Up (ENU) coordinates. Parameters UCUR, VCUR and WCUR are updated in the FV01 dataset. Following [Nortek's documentation on coordinate transforms](http://www.nortek-as.com/lib/forum-attachments/coordinate-transformation/view), we apply the provided Beam to XYZ matrix transformation to which we add the ADCP attitude information (upward/downward looking, heading, pitch and roll).
+
+## Coordinate transformation from Beam to ENU of Teledyne ADCP velocity data - adcpWorkhorseVelocityBeam2EnuPP ##
