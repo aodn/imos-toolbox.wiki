@@ -13,7 +13,7 @@ At the moment, the flag management policy is as follow :
 -For each procedure, all flags are first initialised to "Raw". Then, usually when the test starts they are all initialised to the relevant "fail" flag and only the "pass" test is then performed so that "pass" flags are finally provided to the successfull samples. When relevant the "fail" test is performed instead of intialising everything with "fail" flag first, so that samples which neither fail or pass the test are provided with the "Raw" flag.<br>
 -If a procedure testing a data sample uses a formula involving neighbours then the considered neighbours are the nearest ones which don't already have a flag "Bad".<br>
 <br>
--QC procedures, parameters used and results are detailed in the global attribute history. They can also be displayed in a table via the 'QC stats' button on the main panel. QC procedure details can be queried when clicking on any cell from the table. 
+-QC procedures, parameters used and results are detailed in the global attribute history. They can also be displayed in a table via the 'QC stats' button on the main panel. QC procedure details can be queried when clicking any cell from the table. 
 <br>
 -QC parameters used are stored in a .pqc file created/updated at the same location as the input file and has the same radical name. This is so that batch re-processing can be performed with dataset specific QC parameters for each QC procedure when necessary. When a QC procedure is ran, it will try to read any existing .pqc dataset QC parameter file before the .txt generic QC parameter file. In addition, before re-running any QC set of tests, the user is asked whether to reset the different .pqc files before running the tests.<br>
 <br>
@@ -38,26 +38,52 @@ In order to have consistency over processed data files and to make results easie
 <br>
 <h3>Moored time series</h3>
 
-<ol><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#impossible-date-test---imosimpossibledateqc---compulsory'>*imosImpossibleDateQC*</a> (compulsory)<br>
-</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#impossible-location-test---imosimpossiblelocationsetqc---compulsory'>*imosImpossibleLocationSetQC)</a> (compulsory)<br>
-</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#inout-water-test---imosinoutwaterqc---compulsory'>*imosInOutWaterQC*</a> (compulsory)<br>
-</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#global-range-test---imosglobalrangeqc---compulsory'>*imosGlobalRangeQC*</a> (compulsory)<br>
-</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#regional-range-test---imosregionalrangeqc---optional'>imosRegionalRangeQC</a> (optional)<br>
-</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#impossible-depth-test---imosimpossibledepthqc---compulsory'>*imosImpossibleDepthQC*</a> (compulsory)<br>
-</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#rate-of-change-test---imosrateofchangeqc---optional'>imosRateOfChangeQC</a> (optional)<br>
-</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#stationarity-test---imosstationarityqc---optional'>imosStationarityQC</a> (optional)<br>
-</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#flag-inheritance-test-on-salinity---imossalinityfromptqc---compulsory'>*imosSalinityFromPTQC*</a> (compulsory)<br>
-</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#adcp-side-lobe-contamination-test---imossidelobevelocitysetqc---compulsory'>*imosSideLobeVelocitySetQC*</a> (compulsory)<br>
-</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#adcp-tilt-test---imostiltvelocitysetqc---compulsory'>*imosTiltVelocitySetQC*</a> (compulsory)<br>
-</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#horizontal-velocity-test---imoshorizontalvelocitysetqc---compulsory'>*imosHorizontalVelocitySetQC*</a> (compulsory)<br>
-</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#vertical-velocity-test---imosverticalvelocityqc---compulsory'>*imosVerticalVelocityQC*</a> (compulsory)<br>
-</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#adcp-echo-intensity-test---imosechointensityvelocitysetqc---optional'>imosEchoIntensityVelocitySetQC</a> (optional)<br>
-</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#adcp-correlation-magnitude-test---imoscorrmagvelocitysetqc---compulsory'>*imosCorrMagVelocitySetQC*</a> (compulsory)<br>
-</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#adcp-percent-good-test---imospercentgoodvelocitysetqc---optional'>imosPercentGoodVelocitySetQC</a> (optional)<br>
-</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#adcp-error-velocity-test---imoserrorvelocitysetqc---optional'>imosErrorVelocitySetQC</a> (optional)<br>
-</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#adcp-tier-2-profile-test---imostier2profilevelocitysetqc---optional'>imosTier2ProfileVelocitySetQC</a> (optional)<br>
-</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#historical-manual-qc-test---imoshistoricalmanualsetqc---compulsory'>*imosHistoricalManualSetQC*</a> (compulsory)</li>
-</li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#timeseries-spike-quality-control-test---imostimeseriesspikeqc---optional'>imosTimeSeriesSpikeQC</a> (optional)</li></ol>
+<ol>
+<li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#impossible-date-test---imosimpossibledateqc---compulsory'>*imosImpossibleDateQC*</a> (compulsory)<br></li>
+
+<li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#impossible-location-test---imosimpossiblelocationsetqc---compulsory'>*imosImpossibleLocationSetQC)</a> (compulsory)<br></li>
+
+<li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#inout-water-test---imosinoutwaterqc---compulsory'>*imosInOutWaterQC*</a> (compulsory)<br></li>
+
+<li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#global-range-test---imosglobalrangeqc---compulsory'>*imosGlobalRangeQC*</a> (compulsory)<br></li>
+
+<li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#regional-range-test---imosregionalrangeqc---optional'>imosRegionalRangeQC</a> (optional)<br></li>
+
+<li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#impossible-depth-test---imosimpossibledepthqc---compulsory'>*imosImpossibleDepthQC*</a> (compulsory)<br></li>
+
+<li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#rate-of-change-test---imosrateofchangeqc---optional'>imosRateOfChangeQC</a> (optional)<br></li>
+
+<li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#stationarity-test---imosstationarityqc---optional'>imosStationarityQC</a> (optional)<br></li>
+
+<li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#flag-inheritance-test-on-salinity---imossalinityfromptqc---compulsory'>*imosSalinityFromPTQC*</a> (compulsory)<br></li>
+
+<li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#adcp-side-lobe-contamination-test---imossidelobevelocitysetqc---compulsory'>*imosSideLobeVelocitySetQC*</a> (compulsory)<br></li>
+
+<li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#adcp-tilt-test---imostiltvelocitysetqc---compulsory'>*imosTiltVelocitySetQC*</a> (compulsory)<br></li>
+
+<li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#horizontal-velocity-test---imoshorizontalvelocitysetqc---compulsory'>*imosHorizontalVelocitySetQC*</a> (compulsory)<br></li>
+
+<li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#vertical-velocity-test---imosverticalvelocityqc---compulsory'>*imosVerticalVelocityQC*</a> (compulsory)<be></li>
+
+<li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#adcp-surface-detection-by-depth-test---imossurfacedetectionbydepthsetqc---optional'>imosSurfaceDetectionByDepthSetQC</a> (optional)<br></li>
+
+<li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#adcp-echo-intensity-test---imosechointensitysetqc---optional'>imosEchoIntensitySetQC</a> (optional)<br></li>
+
+<li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#adcp-echo-intensity-velocity-test---imosechointensityvelocitysetqc---optional'>imosEchoIntensityVelocitySetQC</a> (optional)<br></li>
+
+<li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#adcp-correlation-magnitude-test---imoscorrmagvelocitysetqc---compulsory'>*imosCorrMagVelocitySetQC*</a> (compulsory)<br></li>
+
+<li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#adcp-percent-good-test---imospercentgoodvelocitysetqc---optional'>imosPercentGoodVelocitySetQC</a> (optional)<br></li>
+
+<li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#adcp-error-velocity-test---imoserrorvelocitysetqc---optional'>imosErrorVelocitySetQC</a> (optional)<br></li>
+
+<li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#adcp-tier-2-profile-test---imostier2profilevelocitysetqc---optional'>imosTier2ProfileVelocitySetQC</a> (optional)<br></li>
+
+<li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#historical-manual-qc-test---imoshistoricalmanualsetqc---compulsory'>*imosHistoricalManualSetQC*</a> (compulsory)<br></li>
+
+<li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#timeseries-spike-quality-control-test---imostimeseriesspikeqc---optional'>imosTimeSeriesSpikeQC</a> (optional)<br></li>
+
+</ol>
 
 <h3>Profiles</h3>
 
@@ -658,25 +684,25 @@ For Non-burst data, the following methods are available for spike classification
 
 - Despiking1 - OTSU Thresholding with a Savitzky-Golay Filter.
 
-This method works by applying the OTSU threshold method on the high-frequency portion of a signal. The high-frequency samples are computed by filtering out the low-frequency response with a Savitzky-Golay filter. Hence, the global OTSU threshold is computed only over a certain noise level, defined by the filter options. The Savitzky-Golay filter is a smoothing filter that uses a local least-squares polynomial approximation. It can be compared to a moving average, but with convolution weights defined by a polynomial. This dual-step method is used in the same aspects of the simpler method below, OTSU threshold, although allowing more parameter freedom.
+This method works by applying the OTSU threshold method on the high-frequency portion of a signal. The high-frequency samples are computed by filtering out the low-frequency response with a Savitzky-Golay filter. Hence, the global OTSU threshold is computed only over a certain noise level, defined by the filter options. The Savitzky-Golay filter is a smoothing filter that uses a local least-squares polynomial approximation. It can be compared to a moving average, but with convolution weights defined by a polynomial. This dual-step method is used in the same way as the OTSU threshold.
 
-The method implemented here requires four parameters:
+The function requires four parameters:
 
     a. An odd window - an odd integer to define the weight/coefficient distribution of the convolution. If even windows are provided, the nearest lower odd number is used.
     b. Polynomial order - an integer to define the polynomial fit within the window (2-quadratic, 3-cubic, etc.)
     c. Number of Histogram bins - an integer number of histogram bins for the OTSU threshold.
     d. scale factor - a float to scale the OTSU threshold.
 
-The naming convention was also kept. This method assumes that 1. the spike is contained within a (high) frequency band, 2. its amplitude is high and significant at the noise level, and 3. the spike is within the window. The method is useful to detect singleton spikes with high amplitude. However, the method may fail to detect small-amplitude spikes (given a global threshold), and is prone to false-positives, particularly if the signal is not smooth (sharp gradients relative to the window). The method is also not well-defined for non-equally spaced data. Bigger windows may also lead to no detections in the start/beginning of the time series.
+The naming convention was also kept. This method assumes that 1. the spike is contained within a (high) frequency band, 2. its amplitude is high and significant at the noise level, and 3. the spike is within the window. The method is useful to detect singleton spikes with high amplitude. However, the method may fail to detect small-amplitude spikes (given a global threshold), and is prone to false-positives, particularly if the signal is not smooth (sharp gradients relative to the window). The method is also not well-defined for non-equally spaced data. Bigger windows may also lead to no detections at the start/beginning of the time series.
 
-The implementation of the filter was kept as originally provided, but with slight modifications and refactoring. These modifications are mostly to allow 1. dynamical values for histogram bins and scale parameters (c,d).  Original code was provided by Ken Ridgway. The figure below exemplifies the case where this classifier creates false-positives in the presence of noise. Some of the false-positives can still be removed by using a large window, but at the expense of a lower number of detections in other places.
+The implementation of the filter was kept as originally provided, but with slight modifications and refactoring. These modifications are mostly to allow dynamical values for histogram bins and scale parameters (c,d).  Original code was provided by Ken Ridgway. The figure below exemplifies the case where this classifier creates false-positives in the presence of noise. Some of the false-positives can still be removed by using a large window, but at the expense of a lower number of detections in other places.
 
 ![otsu_savgol](https://user-images.githubusercontent.com/1202691/87519746-6135e380-c6c5-11ea-9730-456b9fdb7e24.png)
 
 
 - Despiking2 - OTSU Threshold method.
 
-The method works by computing a threshold based on the inter variance of histogram bins. The threshold is global and based on the maximum inter-bin variance. The method is useful to split bi-modal data, and in its original form depends only on the number of histogram bins. The typical usage here is to binary split a population based on the threshold. Here, we mark all values above the computed threshold as a spike. The canonical reference for the method is **Otsu1979**, and usage is extensively reported in the analytical chemistry and image processing.
+The method works by computing a threshold based on the inter variance of histogram bins. The threshold is global and based on the maximum inter-bin variance. The method is useful to split bi-modal data, and in its original form depends only on the number of histogram bins. The typical usage here is to binary split a population based on the threshold. Here, we mark all values above the computed threshold as a spike. The canonical reference for the method is **Otsu1979**, and usage is extensively reported in analytical chemistry and image processing literature.
 
 The implementation here depends on three parameters:
 
@@ -684,7 +710,7 @@ The implementation here depends on three parameters:
 	b. Scale factor - a float weighting factor for the threshold.
 	c. Centralisation - a boolean switch to centralize/average consecutive values above the threshold
 
-The naming convention (despiking2) was kept, with the addition of the algorithm name. The code was refactored from its original version and a the centralisation was shifted from leftmost index to rightmost index, since the signal is differentiated (```ceiling```). The original code was provided by Ken Ridgway.
+The naming convention (despiking2) was kept, with the addition of the algorithm name. The code was refactored from its original version and the centralisation was shifted from leftmost index to rightmost index, since the signal is differentiated (```ceiling```). The original code was provided by Ken Ridgway.
 
 The method is useful for few and large amplitude spikes. In the presence of realistic signals, with trend and noise, the method usually fails for visible and limited amplitude spikes. The figure below shows how a simple global threshold, apart from detecting most spikes, still miss some relatively small amplitude ones.
 
@@ -702,7 +728,7 @@ The implementation here is just a wrapper from the Matlab signal toolbox functio
     c. lower mad limit - a lower hard limit on the computed mad. MAD values below this are ignored.
 
 
-The full window in the hampel method is ```fullwindow = 1+2*half_window_width```. The lower mad limit parameter may be useful to ignore very small deviations of the signal, such as when the signal variability is very low or close to the instrument precision range. However, the lower mad limit is an aposteriori limit and may cause some positive detections to be disregard. One may need to tune the lower mad limit to very low values together with the mad factor parameter.
+The full window in the Hampel method is ```fullwindow = 1+2*half_window_width```. The lower mad limit parameter may be useful to ignore very small deviations of the signal, such as when the signal variability is very low or close to the instrument precision range. However, the lower mad limit is an aposteriori limit and may cause some positive detections to be disregard. One may need to tune the lower mad limit to very low values together with the mad factor parameter.
 
 
 The method is very useful to detect spikes with different amplitudes, even within the same window. Hence, it's widely used for outlier removal, given that it could easily substitute the offending outlier by a median of the respective window. Another advantage over the other methods is the wide range (sensitivity) of its parameters and their representativeness (clear intent). The method can also lead to false positives, particular if spikes are very close together in the window or if the mad factor is too low. 
@@ -729,11 +755,11 @@ Parameters:
 
 The implementation here allows three major operations over burst data - 1. individual burst handling, 2. consideration of ensemble of bursts, and 3. ignoring the burst spacing.
 
-For individual burst handling, ```use_burst_window``` needs to be equals to 1 and ```half_window_width``` equals to 0. This way, the Hampel method will be applied to every individual burst (sandboxed). This is useful to granularly mark spikes within bursts.
+For individual burst handling, ```use_burst_window``` needs to be equals to 1 and ```half_window_width``` equals 0. This way, the Hampel method will be applied to every individual burst (sandboxed). This is useful to granularly mark spikes within bursts.
 
-An ensemble of bursts is used if the same configuration above is changed to any positive integer over the ```half_window_width``` parameter,  which will apply the window at burst level (e.g. ```half_window_width==1``` will use all samples within the t-1,t,t+1 bursts). This is useful for example if an entire burst is a spike, or if one seeks to include more bursts on a window (all the samples in the bursts are considered). The last parameter ```repeated_only``` is useful here, and ignored otherwise, since when marshalling the window, one may seek to only include spikes which are found more than one time. This allows the filter to perform slightly better if sharp gradients in MAD are present.
+An ensemble of bursts is used if the same configuration above is changed to any positive integer over the ```half_window_width``` parameter,  which will apply the window at burst level (e.g. ```half_window_width==1``` will use all samples within the t-1,t,t+1 bursts). This is useful for example if an entire burst is a spike, or if one seeks to include more bursts on a window (all the samples in the bursts are considered). The last parameter ```repeated_only``` is useful here, and ignored otherwise, since when marshalling the window, one may seek to only include spikes that are found more than one time. This allows the filter to perform slightly better if sharp gradients in MAD are present.
 
-Finally, to ignore the burst spacing, ```use_burst_window``` needs to be equal to 0. The ```half_window_width``` parameter is then considered to be the window in terms of samples (as in the Hampel method for non-burst data). This is useful if the number of burst samplings is high and burst sampling interval is small (or could be ignored). The mad factor needs to be tuned to account for the burst-to-burst variability, however.
+Finally, to ignore the burst spacing, ```use_burst_window``` needs to be equal to 0. The ```half_window_width``` parameter is then considered to be the window in terms of samples (as in the Hampel method for non-burst data). This is useful if the number of burst samplings is high and the burst sampling interval is small (or could be ignored). The mad factor needs to be tuned to account for the burst-to-burst variability, however.
 
 The method works faster if burst spacing is ignored since there is a considerable overhead of applying the same function sandboxed to a number of individual bursts. Unless one needs to be very granular and mark samples within a burst as spikes, tunning the scale parameter to account for the burst-to-burst variability and avoid using burst windows is very practical.
 
@@ -746,7 +772,7 @@ The figures below show the BurstHampel method detecting a singleton spike within
 
 - RunningStats method.
 
-This method is a generalisation of the Running Statistical method implemented in the BurstQCStats branch. It's a simple function that marshals over every individual burst and computes a threshold with a scale (e.g. mean) and dispersion (e.g. standard_deviation) functions, marking everything above/below as a spike. The method differs slightly from the one in the alternative branch, however, since the burst detection is more robust and handle bursts with different lengths (if any). Hence, the implementation here permits future development of further statistical operations at a granular/burst level, although available functions are limited (see below).
+This method is a generalisation of the Running Statistical method implemented in the BurstQCStats branch. It's a simple function that marshals over every individual burst and computes a threshold with a scale (e.g. mean) and dispersion (e.g. standard_deviation) functions, marking everything above/below as a spike. The method differs slightly from the one in the BurstQCStats branch, however, since the burst detection here is more robust and this method can handle bursts with different lengths (if any). Finally, the implementation here permits the future development of further statistical operations at a granular/burst level, although currently available functions are limited (see below).
 
 The overall parametrisation is:
 
@@ -760,7 +786,7 @@ The free parameters are:
 
 The supported functions for scale are ```nanmean,nanmedian```. Dispersion functions available are ```nanstd,mad_median,mad_mean```. The naming ```mad_median/mad_mean``` is explicit to differentiate the **median absolute deviation** from the *mean absolute deviation* computations.
 
-For compatibility with the BurstStatsQC branch, the operator needs to configure the scale function to be ```nanmean``` and the dispersion function to be ```nanstd```, plus dispersion factor equals to 2. This was the typical filter applied to TEMP and PSAL. Note that a more robust behaviour can be reached by using the median/mad_median pair.
+For compatibility with the BurstStatsQC branch, the operator needs to configure the scale function to be ```nanmean```, the dispersion function to be ```nanstd```, and the dispersion factor to be equal to ```2```. This was the typical filter applied to TEMP and PSAL. Note that a more robust behaviour can be reached by using the median/mad_median pair.
 
 The figure below shows the same result as the BurstHampel method for an individual spike within a burst.
 
