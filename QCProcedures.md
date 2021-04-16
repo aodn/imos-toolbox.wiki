@@ -483,11 +483,9 @@ This test is part of a procedure implemented by the U.S. National Data Buoy Cent
 <br>
 This same methodology has been applied for the Quality Control of the mooring data collected during the INSTANT (International Nusantara STratification ANd Transport program) deployments in the outflow straits - Lombok Strait and Timor Passage. In addition, the determination of the parameters used in this methodology has been described by Janet Sprintal (2007) in this <a href='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/ADCP/INSTANTdataQC_v5.pdf'>document</a> (see Appendix 2). Its result specified the default parameters values used in the QC procedure.<br>
 
-<br><h3>Vertical velocity test - <a href='https://github.com/aodn/imos-toolbox/blob/2.6/AutomaticQC/imosSurfaceDetectionByDepthSetQC.m'>imosSurfaceDetectionByDepthSetQC</a> - Optional</h3></br>
+<h3>Surface Detection By Depth Test - <a href='https://github.com/aodn/imos-toolbox/blob/2.6/AutomaticQC/imosSurfaceDetectionByDepthSetQC.m'>imosSurfaceDetectionByDepthSetQC</a> - Optional</h3>
 
-ABC=```#adcp-surface-detection-by-depth-test---imossurfacedetectionbydepthsetqc---
-imosSurfaceDetectionByDepthSetQC (optional)```
-
+This test detects the bottom or sea surface based on the deployment metadata and the beam length.
 
 <br><h3>Vertical velocity test - <a href='https://github.com/aodn/imos-toolbox/blob/2.5/AutomaticQC/imosVerticalVelocityQC.m'>imosVerticalVelocityQC</a> - Compulsory</h3></br>
 
