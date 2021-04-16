@@ -363,11 +363,35 @@ This routine transforms Nortek velocity data (except for Signature ADCPs) expres
 
 This routine transforms Teledyne velocity data (workhorse ADCPs) expressed in Beam coordinates to Easting Northing Up (ENU) coordinates. The parameters VEL1, VEL2, VEL3, VEL4 are transformed to UCUR, VCUR, WCUR and ECUR using the ADCP attitude information (upward/downward looking, heading, pitch and roll) and the respective rotation matrices. The transformed parameters are only available in the FV01 dataset (i.e., after executing/triggering the Quality Control button in the main window).
 
-For Workhorses (and Norteks) in beam coordinates, the recommended order of PP routines to a meaningful conversion is the following:
+The transformation follows standard procedures from the [[teledyne coordinate manual]](#rdi_coordinate_manual) document. In short,
+the instrument beam coordinates are rotated to Earth coordinates with the following fields:
 
-? → binMappingPP → adcpWorkhorseVelocityBeam2EnuPP (or adcpNortekVelocityBeam2EnuPP) → magneticDeclinationPP → ?
+```
+VEL_ENU(T,N) = H(T) * GP(T) * AR(T) * I * BEAM_VEL(T), ∀ T.
+```
+
+Where `H` is the heading matrix, `GP` is the Gimbal Pitch matrix, and `AR` the Adjusted Roll matrix. These matrices are all bin-invariant, whereas `I` is a constant Beam to Instrument Matrix associated with the respective ADCP model (beam angle, physical beam layout). The `BEAM_VEL` is the velocity beam matrix (time/bin dependent) and is composed of the four beam components dimensions as columns, while individual values at each bin along the rows. The computation is done via iteration along time (`T`):
+
+```
+for t in each T:
+VEL_ENU[4,N] = ( H[4x4] x GP[4x4] x AR[4x4] x I[4,4] ) x BEAM_VEL[4,N].
+end
+```
+
+Where `x` denotes matrix multiplication and the final matrix is in the East, North, Up, and Neutral/Error velocity components.
+
+For meaningful conversions from beam to ENU (both Workhorses and Norteks), the recommended order of PP routines is:
+
+... → binMappingPP → adcpWorkhorseVelocityBeam2EnuPP/adcpNortekVelocityBeam2EnuPP → magneticDeclinationPP → ...
 
 ## Create polar velocity variables - velocityMagDirPP ##
 
 This routine generates polar velocity variables (CSPD, CDIR) from cartesian components corrected for magnetic declination (UCUR, VCUR).
 It is recommended that this routine is called at the bottom of the PP execution list. If the dataset is not corrected for magnetic declination - UCUR_MAG & VCUR_MAG are the only available variables -  no polar components are created.
+
+
+## References
+
+<a id="rdi_coordinate_manual">[teledyne coordinate manual]</a> 
+Teledyne RD Instruments (2008).
+ADCP Coordinate Transformation, Formulas and Calculations, Teledyne RD Instruments.  P/N 951-6079-00 (January 2008).
