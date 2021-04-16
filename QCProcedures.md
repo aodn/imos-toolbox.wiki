@@ -482,8 +482,14 @@ With <b><code>hvel</code> default value of 2.0m.s-1</b> stored in imosHorizontal
 This test is part of a procedure implemented by the U.S. National Data Buoy Center, MI, and detailed in <a href='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/ADCP/adcp_qc.pdf'>Crout et al. (2005)</a>.<br>
 <br>
 This same methodology has been applied for the Quality Control of the mooring data collected during the INSTANT (International Nusantara STratification ANd Transport program) deployments in the outflow straits - Lombok Strait and Timor Passage. In addition, the determination of the parameters used in this methodology has been described by Janet Sprintal (2007) in this <a href='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/ADCP/INSTANTdataQC_v5.pdf'>document</a> (see Appendix 2). Its result specified the default parameters values used in the QC procedure.<br>
-<br>
-<h3>Vertical velocity test - <a href='https://github.com/aodn/imos-toolbox/blob/2.5/AutomaticQC/imosVerticalVelocityQC.m'>imosVerticalVelocityQC</a> - Compulsory</h3>
+
+<br><h3>Vertical velocity test - <a href='https://github.com/aodn/imos-toolbox/blob/2.6/AutomaticQC/imosSurfaceDetectionByDepthSetQC.m'>imosSurfaceDetectionByDepthSetQC</a> - Optional</h3></br>
+
+ABC=```#adcp-surface-detection-by-depth-test---imossurfacedetectionbydepthsetqc---
+imosSurfaceDetectionByDepthSetQC (optional)```
+
+
+<br><h3>Vertical velocity test - <a href='https://github.com/aodn/imos-toolbox/blob/2.5/AutomaticQC/imosVerticalVelocityQC.m'>imosVerticalVelocityQC</a> - Compulsory</h3></br>
 
 imosVerticalVelocityQC checks vertical velocity values against a maximum threshold.<br>
 <br>
@@ -498,6 +504,11 @@ This test is part of a procedure implemented by the U.S. National Data Buoy Cent
 <br>
 This same methodology has been applied for the Quality Control of the mooring data collected during the INSTANT (International Nusantara STratification ANd Transport program) deployments in the outflow straits - Lombok Strait and Timor Passage. In addition, the determination of the parameters used in this methodology has been described by Janet Sprintal (2007) in this <a href='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/ADCP/INSTANTdataQC_v5.pdf'>document</a> (see Appendix 2). Its result specified the default parameters values used in the QC procedure.<br>
 <br>
+
+
+
+
+
 <h3>ADCP echo intensity test - <a href='https://github.com/aodn/imos-toolbox/blob/2.5/AutomaticQC/imosEchoIntensityVelocitySetQC.m'>imosEchoIntensityVelocitySetQC</a> - Optional</h3>
 
 imosEchoIntensityVelocitySetQC looks at the difference in echo intensity between adjacent vertical bins. When this difference is greater than a certain threshold for at least 3 beams, this means an obstacle (surface or bottom) is detected and from there, any further bin is flagged bad. This test is available at ones discretion who is fully aware of the algorithm and <b>demands expertise to set relevant thresholds for each dataset</b>.<br>
