@@ -8,7 +8,7 @@ This page lists the Teledyne RDI instrument Models which are supported by the to
 
 The toolbox is able to parse current and wave data files retrieved from a Teledyne RDI Workhorse ADCP instrument using the **workhorse** parser.
 
-**NEW:** The toolbox version v2.6.11 now allows operators to load Teledyne RDI ADCPs collected in Beam coordinates and convert them to Earth, Northing and Up (ENU) coordinate with the [adcpWorkhorseVelocityBeam2EnuPP](https://github.com/aodn/imos-toolbox/wiki/PPRoutines#coordinate-transformation-from-beam-to-enu-of-teledyne-adcp-velocity-data---adcpworkhorsevelocitybeam2enupp) pre-processing function.
+**NEW:** The toolbox version v2.6.11 now allows loading Teledyne RDI ADCPs collected in Beam coordinates and convert them to Earth, Northing and Up (ENU) coordinate with the [adcpWorkhorseVelocityBeam2EnuPP](https://github.com/aodn/imos-toolbox/wiki/PPRoutines#coordinate-transformation-from-beam-to-enu-of-teledyne-adcp-velocity-data---adcpworkhorsevelocitybeam2enupp) pre-processing function.
 
 
 **IMPORTANT:** The heading bias information accounting for electrical/magnetic bias (usually magnetic declination) found in the PD0 file Fixed Leader Data (see Current data below) and set up by a technician prior to the deployment or during post-processing with RDI's software is taken into account to decide whether the current and wave data is referring to magnetic North (heading bias is found to be 0) or true North (heading bias is found to be different from 0).
