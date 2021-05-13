@@ -4,9 +4,9 @@
 
 ## Overview ##
 
-The original Deployment Database (DDB) is an MS-Access database which contains information about all deployments, instruments, personnel and sites for a specific location. Other specific-user database can be used if a [[minimum interface requirements|DeploymentDatabase#interface-requirements]] are met.
+The original Deployment Database (DDB) is an MS-Access database that contains information about all deployments, instruments, personnel and sites for a specific location. Other specific-user databases can be used if a [[minimum interface requirements|DeploymentDatabase#interface-requirements]] are met.
 
-In the toolbox, the `DDB/executeDDBQuery` function acts as a wrapper around the DDB, and returns query results as vectors of matlab structs. This means that no conversion between Java-Matlab types is necessary.
+In the toolbox, the `DDB/executeDDBQuery` function acts as a wrapper around the DDB and returns query results as vectors of Matlab structs. This means that no conversion between Java-Matlab types is necessary.
 
 ## MS-Access Schema ##
 
@@ -16,7 +16,7 @@ The complete MS-Access DDB schema is shown below:
 
 ## Interface requirements ##
 
-If one is willing to build its own deployment database, there is a minimum list of requirements to respect in order to prevent the current version of imos-toolbox from crashing.
+If one is willing to build its own deployment database, there is a minimum list of requirements to respect to prevent the current version of the imos-toolbox from crashing. The table below provides a list of Fields with "Mandatory" status, i.e. they should always be present. 
 
 The following subsection details these requirements:
   * All of these tables and fields must be present
@@ -60,3 +60,8 @@ The following subsection details these requirements:
 |Sites           |Longitude       |Number         |Longitude in decimal degrees of Deployment|Optional if removed from template, otherwise <font color='#FF0000'>mandatory</font>|GA.geospatial\_lon\_min, GA.geospatial\_lon\_max|
 |Sites           |Latitude        |Number         |Latitude in decimal degrees of Deployment|Optional if removed from template, otherwise <font color='#FF0000'>mandatory</font>|GA.geospatial\_lat\_min, GA.geospatial\_lat\_max|
 |Sites           |Description     |Text           |Enter description of site: eg, Scott Reef Lagoon|<font color='#FF0000'>Mandatory</font>|GA.abstract                  |
+
+
+## Csv requirements ##
+
+To use CSV files instead of a Microsoft MDB database file, only the above fields are needed. `Table Names` are individual CSV filenames, `Field Name` is the headers/column names, and `Data type` is the expected type of each column. The CSV files need to be consistent among themselves since entries are related as in the image above.
