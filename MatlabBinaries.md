@@ -7,14 +7,15 @@ Compilation of the binaries requires the use of the Matlab Compiler.
 In Linux, the Java code is compiled with OpenJDK (11.0.3+)
 In Windows, the Java code is compiled with Java Development Kit, version 1.6.0\_45.
 
-The **stand-alone application** is compiled with the Matlab Compiler (R2018b) and the Matlab Runtime v96.
+The **stand-alone application** is currently compiled with the Matlab runtime v96, which is compatible with Matlab R2018b.
+
 
 ## Building script ##
 
 The script to build the binaries supports the following platforms:
 
-  * Windows 64bit with Matlab R2018b+ 64bit
-  * Linux 64bit with Matlab R2018b+ 64bit
+  * Windows 64bit 
+  * Linux 64bit 
 
 ### Creating your binary ###
 
