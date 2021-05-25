@@ -4,8 +4,9 @@ Binaries of the Toolbox codebase are available in the GitHub repo. They are crea
 
 Compilation of the binaries requires the use of the Matlab Compiler.
 
-In Linux, the Java code is compiled with OpenJDK (11.0.3+)
-In Windows, the Java code is compiled with Java Development Kit, version 1.6.0\_45.
+Historically, the compilation process also compiled some Java interfaces. This update is strictly not necessary, unless one has to do a major/breaking update.
+
+Nonetheless, the building process still recompiles the Java interfaces. In Linux, the Java code is compiled with OpenJDK (11.0.3+).In Windows, the Java code is compiled with Java Development Kit, version 1.6.0\_45.
 
 The **stand-alone application** is currently compiled with the Matlab runtime v96, which is compatible with Matlab R2018b.
 
