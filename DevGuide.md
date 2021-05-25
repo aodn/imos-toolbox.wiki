@@ -12,6 +12,28 @@ Currently, most of the tests are or within the `<imos_toolbox_root_folder>/test`
 
 Obviously, most of the GUI features cannot be tested automatically. Moreover, some interactions are hard to debug given the limited capability of some stateless closures. Hence, manual GUI testing is, most of the time, always required. In other terms, side effects in the GUI are quite common, so see below for more tips on GUI debugging and testing.
 
+### Coding rules and Suggested conventions
+
+* We assume newlines is `LF` terminated  (Linux) instead of `CRLF` (windows).
+* Indentation is by four spaces, no tabs, without extra leading or ending whitespaces.
+* A function file body doesn't need to indent itself below the function declaration.
+* A class file needs to indent itself for all functions and methods.
+* There is no need to include a license block in the source of every file.
+
+File name conventions:
+
+* We use camelCase with the first letter lowercase for Top-level functions. Examples are: `mainWindow,depthPP,workhorseParse`.
+* Toolboxes functions are named in snake_case style. Examples are: `IMOS.get_data,IMOS.resolve.imos_type,TeledyneADCP.find_teledyne_datasets`.
+* A function file doesn't need to indent itself below the function declaration.
+* A class file needs to indent itself below the function declaration.
+* A function/class doesn't need a license block.
+
+TODO: cleanup above.
+
+### Fixing stuff
+
+
+
 
 ### Recommendations, Tips and Tricks
 
@@ -24,8 +46,8 @@ Obviously, most of the GUI features cannot be tested automatically. Moreover, so
 * Try to use conventionalcommits. This will make the changelog a much easier task.
 * Try to use DRY and DOTW principles - Do not Repeat Yourself / Do One Thing Well.
 * Try to use small functions and wrappers to re-use long statements/blocks
-* Try to delegate long workflows to key functions.
-* Try to use semantic names, like actions (`compute_xyz`), verifications (`is_valid_field`), and scopes.
+* Try to delegate long workflows to smaller functions and avoid long scopes, nested and longer if/loops/while clauses.
+* Try to use semantic names, like actions (`compute_xyz`), verifications (`is_valid_field`), filtering (`variable_map`), etc. `Action/Characteristic_Name_type` naming rule is usually enough.
 * Be familiar with the Functions and Anonymous functions scope, Toolbox scopes and class initialisation.
 * Be familiar with several utility functions in the `Util` directory, particularly `Path,NetCDF,StructUtils,CellUtils,Schema` and the `+IMOS` toolbox.
 * Be aware that some functions are not available in Matlab runtime, so you may need to code them by hand for users without some matlab toolboxes.
