@@ -1,36 +1,212 @@
-This section provides information for toolbox developers in terms of the development process, how to test, and how to perform a toolbox release.
+This section provides information for toolbox developers in terms of how to set up a development environment, how the development process, how to test, and how to perform a toolbox release.
 
-## The development process
+* Check the [Development Environment](https://github.com/aodn/imos-toolbox/wiki/DevGuide/_edit#development-environment) section for setting up your dependencies and requirements.
 
-On a feature scale basis, the IMOS toolbox is not a *toolbox* per se, but a GUI application and some functionality cannot be easily decoupled with the GUI. Hence, development has to happen on several fronts, including functional scope testing, I/O between components, and GUI behaviour.
+* Check the [Development process](https://github.com/aodn/imos-toolbox/wiki/DevGuide/_edit#the-development-process) to understand the recommended way to perform code changes, conventions, tips and tricks.
 
-Apart from functional scope testing, most of the development debugging is focused on making sure the components are couple correctly - metadata and data are stored and available with the right names/locations - and the GUI can operate with hiccups.
+* Check the [release process](https://github.com/aodn/imos-toolbox/wiki/DevGuide/_edit#the-release-process) to learn how to perform a release.
 
-In terms of function testing, the toolbox is currently in a transitional state. The codebase had limited testing capabilities, but testing had increased and extra tools are now available to allow a test-driven development and to easily write tests. 
+-------
+# Development environment
 
-Currently, most of the tests are or within the `<imos_toolbox_root_folder>/test` or within the help of individual functions. It is highly recommended that you develop code writing tests, particularly writing the tests first. This way, the task at hand is just writing code that passes the test. This is not bullet-proof but ensures minimal testing is available and promote synchronized documentation, particularly if you are using `testDocstring` (see below).
+To start developing for the toolbox, the following is a recommended list of things to have at hand and that you need to configure/setup:
 
-Obviously, most of the GUI features cannot be tested automatically. Moreover, some interactions are hard to debug given the limited capability of some stateless closures. Hence, manual GUI testing is, most of the time, always required. In other terms, side effects in the GUI are quite common, so see below for more tips on GUI debugging and testing.
+1. git 
+2. Matlab R2018b
+3. [Matlab runtime v95](https://github.com/aodn/imos-toolbox/wiki/ToolboxInstallation#the-matlab-component-runtime)
+4. [Build Requirements](https://github.com/aodn/imos-toolbox/wiki/MatlabBinaries#build-script)
+5. [imos-toolbox bucket management](
+6. Write permissions for the imos-toolbox s3 bucket
 
-### Coding rules and Suggested conventions
+## 1. Git
 
-* We assume newlines is `LF` terminated  (Linux) instead of `CRLF` (windows).
-* Indentation is by four spaces, no tabs, without extra leading or ending whitespaces.
-* A function file body doesn't need to indent itself below the function declaration.
-* A class file needs to indent itself for all functions and methods.
-* There is no need to include a license block in the source of every file.
+For Linux, the majority of distributions distribute a recent version of git. I personally use a more recent package (git-2.30+), but your mileage may vary given your distribution (usually several months or years behind):
 
-File name conventions:
+```bash
+apt-get install git
+```
 
-* We use camelCase with the first letter lowercase for Top-level functions. Examples are: `mainWindow,depthPP,workhorseParse`.
-* Toolboxes functions are named in snake_case style. Examples are: `IMOS.get_data,IMOS.resolve.imos_type,TeledyneADCP.find_teledyne_datasets`.
-* A function file doesn't need to indent itself below the function declaration.
-* A class file needs to indent itself below the function declaration.
-* A function/class doesn't need a license block.
+For Windows, I recommend installing from `https://gitforwindows.org/`. They also came with a nice bash shell that's familiar for Linux users.
 
-TODO: cleanup above.
+## 2. Matlab R2018b
 
-### Fixing stuff
+For development, it is recommended to install Matlab R2018b with at least the following toolboxes: 
+
+* [statistics](https://www.mathworks.com/products/statistics.html)
+* [signal processing](https://www.mathworks.com/products/signal.html)
+* [robust control](https://www.mathworks.com/products/signal.html)
+
+Both statistics and signal processing are required if you wish to run some SpikeQC tests and functions. The Robust Control is required only for a single test and it should be deprecated soon. None of the above toolboxes is required for the stand-alone binary to run, but they are required for the build process.
+
+## 3. Matlab runtime v95
+
+The matlab runtime is a sandboxed/minimal Matlab library collection to allow users to run Matlab apps without the need to have the entire matlab software installed. For more information and how to install it, check our [runtime installation guide](https://github.com/aodn/imos-toolbox/wiki/ToolboxInstallation#the-matlab-component-runtime)
+
+## 4. Build Requirements
+
+A toolbox release includes a stand-alone binary application that is an IMOS-toolbox "self"-contained application. This stand-alone binary requires only that the user have the Matlab runtime installed.  See [here](https://github.com/aodn/imos-toolbox/wiki/MatlabBinaries#matlab-mcr-binaries) for more details about the stand-alone binary release.
+
+The build task did evolve since the earlier versions of 2.6, and now is done completely with a `python` script driver, that will call the matlab and java compilers (`mcc/java`). Please check our [build-script](https://github.com/aodn/imos-toolbox/wiki/MatlabBinaries#build-script) instructions on how to create a stand-alone binary file with our `python` script.
+
+## 5. imos-toolbox bucket management
+
+To execute all tests in the codebase, one needs several binary and text files. These `out-of-the-tree` files are kept in an AWS s3 bucket, named `imos-toolbox`. The idea of using this bucket is to keep data and code separated. This has several advantages, such as keeping the codebase small and not redistributing binary data that the user do not care about.
+
+If you need to send/archive test files in the bucket, you will need to configure some permissions and be familiar with AWS s3 buckets.
+
+For added convenience, the codebase contains a script, `send_testfile.sh` that can quickly archive a file to the `imos-toolbox` s3 bucket. The script requires quite a basic AWS credentials configuration and uses `boto3` to send files with a md5sum metadata to the `imos-toolbox` bucket. You will also need write permissions to the bucket, which shall be granted to you by an AODN AWS administrator.
+
+Documentation for the `boto3` AWS credentials setup can be found [here](https://boto3.amazonaws.com/v1/documentation/api/latest/guide/credentials.html).
+
+The `send_testfile.sh` script is very basic and accepts only a single argument: the path of the file. It will calculate the md5sum of the file and store both file and the md5sum metadata in a bucket prefix. For further convenience, the script assumes the argument folder is the prefix and the argument basename is the bucket filename.
+
+For example, the default way to send a testfile into the bucket is:
+
+```bash
+cd <imos_toolbox_root>
+./send_testfile.sh data/testfiles/Sea_Bird_Scientific/SBE/19plus/v000/YON20200306CFALDB_with_PAR_and_battery.cnv
+```
+
+This will instruct the file to be stored in the `imos-toolbox` with the prefix `data/testfiles/Sea_Bird_Scientific/SBE/19plus/v000/`. The file `YON20200306CFALDB_with_PAR_and_battery.cnv` will have a `md5sum` s3 metadata attributes, which will be used by the `get_testfiles.py` script for robust checking after download.
+
+If you call:
+
+```bash
+./send_testfile.sh /home/user/my_secret_file
+```
+then you are storing `my_secret_file` in the *public* `imos-toolbox` bucket, with prefix=`/home/user/`. Hence, for this reason, the script only accepts a single argument and will not recursively send any file.
+
+
+Another way to manage the bucket, including the removal of files, is via the AWS web interface. You will need to login [here](https://aodnlogin.signin.aws.amazon.com/console), change your role accordingly, select s3 services, `imos-toolbox` bucket, and then manage the files manually.
+
+The script uses the AWS `boto3` command-line interface to send files to the bucket without the need to use the AWS web interface.
+
+Hence, to use the `send_testfile.sh` script, you will need your AODN AWS credentials configured. You 
+
+
+# The development process
+
+On a feature scale basis, the IMOS toolbox is not a matlab *toolbox* per se, but a GUI application. Some functionality cannot be easily decoupled from it, and as such, development has to happen on several fronts, including functional scope testing, I/O between components, and GUI behaviour. 
+
+An important chunk of the development and debugging is focused on making sure the components are couple correctly - metadata and data are stored and available with the right names/locations - and that the GUI can operate with hiccups. Most of the development today tries to decouple, as much as possible, the functionality from the User Interface requirements, so that more code is reused and several actions are composable instead of monolithic.
+
+In terms of function testing, the toolbox is currently in a transitional state. The codebase had limited testing capabilities, but testing has increased and we got extra tools to allow a test-driven development.
+
+As mentioned above, be aware that some test functionality also requires instrument files, and these files are kept apart from the codebase. You may need to fully set up your development environment before running some tests or 
+
+
+## Suggested coding rules and conventions
+
+This section contains some suggested coding rules and conventions. The current codebase still contains some unconventional code and practices. These are mostly concentrated in old files (e.g. parsers and the GUI code).
+
+The main unconventional parts of the codebase are:
+
+1. License blocks in source code.
+2. matlabcase, camelCase, snake_case mix.
+3. Different indentation rules.
+4. Lax documentation.
+5. Function names (specific names) are used to define flow behaviour (context switching).
+
+Problem 1 is historical and a strict interpretation of the GNU license (*gnuism*) that all source code should contain the license block. This is largely unnecessary given that we provide a `license.txt` file at the codebase root folder. After some time, I personally started removing the license text block every time I'm modifying a file ( and doing it as a single commit). The license is just noise that makes the code harder to navigate and inspect.
+
+Problem 2 is quite minor since the different naming is mostly associated with the functionality origin. For example, most Matlab core functions are provided without underscores and camelCase naming (`isstruct,fieldnames,plotyy,getpos`), while most of the toolbox codebase upper level functions is written in camelCase (e.g. `mainWindow,depthPP,imosInOutWaterQC`). The `snake_case` function is mostly used for toolboxes methods such as `IMOS.gen_variables,IMOS.find,IMOS.adcp.bin_in_water`. Few exceptions out there (`isequal_tol,nc_flat,nc_get_var`). 
+
+Problem 3 is also historical and quite common. Although matlab ignores indentation at runtime, most of us would expect a fixed indention rule across the codebase. This was not the case early on and several attempts to define a common indentation also faces problems of files edited in windows and Linux (`CRLF` vs `LF` end-of-line standard). Although the end-of-line standard was solved, multiple indentation levels still remain.
+
+Problem 4 is endemic. Most documentation does not provide any clue of the type of the input and output arguments or provide examples of the function usage. The solution here was to adopt a strict documentation block template, which also works as a test docstring.
+
+Problem 5 is common. The quality control and Pre-processing function names contain the `QC` and `PP` monikers that are used for filtering and context switching. This is also the case for the `SetQC` moniker, used to identify that QC is being applied to a set instead of a single variable. As well, some context switching happens at hard-coded variable names, ids, or dynamical results without proper validation or documentation.
+
+Hence, The suggested rules for new development are the following:
+
+### Problem 1 - Do not propagate nonsense - avoid a license block in the source code.
+
+This avoids copy/paste, handling license year updates, artificially increasing lines of code, enhance search tools, reduce the number of pages the developer have to flip to get to the actual source code.
+
+### Problem 2 - Suggested naming conventions
+
+* The name of top-level functions in the toolbox should be maintained as camelCase.
+* The name of methods, lower-level functions, nested and/or within an already defined function scope, should be snake_case.
+* Renaming of functions to match conventions should be delegated to after test coverage for that function and usage is completed.
+* Try to use semantic names, like actions (`compute_xyz`), verifications (`is_valid_field`), filtering (`variable_map`), etc. The `action_name_type` rule is usually a good rule.
+* Leave camelCase to name top-level functions or GUI calls. 
+* Use snake_case for variable names, local functions, toolbox functions or anything that is not called by the UI.
+* If a function is aligned with what should be a matlab core function, use `matlabcase`. For example, `Util/Schema/isint8,Util/CellUtils/iscellsize`.
+
+### Problem 3 - Suggested indentation rules
+
+
+1. Source code files should be stored in github with `LF` new-lines strings (Linux end-of-line standard). 
+    * If you plan to develop in Windows, make sure you configure git for that. This can be accomplished by adding `* text=auto eol=lf` to your `.gitattributes` file.
+
+2. Indentation is by four spaces, no tabs, without extra leading or ending whitespace. Every main control declaration block should be one empty line apart from previous code (e.g. `for,if,while`). There should be spaces between commas and operators such as `+,-,=,&&,||`, and all functions should have an `end` closure.
+
+For example:
+```matlab
+function [d] = raise_missing_argument(a, b, c)
+
+if numel(b) > 1 || numel(c) > 1
+    errormsg('b or c not singleton')
+end
+
+for k = 1:length(a)
+    d = a(k)*b + c;
+end
+
+end
+```
+
+2. If the file is a class object, the indentation should follow rule 2.
+
+```matlab
+classdef myclass < handle
+
+    properties (Access = public)
+        myname = 'a';
+    end
+
+    methods
+       
+        function x = myclass(varargin)
+            x.b = 1;
+            x.c = 2;
+        end
+
+    end
+
+end
+```
+
+3. If the file is a function, with `n` functions within its own closure, the indentation after all `function` declaration should be 0. Nested functions, on the other hand, should follow rule 2 (four spaces). 
+
+
+For example:
+
+```matlab
+function [out] = f1(in)
+
+out2 =f2(in)
+
+function [out] = f3(in)
+    out = in;
+end
+
+out = f3(out2);
+
+end
+
+function [out] = f2(in)
+
+out = in;
+
+end
+```
+
+
+#### Problem 4. Suggested documentation template
+TODO: continue from here.
+
+#### Problem 5. Code recommendations
 
 
 
@@ -47,7 +223,7 @@ TODO: cleanup above.
 * Try to use DRY and DOTW principles - Do not Repeat Yourself / Do One Thing Well.
 * Try to use small functions and wrappers to re-use long statements/blocks
 * Try to delegate long workflows to smaller functions and avoid long scopes, nested and longer if/loops/while clauses.
-* Try to use semantic names, like actions (`compute_xyz`), verifications (`is_valid_field`), filtering (`variable_map`), etc. `Action/Characteristic_Name_type` naming rule is usually enough.
+
 * Be familiar with the Functions and Anonymous functions scope, Toolbox scopes and class initialisation.
 * Be familiar with several utility functions in the `Util` directory, particularly `Path,NetCDF,StructUtils,CellUtils,Schema` and the `+IMOS` toolbox.
 * Be aware that some functions are not available in Matlab runtime, so you may need to code them by hand for users without some matlab toolboxes.
@@ -106,6 +282,7 @@ out1=arg1+arg2;
 The `testDocstring` function only support functions. Support for classes is not available and likely not as useful as `xUnit` features, which contains further features for object-oriented style flows (SetUp, SetDown, etc).
 
 ## Test-driven development - files
+
 
 One important part of testing is to ensure instrument files are read and store in memory in the toolbox expected way (a `dataset`). For that, individual instrument files are required. At the moment, these files are *NOT* kept in the repository, given their size and most binary characteristics.
 
@@ -189,7 +366,7 @@ TO run all docstring tests, you can execute the `test/checkDocstrings.m` functio
 
 Modify the version number in `<toolbox_root_dir>/imosToolbox.m`. Note that, although we use the same moniker of `semVer` protocol, the numbering rule is not the same.
 
-The first digit of the version is/was always `2`. The second digit is usually only updated when Matlab versions are changed - the number `6` is associated with Matlab R2018b and the v97 runtime. Hence, the second digit marks possible (but not certain) incompatibility changes. The last digit is just a monotonically increasing number to mark updates. 
+The first digit of the version is/was always `2`. The second digit is usually only updated when Matlab versions are changed - the number `6` is associated with Matlab R2018b and the v95 runtime. Hence, the second digit marks possible (but not certain) incompatibility changes. The last digit is just a monotonically increasing number to mark updates. 
 
 Hot-fixes are not distinguished from standard releases in the version digits.
 
