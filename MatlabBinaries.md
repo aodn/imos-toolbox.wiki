@@ -27,18 +27,26 @@ The script to build the binaries - `build.py` - supports the following platforms
 
 The binary is created by executing the `build.py` script within the architecture arguments within the toolbox root folder.
 
-In Linux:
+You may need to configure some environment variables so the script can easily find your MATLAB folders. Particularly in Linux, the matlab compiler will expect the `MATLABPATH` and `MATLABRUNTIMEPATH` variables to contain the matlab folder and runtime respectively.
+
+Hence, in Linux:
 
 ```bash
+export MATLABPATH=/opt/MATLAB/R2018b/
+export MATLABRUNTIMEPATH=/opt/MATLAB/MATLAB_Runtime/v95
 cd imos-toolbox
 ./build.py --arch=glnxa64
 ```
 
-For Windows:
+In windows 10, this is usually not necessary. Hence running:
 
 ```
 cd imos-toolbox
 build.py --arch=win64
 ```
+
+within the `cmdline.exe` program will start the build job. 
+
+Please note that some paths can be configured as arguments to the build script. See `build.py --help`. 
 
 The script is very verbose and will output some git status, the Matlab compiler (```mcc```) call, and other information. It will also **overwrite** the binary at the root folder of the toolbox.
