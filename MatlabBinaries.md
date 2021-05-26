@@ -27,26 +27,20 @@ The script to build the binaries - `build.py` - supports the following platforms
 
 The binary is created by executing the `build.py` script within the architecture arguments within the toolbox root folder.
 
-You may need to configure some environment variables so the script can easily find your MATLAB folders. Particularly in Linux, the matlab compiler will expect the `MATLABPATH` and `MATLABRUNTIMEPATH` variables to contain the matlab folder and runtime respectively.
+You may need to configure some environment variables so the script can easily find your MATLAB folders and the matlab compiler. For example, you may need to add the Matlab bin folder (which contains `mcc`) to your path. Check the [toolbox installation instructions](https://github.com/aodn/imos-toolbox/wiki/ToolboxInstallation/_edit#the-matlab-component-runtime) section. Otherwise, the build script also accept some file-path arguments. See `build.py --help`. 
 
-Hence, in Linux:
+Assuming your path is configured correctly, the binary build is accomplished with a simple call in linux:
 
 ```bash
-export MATLABPATH=/opt/MATLAB/R2018b/
-export MATLABRUNTIMEPATH=/opt/MATLAB/MATLAB_Runtime/v95
 cd imos-toolbox
 ./build.py --arch=glnxa64
 ```
 
-In windows 10, this is usually not necessary. Hence running:
+In windows 10, this is also very similar and usually need to be executed within a `cmdline.exe` session:
 
 ```
 cd imos-toolbox
 build.py --arch=win64
 ```
 
-within the `cmdline.exe` program will start the build job. 
-
-Please note that some paths can be configured as arguments to the build script. See `build.py --help`. 
-
-The script is very verbose and will output some git status, the Matlab compiler (```mcc```) call, and other information. It will also **overwrite** the binary at the root folder of the toolbox.
+The script is very verbose and will output some git status, the Matlab compiler (```mcc```) call, and other information. Please note that it will also **overwrite** by default the binary at the root folder of the toolbox.
