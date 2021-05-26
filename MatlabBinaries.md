@@ -4,30 +4,30 @@ Binaries of the Toolbox codebase are available in the GitHub repo. They are crea
 
 Compilation of the binaries requires the use of the Matlab Compiler.
 
-Historically, the compilation process also compiled some Java interfaces. This update is strictly not necessary, unless one has to do a major/breaking update.
+Historically, the compilation process also compiled some Java interfaces. This update is strictly not necessary unless one has to do a major/breaking update (e.g. update of Runtime/Matlab).
 
-Nonetheless, the building process still recompiles the Java interfaces. In Linux, the Java code is compiled with OpenJDK (11.0.3+).In Windows, the Java code is compiled with Java Development Kit, version 1.6.0\_45.
+Nonetheless, the building process default behaviour is to still recompile the Java interface. In Linux, the Java code is compiled with OpenJDK (11.0.3+). In Windows, the Java code is compiled with Java Development Kit, version 1.6.0\_45.
 
-The **stand-alone application** is currently compiled with the Matlab runtime v96, which is compatible with Matlab R2018b.
-
+Currently, the **stand-alone application** is compiled with Matlab runtime v96, which is compatible with Matlab R2018b.
 
 ## Building script ##
 
-The script to build the binaries supports the following platforms:
+The script to build the binaries - `build.py` - supports the following platforms:
 
   * Windows 64bit 
   * Linux 64bit 
 
-### Creating your binary ###
-
-#### Requirements #### 
+### runtime requirements
 
   * Matlab R2018b
   * Matlab runtime v96
   * A Java Development Kit, usually already provided by windows/Matlab (OpenJDK in Linux).
-  * Python 3.6+ and the ```docopt, git``` packages (installable with ```pip```).
+  * Git 2.22+
+  * Python 3.6+ and extra libraries installed via ```pip``` (`docopt,boto3,botocore,gitPython`).
 
-The binary is created by executing a python script with architecture arguments:
+### creating a binary
+
+The binary is created by executing the `build.py` script within the architecture arguments within the toolbox root folder.
 
 In Linux:
 
@@ -36,11 +36,11 @@ cd imos-toolbox
 ./build.py --arch=glnxa64
 ```
 
-In Windows:
+For Windows:
 
 ```
 cd imos-toolbox
 build.py --arch=win64
 ```
 
-The script is very verbose, outputting some git status, the Matlab compiler (```mcc```) call, and other information. It will also **overwrite** the binary at the root folder of the toolbox.
+The script is very verbose and will output some git status, the Matlab compiler (```mcc```) call, and other information. It will also **overwrite** the binary at the root folder of the toolbox.
