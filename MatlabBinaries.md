@@ -10,7 +10,7 @@ Nonetheless, the building process default behaviour is to still recompile the Ja
 
 Currently, the **stand-alone application** is compiled with Matlab runtime v96, which is compatible with Matlab R2018b.
 
-## Building script ##
+## Build script ##
 
 The script to build the binaries - `build.py` - supports the following platforms:
 
