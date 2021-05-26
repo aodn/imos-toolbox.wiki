@@ -16,7 +16,7 @@ If you have local changes, git may block the checkout since some files would be 
 
 ```bash
 git checkout -b my_local_changes
-git add . 
+git add <file1> <file2> ... 
 git commit -m 'my local changes before update to version 2.6.1'
 git checkout 2.6
 ```
@@ -104,7 +104,7 @@ Another usage option is to use the Toolbox within Matlab, as a library and/or GU
 
 ### Requirements ### 
 
-For stable releases after v.2.6.1, it's required to have a valid Matlab R2018b or newer installation.
+For stable releases after v.2.6.1, it's required to have a valid Matlab R2018b or newer installation. If you plan on using the Spike tests, you will also need to have both the [statistics](https://www.mathworks.com/products/statistics.html) and the [signal processing](https://www.mathworks.com/products/signal.html) toolboxes. 
 
 ### Installation ### 
 
@@ -114,13 +114,13 @@ There are two options:
 
   * Checkout the stable, tagged version repository from gitHub, using git:
   ```bash
-  cd PATH_TO_WHERE_I_WANT_THE_TOOLBOX/
+  cd FOLDER_TO_WHERE_I_WANT_THE_IMOS_TOOLBOX_REPO/
   git clone https://github.com/aodn/imos-toolbox.git
   cd imos-toolbox
   git checkout 2.6
   ```
 
-Most of the users should use the first method. However, this requires you to regularly re-download the package at every major (minor) stable (hotfix) release. The latter option, using git, allows you to keep a local copy of the repository and regularly updated to any major/minor release. This requires some familiarity with [Git](https://git-scm.com/about).
+Most of the users should use the first method. However, this requires you to regularly re-download the package at every major (minor) stable (hotfix) release. The latter option, using git, allows you to keep a local copy of the repository and regularly updated it to any major/minor release. This requires some familiarity with [Git](https://git-scm.com/about).
 
 Git can be easily installed on [Linux, Mac and Windows](https://git-scm.com/downloads). Git for Windows comes with Git BASH which provides a BASH environment like in any Linux/Unix/Mac terminal. Hence, the command above can be used to install the repository in both windows and Linux.
 
@@ -135,13 +135,19 @@ addpath(TOOLBOX_ROOT)
 
 before execute the ```imosToolbox``` function. Otherwise, you may go to the root directory and execute the function there. 
 
-Since version 2.5 there is no need to add the toolbox directory and it sub-directories to the Matlab path. This is automatically done every time you run the toolbox for the current Matlab session. If you plan to switch from one toolbox version to another, you will have to restart Matlab though.
+Since version 2.5 there is no need to add the toolbox directory and its sub-directories to the Matlab path. This is automatically done every time you run the toolbox for the current Matlab session. Nonetheless, if you are using older versions, doing testing, or using just some particular components, there is a utility function to add all children folders to your path. This function, `setToolboxPaths`, is located in `<toolbox_root>/Util/Path`. For example, to add all children folders to your path:
 
-Notes below are for information only, regarding previous versions or for development/debugging:
+```matlab
+cd <toolbox_root>
+addpath('<toolbox_root>Util/Path');
+setToolboxPaths(pwd)
+```
 
-The toolbox root, and every subdirectory within the toolbox root must be on the matlab path. In other words, you must add the following list of directories to your matlab path, either by setting the `MATLABPATH` environment variable, or, within matlab, using the 'Set Path' dialog, which is accessed via 'File'->'Set Path'.
+This function is likely a requirement if you are performing [development](https://github.com/aodn/imos-toolbox/wiki/DevGuide) or running [unit Tests](https://github.com/aodn/imos-toolbox/wiki/UnitTests).
 
-Assuming that the toolbox is installed in `C:\imos-toolbox`, you must add all the directories and subdirectories within the root path:
+### The folder structure and organisation
+
+Assuming that the toolbox is installed in `C:\imos-toolbox`, the repository is organized with the following paths:
 
   * `C:\imos-toolbox\`
     * `C:\imos-toolbox\AutomaticQC`
@@ -159,12 +165,14 @@ Assuming that the toolbox is installed in `C:\imos-toolbox`, you must add all th
       * `C:\imos-toolbox\Preprocessing\Transform`
     * `C:\imos-toolbox\Seawater`
     * `C:\imos-toolbox\Util`
-      * `C:\imos-toolbox\Util\CellUtils`
-      * `C:\imos-toolbox\Util\StructUtils`
-      * `C:\imos-toolbox\Util\Schema`
 
-Be carefull not to keep links to several different toolbox versions in your Matlab path.
+Within the above folders, some toolboxes may be defined. Currently, we got the following toolboxes:
 
+`C:\Preprocessing\+TeledyneADCP`
+`C:\Parser\+Workhorse`
+`C:\Util\+IMOS`
+
+In particular, the `+IMOS` toolbox contains several sub-toolboxes that include new functionality to deal with toolbox datasets. 
 
 # Regular updates with git #
 
@@ -179,7 +187,7 @@ git pull
 The above will ensure you are at the "2.6" branch before pulling the changes locally into your directory.
 Now you have a clone of the 2.6 branch. Any critical fixes will require futures "pulls" or changes to a new branch (for example when a new major version branch happens).
 
-Finally, we only encourange users to use the master branch if you are confortable with git, plan to contribute/develop the toolbox further. We are happy to accept Pull requests.
+Finally, we only encourage users to use the master branch if they are comfortable with git or plan to contribute/develop the toolbox further. 
 
 If you have created a GitHub account, you can [watch](https://help.github.com/articles/watching-repositories/) the toolbox GitHub repo and be notified about anything that is happening related to the toolbox. You can watch for new releases by selecting "Releases Only" in the Watch button in the top-right corner of the main repository page. Websites like [coderelease](https://coderelease.io/) can also provide you with this service.
 
@@ -193,11 +201,9 @@ If a conflict appears, you will need to resolve it - see [[example of conflict|G
 
 If you seek to pull metadata information from a deployment database, you need to make sure the database is correctly configured.  [[configure your database|ToolboxInstallation#configure-deployment-database]].
 
-Since imos-toolbox version 2.0, in addition to the MS-Access deployment database (template provided in the [downloads](http://content.aodn.org.au/?prefix=Binaries/imos-toolbox/) page), it is also possible to connect to any user-specific database, as long as its schema complies to minimum requirements.
+Since imos-toolbox version 2.0, in addition to the MS-Access deployment database (template provided in the [downloads](http://content.aodn.org.au/?prefix=Binaries/imos-toolbox/) page), it is also possible to connect to any user-specific database, as long as its schema complies to [minimum requirements](https://github.com/aodn/imos-toolbox/wiki/DeploymentDatabase#interface-requirements).
 
-Since version 2.5.8, a deployment database in CSV file format is supported. A template with example entries can be found in the [downloads](http://content.aodn.org.au/?prefix=Binaries/imos-toolbox/) page).
-
-Limitations have been observed such that it is not possible to open the current 32bit version of the deployment database with a Microsoft Access software 64bit. A workaround may be to convert the .mdb to .accdb. Be aware that once you convert to .accdb, you cannot go back to .mdb without a fair amount of manual copying to rebuild the .mdb.
+Since version 2.5.8, [a deployment database in CSV file format](https://github.com/aodn/imos-toolbox/wiki/DeploymentDatabase#csv-requirements) is supported. A template with example entries can be found in the [downloads](http://content.aodn.org.au/?prefix=Binaries/imos-toolbox/) page).
 
 ## MS Access database ##
 
@@ -231,16 +237,21 @@ The Microsoft Access software comes with a Microsoft Access ODBC driver which ca
 
 Once you have configured the ddb as an ODBC source, set the `toolbox.ddb` property (in `toolboxProperties.txt`) to the ODBC Data Source Name.
 
+Some limitations have been observed where it is not possible to open the current 32bit version of the deployment database with a Microsoft Access software 64bit. A workaround may be to convert the .mdb to .accdb. Be aware that once you convert to .accdb, you cannot go back to .mdb without a fair amount of manual copying to rebuild the .mdb.
+
 ### With UCanAccess JDBC drivers ###
 
-Simply set the `toolbox.ddb` property (in `toolboxProperties.txt`) to your MS Access file full path.
+This is the only solution for Linux operating systems.
 
-This is the only solution for Linux operating systems, and when the above solution doesn't work.
+The toolbox will automatically use the JDBC drivers if you simply set the `toolbox.ddb` property (in `toolboxProperties.txt`) to your MS Access file full path.
 
-The main drawback here is the amount of Java Heap memory needed by the Java Virtual Machine, and one may face a `java.lang.OutOfMemoryError: Java heap space` error message. The easiest fix is to tell Java to allocate sufficient heap space memory when the Java Virtual Machine starts up. This can be done in two ways:
+The UCANAccess driver is a java application library. One drawback of using this library is that you may need to increase the amount of Java Heap memory needed by the Java Virtual Machine. This is so in cases with large databases. The usual error message is something akin to a `java.lang.OutOfMemoryError: Java heap space` error message.
 
-  * Add a java.opts file in the root directory of the toolbox, that is to say next to imosToolbox.m, which includes (without the double quotes): "-Xmx2g". This way we're telling Java to allocate 2Gb of Heap memory. Then start either Matlab or any standalone binary executable from the root directory of the toolbox. This is the preferred method and only available one for use in standalone.
-  * For non-standalone installation, in Matlab, via Preferences, in General -> Java Heap Memory and then set it to the maximum (2Gb is a minimum for AIMS database for example).
+The easiest fix is to tell Java to allocate sufficient heap space memory when the Java Virtual Machine starts up. 
+
+If you are using the stand-alone binary version, you need to  add a `java.opts` file in the root directory of the toolbox, with the heap memory directive option (`-Xmx`). For example, a file with ` -Xmx2g` will ask Java to allocate 2Gb of Heap memory. Now you will be able to start the standalone binary executable from the root directory of the toolbox. This is the preferred method and the only available one for the standalone version.
+
+If you are using the toolbox from matlab, you need to open the Preferences menu ->  General -> Java Heap Memory option, and set it to a given value. For example, a 2Gb is a minimum requirement for the AIMS database). See also [here] for matlab support(https://www.mathworks.com/help/matlab/matlab_external/java-heap-memory-preferences.html)
 
 ## CSV files as Deployment databases ##
 
@@ -254,14 +265,14 @@ toolbox.ddb = path_to_the_directory_where_you_keep_the_csv_files
 
 ## Other databases ##
 
-Your deployment database architecture has to follow a [[minimum interface requirements|DeploymentDatabase#interface-requirements]] to prevent the toolbox from crashing. Then to be able to query it through the toolbox, you must put the driver (.jar file) used to connect to it in the Java directory and set the relevant `toolbox.ddb.*` properties (in `toolboxProperties.txt`) properly. Since version 2.5, postgresql-9.4-1201.jdbc4.jar is included by default since CSIRO uses Posgresql for their deployment database.
+Your deployment database architecture has to follow a [[minimum interface requirements|DeploymentDatabase#interface-requirements]] to prevent the toolbox from crashing. Then, to be able to query it through the toolbox, you must put the driver (.jar file) used to connect to it in the Java directory and set the relevant `toolbox.ddb.*` properties (in `toolboxProperties.txt`). Since version 2.5, postgresql-9.4-1201.jdbc4.jar is included by default since CSIRO uses Posgresql for their deployment database.
 
 
 # Contributing #
 
-Please feel free to send any enhancements or proposals in the [github issues page](https://github.com/aodn/imos-toolbox/issues). 
+Please feel free to send any enhancements or proposals on the [github issues page](https://github.com/aodn/imos-toolbox/issues). 
 
-Pull Requests are also welcome but please be aware that we need to maintain consistency, check compatibility, and test the features before we merge then into the main repository. This may take some time, depending on the proposed changes, code consistency and testing.
+Pull Requests are also welcome but please be aware that we need to maintain consistency, check compatibility, and test the features before we merge them into the main repository. This may take some time, depending on the proposed changes, code consistency and testing.
 
 If you would like to do further development for Push requests, we recommend you create a fork first and work from there, preferably from the master branch or the stable release (so the number of conflicts/rebases are reduced).
 
