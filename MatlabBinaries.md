@@ -2,13 +2,11 @@
 
 Binaries of the Toolbox codebase are available in the GitHub repo. They are created by the developer every time a new official version is released.
 
-Compilation of the binaries requires the use of the Matlab Compiler.
+Compilation of the binaries requires the use of the Matlab Compiler. The building process also recompiles by default the Java interface responsible for database communication and queries. In Linux, the Java code is compiled with OpenJDK (11.0.3+). In Windows, the Java code is compiled with Java Development Kit, version 1.6.0\_45.
 
-Historically, the compilation process also compiled some Java interfaces. This update is strictly not necessary unless one has to do a major/breaking update (e.g. update of Runtime/Matlab).
+The update to the have interface is not strictly necessary at every release, unless one is doing a major/breaking release update (e.g. update of the runtime or matlab versions).
 
-Nonetheless, the building process default behaviour is to still recompile the Java interface. In Linux, the Java code is compiled with OpenJDK (11.0.3+). In Windows, the Java code is compiled with Java Development Kit, version 1.6.0\_45.
-
-Currently, the **stand-alone application** is compiled with Matlab runtime v96, which is compatible with Matlab R2018b.
+Currently, the **stand-alone application** is compiled with Matlab runtime v95, which is compatible with Matlab R2018b.
 
 ## Build script ##
 
@@ -20,7 +18,7 @@ The script to build the binaries - `build.py` - supports the following platforms
 ### runtime requirements
 
   * Matlab R2018b
-  * Matlab runtime v96
+  * Matlab runtime v95
   * A Java Development Kit, usually already provided by windows/Matlab (OpenJDK in Linux).
   * Git 2.22+
   * Python 3.6+ and extra libraries installed via ```pip``` (`docopt,boto3,botocore,gitPython`).
