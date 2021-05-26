@@ -60,7 +60,9 @@ Optional:
 
 ### The Matlab Component Runtime ###
 
-The library provides all the hooks and dependencies to use the GUI and other Matlab internal functions within the Toolbox application. A hard-requirement is to install the correct version associated with the toolbox releases:
+The runtime library provides all the hooks and dependencies to run Matlab Apps without the need to install the Matlab software. The toolbox stand-alone binary is a Matlab App, and its GUI and functions are able to run as a sole app as long as the runtime is available/installed.
+
+A hard-requirement to allow using the toolbox as an stand-alone app is to install the correct runtime version. This is usually associated with the toolbox releases:
 
   * For installations between ```v2.3 >= imos-toolbox < v2.6.1``` , use the MCRInstaller\_8.0.
   * For versions ```>=2.6.1 ```: MCRInstaller\_R2018b\_v9.5
@@ -73,7 +75,7 @@ For Linux, you will need to execute the ```install``` application within the zip
 
 Installing with root credentials in the default installation path **may** automatically include the MCR applications into your PATH (but this is not guaranteed since it can be distribution dependent). 
 
-I recommend installing as a user within your local home folder. However, you will need to update your PATH environment. If using the bash shell, you may want to include this into your .bashrc file (or equivalent) after the installation finishes:
+I recommend installing it as a user within your local home folder. However, you will need to update your PATH environment. If using the bash shell, you may want to include this into your .bashrc file (or equivalent) after the installation finishes:
 
 ```bash
 MCR_ROOT="$HOME/apps/MATLAB/MATLAB_Runtime/v95"
