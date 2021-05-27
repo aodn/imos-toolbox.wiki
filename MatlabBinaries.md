@@ -27,7 +27,7 @@ The script to build the binaries - `build.py` - supports the following platforms
 
 The binary is created by executing the `build.py` script within the architecture arguments within the toolbox root folder.
 
-You may need to configure some environment variables so the script can easily find your MATLAB folders and the matlab compiler. For example, you may need to add the Matlab bin folder (which contains `mcc`) to your path. Check the [toolbox installation instructions](https://github.com/aodn/imos-toolbox/wiki/ToolboxInstallation/_edit#the-matlab-component-runtime) section. Otherwise, the build script also accept some file-path arguments. See `build.py --help`. 
+You may need to configure some environment variables so the script can easily find your MATLAB folders and the matlab compiler. For example, you may need to add the Matlab bin folder (which contains `mcc`) to your path. Check the [toolbox installation instructions](https://github.com/aodn/imos-toolbox/wiki/ToolboxInstallation/#the-matlab-component-runtime) section. Otherwise, the build script also accept some file-path arguments. See `build.py --help`. 
 
 Assuming your path is configured correctly, the binary build is accomplished with a simple call in linux:
 
