@@ -1,10 +1,10 @@
 This section provides information for toolbox developers in terms of how to set up a development environment, how the development process, how to test, and how to perform a toolbox release.
 
-* Check the [Development Environment](https://github.com/aodn/imos-toolbox/wiki/DevGuide/_edit#development-environment) section for setting up your dependencies and requirements.
+* Check the [Development Environment](https://github.com/aodn/imos-toolbox/wiki/DevGuide/#development-environment) section for setting up your dependencies and requirements.
 
-* Check the [Development process](https://github.com/aodn/imos-toolbox/wiki/DevGuide/_edit#the-development-process) to understand the recommended way to perform code changes, conventions, tips and tricks.
+* Check the [Development process](https://github.com/aodn/imos-toolbox/wiki/DevGuide/#the-development-process) to understand the recommended way to perform code changes, conventions, tips and tricks.
 
-* Check the [release process](https://github.com/aodn/imos-toolbox/wiki/DevGuide/_edit#the-release-process) to learn how to perform a release.
+* Check the [release process](https://github.com/aodn/imos-toolbox/wiki/DevGuide/#the-release-process) to learn how to perform a release.
 
 -------
 # Development environment
