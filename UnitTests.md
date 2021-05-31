@@ -104,4 +104,10 @@ This will download/sync the ```data``` folder within the current s3 bucket holdi
    * DST Tilt
    * DST CTD
 
+## GUI tests
 
+Most of the toolbox GUI features cannot be tested automatically and will require some sort of manual interactivity. Features implemented before version 2.6 are only testable manually - no unit tests were written (yet) for them. Thus, manual GUI testing is, most of the time, always required. Some side effects in the GUI are quite common so be aware that different or chained callbacks can be triggered when in you within a GUI window.
+
+I recommend testing GUI behaviour with the stand-alone binary app. The reason why is because the Matlab `runtime` is a reduced set of libraries, including graphical ones, and some behaviour/functions may not be completely available in the stand-alone app. I also strongly recommend battle testing new development against unhandled inputs (argument sanitisers/type checking).
+
+See https://github.com/aodn/imos-toolbox/wiki/GUIDevelopment for some tips and tricks in GUI development and testing.
