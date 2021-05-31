@@ -16,7 +16,6 @@ To start developing for the toolbox, the following is a recommended list of thin
 3. [Matlab runtime v95](https://github.com/aodn/imos-toolbox/wiki/ToolboxInstallation#the-matlab-component-runtime)
 4. [Build Requirements](https://github.com/aodn/imos-toolbox/wiki/MatlabBinaries#build-script)
 5. [Tests and imos-toolbox bucket management](https://github.com/aodn/imos-toolbox/wiki/DevGuide#5-tests-and-imos-toolbox-bucket-management)
-6. Write permissions for the imos-toolbox s3 bucket
 
 ## 1. Git & python
 
@@ -79,12 +78,11 @@ If you call:
 ```
 then you are storing `my_secret_file` in the *public* `imos-toolbox` bucket, with prefix=`/home/user/`. Hence, for this reason, the script only accepts a single argument and will not recursively send any file.
 
-
 Another way to manage the bucket, including the removal of files, is via the AWS web interface. You will need to login [here](https://aodnlogin.signin.aws.amazon.com/console), change your role accordingly, select s3 services, `imos-toolbox` bucket, and then manage the files manually.
 
 The script uses the AWS `boto3` command-line interface to send files to the bucket without the need to use the AWS web interface.
 
-Hence, to use the `send_testfile.sh` script, you will need your AODN AWS credentials configured. You 
+Hence, to use the `send_testfile.sh` script, you will need your AODN AWS credentials properly configured and authorized to manage the bucket (write-access).
 
 
 # The development process
