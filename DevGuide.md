@@ -11,14 +11,14 @@ This section provides information for toolbox developers in terms of how to set 
 
 To start developing for the toolbox, the following is a recommended list of things to have at hand and that you need to configure/setup:
 
-1. git 
+1. git & python
 2. Matlab R2018b
 3. [Matlab runtime v95](https://github.com/aodn/imos-toolbox/wiki/ToolboxInstallation#the-matlab-component-runtime)
 4. [Build Requirements](https://github.com/aodn/imos-toolbox/wiki/MatlabBinaries#build-script)
-5. [imos-toolbox bucket management](
+5. [imos-toolbox bucket management](https://github.com/aodn/imos-toolbox/wiki/DevGuide#5-imos-toolbox-bucket-management)
 6. Write permissions for the imos-toolbox s3 bucket
 
-## 1. Git
+## 1. Git & python
 
 For Linux, the majority of distributions distribute a recent version of git. I personally use a more recent package (git-2.30+), but your mileage may vary given your distribution (usually several months or years behind):
 
@@ -26,7 +26,10 @@ For Linux, the majority of distributions distribute a recent version of git. I p
 apt-get install git
 ```
 
-For Windows, I recommend installing from `https://gitforwindows.org/`. They also came with a nice bash shell that's familiar for Linux users.
+For Windows, I recommend installing from `https://gitforwindows.org/`. They also came with a nice bash shell that's familiar for Linux users. 
+
+Python3.6+ is required to build the stand-alone binary app. The app should be rebuild/package in every release using the `build.py` python script provided at the root of the repository. Instructions/requirements to generate the Matlab binaries can be found [here](https://github.com/aodn/imos-toolbox/wiki/MatlabBinaries).
+
 
 ## 2. Matlab R2018b
 
@@ -105,7 +108,7 @@ The main unconventional parts of the codebase are:
 2. matlabcase, camelCase, snake_case mix.
 3. Different indentation rules.
 4. Lax documentation.
-5. Function names (specific names) are used to define flow behaviour (context switching).
+5. Long & nested scopes, function names (specific names) define flow behaviour (context switching), lack of interfaces and unit tests.
 
 Problem 1 is historical and a strict interpretation of the GNU license (*gnuism*) that all source code should contain the license block. This is largely unnecessary given that we provide a `license.txt` file at the codebase root folder. After some time, I personally started removing the license text block every time I'm modifying a file ( and doing it as a single commit). The license is just noise that makes the code harder to navigate and inspect.
 
@@ -115,11 +118,12 @@ Problem 3 is also historical and quite common. Although matlab ignores indentati
 
 Problem 4 is endemic. Most documentation does not provide any clue of the type of the input and output arguments or provide examples of the function usage. The solution here was to adopt a strict documentation block template, which also works as a test docstring.
 
-Problem 5 is common. The quality control and Pre-processing function names contain the `QC` and `PP` monikers that are used for filtering and context switching. This is also the case for the `SetQC` moniker, used to identify that QC is being applied to a set instead of a single variable. As well, some context switching happens at hard-coded variable names, ids, or dynamical results without proper validation or documentation.
+Problem 5 is common. For example, some quality control and Pre-processing functions area of action are very wide or deeply nested (e.g. `depthPP`. Other details are hard-coded behaviour, such as the quality control and Pre-processing function names contain the `QC` and `PP` monikers used for filtering and context switching, as well as passing entire structures and all the verification requirements (lack of interfaces). There is also a lot of repetition and long boilerplate code, particular with assignments to variables and all the metadata.
+
 
 Hence, The suggested rules for new development are the following:
 
-### Problem 1 - Do not propagate nonsense - avoid a license block in the source code.
+### Problem 1 - avoid a license block in the source code.
 
 This avoids copy/paste, handling license year updates, artificially increasing lines of code, enhance search tools, reduce the number of pages the developer have to flip to get to the actual source code.
 
@@ -202,57 +206,24 @@ out = in;
 end
 ```
 
+## Problem 4. Suggested documentation template
 
-#### Problem 4. Suggested documentation template
-TODO: continue from here.
+The historical way Matlab documented functions are quite particular. Usually, the function signature is never provided and optional arguments are buried in usually large chunks of documentation text. Types are also very rarely mentioned. Some historical toolbox functions contain a bit more information related to types, inputs and outputs, but given the highly variable structure inputs, the help docstring was never enough to understand typical usage and requirements.
 
-#### Problem 5. Code recommendations
+Hence, from version 2.6 a more standardized docstring format was introduced. The format follows some previous toolbox docstrings but with a more strict formatting (see below). The rules are:
 
+1. A docstring should contain the function signature below the function declaration
+2. A Description of what the function does should follow.
+3. Inputs section should contain the argument names, types, and a short description.
+4. As above, but for the Output section
+5. The example block should contain a minimal example, a direction to the reader for further tests, or be an actual test.
+6. The author(s) should follow at the end before the function body.
+7. A nested function or within the same file scope may not need the author if the same author and may skip the example block if usage is the usage scope is narrow.
 
-
-
-### Recommendations, Tips and Tricks
-
-* Use Test-Driven Development.
-* Use the documentation template below for all functions and all classes.
-* Write function/toolboxes tests as docstrings.
-* Use functions/toolboxes for stateless jobs.
-* Write classes/objects/UI tests as `xunit` tests.
-* Use classes for stateful tasks (UI mostly).
-* Try to use conventionalcommits. This will make the changelog a much easier task.
-* Try to use DRY and DOTW principles - Do not Repeat Yourself / Do One Thing Well.
-* Try to use small functions and wrappers to re-use long statements/blocks
-* Try to delegate long workflows to smaller functions and avoid long scopes, nested and longer if/loops/while clauses.
-
-* Be familiar with the Functions and Anonymous functions scope, Toolbox scopes and class initialisation.
-* Be familiar with several utility functions in the `Util` directory, particularly `Path,NetCDF,StructUtils,CellUtils,Schema` and the `+IMOS` toolbox.
-* Be aware that some functions are not available in Matlab runtime, so you may need to code them by hand for users without some matlab toolboxes.
-* Be aware that the matlab Runtime may not contain all functions required for a given functionality. 
-* If deep introspection of a `dataset` is required or comparison, check it out `Schema/treeDiff.m` - This will compare type per type, recursively, all dataset entries.
-* The majority of the GUI interfaces are modified in the `selectionChange` callback, within `mainWindow.m` file. Most of the main window plots are triggered by different Callbacks in `displayManager`.
-* Be familiar with `dispmsg,errormsg,warnmsg` which enrich the debugging features.
-* `keyboard,dbstack` command is your best friend (or use the debugger in the matlab editor).
-* Flat is better than nested, interfaces are better than free flow.
-* Be aware of matlab jit compiler, copy on write and overall mutability. Most of the time, your data is not being copied (release from memory) unless you modify it (get out of a function).
-
-
-### Test-driven development - classic style
-
-Matlab contains a `xUnit` testing framework. The framework allows one to write tests in several ways, including an object-oriented style when testing classes. However, given Matlab limited functional scope/closure flexibility, one usually is forced to write new file(s) for all testing. If testing classes, verbosity is also increased.
-
-I found the framework useful for classes but not for standalone functions or Matlab `toolboxes` (`+` folders). The limitation/inflexibility also force you to write individual files for testing, and the syntax is just too verbose for short and quick tests.
-
-All tests using `xUnit` are located in the `<imos_toolbox_root_folder>/test` folder.
-
-### Test-driven development - docstrings
-
-Another possibility is to use `Util/testUtils/testDocstring.m`. This function enables one to write code snippets in the documentation section of a function and evaluate them. Hence,  one is able to write docstrings with code, and such, docstrings as test cases.
-
-This has the advantage that a bad (good) docstring trigger a fail (pass) test, which promotes good documentation & tests practices. It also reduces the overhead that for every function file, there is a respective test function. You can find examples in some functions in the codebase, particularly with new functionality (e.g. `Util/+IMOS` toolbox functions).
-
-The `testDocstring` function is very simple and assumes the documentation block follows a template like the following:
+For example: 
 
 ```matlab
+function [out1] = function_name(arg1,arg2)
 % function [out1] = function_name(arg1,arg2)
 %
 % Description of Function. 
@@ -275,13 +246,103 @@ The `testDocstring` function is very simple and assumes the documentation block 
 %
 % author: hugo.oliveira@utas.edu.au
 %
+
 nargin(2,2);
-out1=arg1+arg2;
+out1=arg1+arg2+prod(arg1,arg2);
+
+end
+
+function [pout] = prod(arg1,arg2)
+% function [pout] = prod(arg1,arg2)
+%
+% Do a product 
+%
+% Inputs:
+% 
+% arg1[double] - a number
+% arg2[double] - another number
+%
+% Outputs:
+%
+% pout[double] - arg1*arg2
+%
+
+nargin(2,2)
+pout=arg1*arg2;
+
+end
 ```
 
-The `testDocstring` function only support functions. Support for classes is not available and likely not as useful as `xUnit` features, which contains further features for object-oriented style flows (SetUp, SetDown, etc).
+The fixed docstring formatting allowed us to create tools that explore this standard. The most important one is `testDocstring`. This function allows one to execute code blocks within the `Example` section of the function docstrings, which will clearly return a valid `assert`. Hence, the docstring acts as a test and using the template above is highly recommended. See the [unit tests documentation](https://github.com/aodn/imos-toolbox/wiki/UnitTests) for more details.
 
-## Test-driven development - files
+Another case is `fsig`, which prints only the function signature. There were plans to expand this to other helpers, like `describe` to exclude the example block from being displayed. Are you are keen to try!?
+
+Finally, there are tools out there that allows you to avoid copy/paste the above template (and others) and easily write the docstring. They are called snippets. If you use vim, a good and highly configurable plugin is [ultisnips](https://github.com/SirVer/ultisnips).
+
+## Problem 5. Code recommendations
+
+The following recommendations will help you to write better code and avoid repeating the problems raised above.
+
+* Write function/toolboxes tests with our docstring template.
+   * See above - `testDocstring` will return true if your example block is OK!
+   * You will enjoy writing them as soon as you start getting the reward of a "test passed".
+
+* Use classes for stateful tasks (UI mostly).
+   * Using nested functions is very hard to debug, since they are considered anonymous functions and one cannot create temporary variables within them when debugging.
+   * Objected oriented classes are available and they make state management much more manageable than using *only* nested callback functions.
+
+* Write complex classes/objects/UI tests as `xunit` tests.
+   * Given the high number of arguments and states, these are best tested with classes instead of simple test functions.
+
+* Use functions/toolboxes for stateless jobs.
+   * Using the DRY and DOTW principles - Do not Repeat Yourself / Do One Thing Well - one avoid repetition and enable composable software.
+
+* Write function/toolboxes tests as docstrings.
+   * This avoids writing a new test file for every single function.
+   * Enables documentation to be kept updated since a bad (good) example is a failed (success) test.
+
+* Use Test-Driven Development.
+   * Writing a test first, and/or as soon as a behaviour is attained, permit a faster and more complete test coverage. 
+   * Helps one keep applying DRY and DOTW principles since everyone dislikes writing long and complex tests.
+
+* Use [conventional commits](https://www.conventionalcommits.org/en/v1.0.0/)
+   * This will make git navigation, search, and logs clearer. Also helps when creating changelogs.
+
+* Flat is better than nested. Use functions/wrappers to reduce long statements/blocks. 
+   * This will make debugging easier, particular for nested loops.
+   * Anonymous functions are your best friend
+
+* Avoid vectorisation just for the sake of it.
+   * Matlab JIT compiler is quite good these days, so vectorisation is way less important now than it was 10 years ago.
+   * A simple loop is easily (auto-)vectorized by jit. It is a win-win situation - simple/flat loops are more readable and faster.
+
+* Beware of the jit compiler, copy on write, and overall mutability rules.
+   * Most of the time, your data is not being copied (release from memory) unless you modify it (get out of a function).
+   * Passing a dataset to a function is a *pass by reference* most of the times.
+   * Avoid mutation of big arrays, particular if they are not defined in the current scope - they may require big copies.
+
+## Tips and Tricks.
+
+* Be familiar with the scopes of the different objects - functions, toolboxes, and classes
+   * The toolbox syntax (folders with `+` in the name) are quite handy to avoid writing your logic in a single class file.
+
+* Be familiar with several utility functions in the `Util` directory, particularly `Path,NetCDF,StructUtils,CellUtils,Schema` and the `+IMOS` toolbox.
+   * There was some effort to improve the libraries of the toolbox so we can write better, shorter and cleaner code (DRY/DOTW again). Be familiar with these utility functions and how to use them. Although there is some repetition with other functions currently used in the toolbox (e.g. `IMOS.get` and derivatives with `getVar` and friends), you will abstract away several silly things, like looping via dummy indexes to access a variable or accessing variables via index numbers.
+
+* Beware that some functions are not available in Matlab runtime, so you may need to code them by hand for users without some matlab toolboxes.
+
+* Beware that the matlab Runtime may not contain all functions required for a given functionality. 
+
+* If deep introspection of a toolbox `dataset` is required or comparison, check `Schema/treeDiff.m` - This will compare items in structs/cells one by one, type per type, recursively. There is still some love in terms of error msgs, but you will soon note how useful it is, particularly when detecting metadata mismatch.
+
+* The majority of the GUI elements are modified in the `selectionChange` callback, within the `mainWindow.m` file. Most of the main window plots are triggered by different Callbacks in `displayManager`.
+
+* Be familiar with `dispmsg,errormsg,warnmsg` which enrich the debugging features.
+
+* Be familiar with the `keyboard,dbstack` commands or use the debugger in the matlab editor.
+
+
+# Test-driven development - files
 
 
 One important part of testing is to ensure instrument files are read and store in memory in the toolbox expected way (a `dataset`). For that, individual instrument files are required. At the moment, these files are *NOT* kept in the repository, given their size and most binary characteristics.
@@ -308,7 +369,7 @@ The script will download all files from the AWS `imos-toolbox` bucket and you wi
 Please note that you don't need any special permissions to download the files and already downloaded files are skipped by the script above.
 
 
-### Adding/Removing test files
+## Adding/Removing test files
 
 To add new files, you will need AODN Project Officer permissions. This is so because adding files deals directly with the AWS `imos-toolbox` bucket via s3-object PUT requests. Hence, there are two ways to perform this task:
 
@@ -321,7 +382,7 @@ Be aware that some manual or automatic testing may leave some temporary files wi
 
 This is important since the removal of files from the bucket is done manually.
 
-## The release process
+# The release process
 
 A toolbox release is a multi-step procedure and includes full testing, stand-alone binary creation, a changelog, and a tag/github release.
 
@@ -332,15 +393,14 @@ Assuming a Linux machine is used as main development, the workflow is:
 2. Bump version in imosToolbox.m
 3. Build binaries for Linux.
 4. Verify GUI functionality and version of the stand-alone binary(in Linux), if applicable.
-5. Send repository state to a windows machine.
-6. Run all tests in Windows.
-7. Build binaries for Windows.
-8. Verify GUI functionality and version of the stand-alone binary(in Windows), if applicable.
-9. Send the windows binary back to the linux machine, aggregate the imosToolbox.m version bump and both binaries in commits.
-10. Git push, wait for merge.
-11. After the branch is merged, update the respective version branch to master (e.g. `master->2.6`).
-12. Create a changelog.
-13. Create a tag/GitHub release with the changelog.
+5. Run all tests in Windows.
+6. Build binaries for Windows.
+7. Verify GUI functionality and version of the stand-alone binary(in Windows), if applicable.
+8. Send the windows binary back to the linux machine, aggregate the imosToolbox.m version bump and both binaries in commits.
+9. Git push, wait for merge.
+10. After the branch is merged, update the respective version branch to master (e.g. `master->2.6`).
+11. Create a changelog.
+12. Create a tag/GitHub release with the changelog.
 
 
 Common errors/mistakes here include:
@@ -368,7 +428,7 @@ Modify the version number in `<toolbox_root_dir>/imosToolbox.m`. Note that, alth
 
 The first digit of the version is/was always `2`. The second digit is usually only updated when Matlab versions are changed - the number `6` is associated with Matlab R2018b and the v95 runtime. Hence, the second digit marks possible (but not certain) incompatibility changes. The last digit is just a monotonically increasing number to mark updates. 
 
-Hot-fixes are not distinguished from standard releases in the version digits.
+Hot fixes are not distinguished from standard releases in the version digits.
 
 ## Step 3. Build binaries
 
@@ -391,9 +451,22 @@ The manual GUI testing can now be done in two ways:
 Given that a database file or folder is harder to modify than using a simple individual file, 1. is the preferred method. If a feature requires a particular file to be tested, it is a good idea to keep this file within the imos-toolbox test file repository/bucket, so tests are easily reproduced.
 Sometimes, however, there is no way to test without a database and the associated metadata. This is particularly true for `PreProcessing` Routines.
 
-## Step 5. Send repository state to a windows machine.
+## Step 5. Run all tests in Windows
 
-A quick way to synchronize git repository states between machines is to use a `git bundle`. This encapsulates the repository in a single file that could be cloned as a remote repository.
+As said, most of the guide here assumed development to mainly happen in Linux. Unfortunately, the Matlab compiler (`mcc`) do not support cross-compilation, i.e., compiling a windows stand-alone app from a Linux OS. Hence, to build the imos-toolbox binaries for windows, a windows operating system is required. Finally, since we need to support users using the [toolbox within matlab](https://github.com/aodn/imos-toolbox/wiki/ToolboxInstallation#the-imos-toolbox-within-matlab-as-a-librarygui) and as a [stand-alone app](https://github.com/aodn/imos-toolbox/wiki/ToolboxInstallation#the-imos-toolbox-within-matlab-as-a-librarygui), both dependencies need to be installed.
+
+The testing and building of the toolbox in windows is usually achieved with a windows virtual machine. After properly installing Matlab R2018b, the Matlab Runtime, git, python (and libraries dependencies), and cloning the actual repository within the Linux machine, you are ready to test the toolbox.
+
+The procedure is the same as above, you may just call from matlab the `runAllTests` function and the `checkDocstrings("<your_imos_toolbox_path>"` 
+
+To handle git in windows, I highly recommend installing 
+After installing all the requirements, including git for windows,
+
+You may obtain the toolbox repository through 1. cloning/pull from Github (remote), 2. cloning from a git bundle, 3. accessing your Linux repository via some sort of mount point (samba, sharing, etc), 4. explicit rsync between your Linux machine and the windows machine.
+
+The simplest way to obtain the repository in the windows machine is to use git itself (option 1 or 2).
+
+Since rebasing or amends to commits can happen often when testing in windows, I recommend using a `git bundle`. This is a fast and quick way to store/obtain the repository in windows virtual machine, particularly if you can "mount" your Linux folder from windows (or can easily send files to it). This avoids some problems, particularly the roundtrip between committing changes in your local machine, sending them to github, and obtaining them from github in windows, fixups, pull/push cycles, etc.
 
 To create an imos toolbox bundle, use:
 
@@ -402,18 +475,20 @@ cd <imos_toolbox_root>
 git bundle create imos-toolbox.bundle --all
 ```
 
-Then, you just need to send the bundle to the machine and clone it:
+Then, you just need to send the bundle to the machine (e.g. `scp` or just making it available via samba) and cloning it from windows:
 
 ```bash
-git clone imos-toolbox.bundle 
+git clone imos-toolbox.bundle imos-toolbox
 ```
 
 ## Steps 6-9. Windows handling and building
 
+Once you got your imos-toolbox repository in windows (by cloning from github or from a bundle), you will need to drive the build script.
 There are some particularities to build the toolbox in windows with the same `build.py` script used in Linux.
 
 1. You may use `bash` in windows to manipulate the repo with git.
 2. You need to use the `cmd.exe` DOS prompt to compile the binaries with the `build.py` python script.
+
 
 TODO: continue here.
 
