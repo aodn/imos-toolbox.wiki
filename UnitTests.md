@@ -110,4 +110,5 @@ Most of the toolbox GUI features cannot be tested automatically and will require
 
 I recommend testing GUI behaviour with the stand-alone binary app. The reason why is because the Matlab `runtime` is a reduced set of libraries, including graphical ones, and some behaviour/functions may not be completely available in the stand-alone app. I also strongly recommend battle testing new development against unhandled inputs (argument sanitisers/type checking).
 
-See https://github.com/aodn/imos-toolbox/wiki/GUIDevelopment for some tips and tricks in GUI development and testing.
+See also https://github.com/aodn/imos-toolbox/wiki/GUIDevelopment if you plan to develop/extend the GUI functionality.
+
