@@ -15,7 +15,7 @@ To start developing for the toolbox, the following is a recommended list of thin
 2. Matlab R2018b
 3. [Matlab runtime v95](https://github.com/aodn/imos-toolbox/wiki/ToolboxInstallation#the-matlab-component-runtime)
 4. [Build Requirements](https://github.com/aodn/imos-toolbox/wiki/MatlabBinaries#build-script)
-5. [imos-toolbox bucket management](https://github.com/aodn/imos-toolbox/wiki/DevGuide#5-imos-toolbox-bucket-management)
+5. [Tests and imos-toolbox bucket management](https://github.com/aodn/imos-toolbox/wiki/DevGuide#5-tests-and-imos-toolbox-bucket-management)
 6. Write permissions for the imos-toolbox s3 bucket
 
 ## 1. Git & python
@@ -51,7 +51,7 @@ A toolbox release includes a stand-alone binary application that is an IMOS-tool
 
 The build task did evolve since the earlier versions of 2.6, and now is done completely with a `python` script driver, that will call the matlab and java compilers (`mcc/java`). Please check our [build-script](https://github.com/aodn/imos-toolbox/wiki/MatlabBinaries#build-script) instructions on how to create a stand-alone binary file with our `python` script.
 
-## 5. imos-toolbox bucket management
+## 5. Tests and imos-toolbox bucket management
 
 To execute all tests in the codebase, one needs several binary and text files. These `out-of-the-tree` files are kept in an AWS s3 bucket, named `imos-toolbox`. The idea of using this bucket is to keep data and code separated. This has several advantages, such as keeping the codebase small and not redistributing binary data that the user do not care about.
 
