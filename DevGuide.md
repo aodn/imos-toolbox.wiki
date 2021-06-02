@@ -282,8 +282,11 @@ Finally, there are tools out there that allows you to avoid copy/paste the above
 The following recommendations will help you to write better code and avoid repeating the problems raised above.
 
 * Write function/toolboxes tests with our docstring template.
-   * See above - `testDocstring` will return true if your example block is OK!
-   * You will enjoy writing them as soon as you start getting the reward of a "test passed".
+   * By using our docstring template, you will be able to use `tetDocstring` to quickly test your function.
+       * `testDocstring` will return true if your example block is OK!
+   * Use `xunit` tests for more complex testing (UI, parsers, multiple arguments).
+       * Check our [unit tests wiki page](https://github.com/aodn/imos-toolbox/wiki/UnitTests) for how to obtain some raw files for testing.
+
 
 * Use classes for stateful tasks (UI mostly).
    * Using nested functions is very hard to debug, since they are considered anonymous functions and one cannot create temporary variables within them when debugging.
@@ -340,31 +343,18 @@ The following recommendations will help you to write better code and avoid repea
 * Be familiar with the `keyboard,dbstack` commands or use the debugger in the matlab editor.
 
 
-# Test-driven development - files
+# Test-driven development
 
+Since version 2.6, development is mostly test driven. For every new functionality, tests are developed/provided, while old functionality is handled on a case by case basis. For more information about how to use test frameworks and some further details, see our [UnitTests page](https://github.com/aodn/imos-toolbox/wiki/UnitTests).
+
+
+## Test-driven development - files
 
 One important part of testing is to ensure instrument files are read and store in memory in the toolbox expected way (a `dataset`). For that, individual instrument files are required. At the moment, these files are *NOT* kept in the repository, given their size and most binary characteristics.
 
-All test files are currently stored in s3, under the `imos-toolbox` bucket.
+In particular, you will need to download some files to fully test the toolbox. These instructions can be found in the [how to obtain the test files](https://github.com/aodn/imos-toolbox/wiki/UnitTests/_edit#how-to-obtain-the-test-files).
 
-The testing code that uses hard files assumes the developer/user will first fetch/store these files in the ```<toolbox_root_path>/data/testfiles``` folder.
 
-To obtain all files, use the `get_testfiles.py` Python script. The folder hierarchy follows a `Instrument_Maker/Instrument_Model/InstrumentVersion/filename.extension` style.
-
-This style was created given the typical testing workflow. For example, after a long-time, the Star_Oddi manufacturer updated their processing software and `Mini` model text files were affected. Previous files for testing are stored in `Star_Oddi/mini/v000/` while new files are in `Star_Oddi/mini/v001`. See also `<toolbox_root_path>/test/Parser/testStartoddi.m`
-
-### Getting the test files
-
-To obtain all test files you need to use our `get_testfiles.py` python script:
-
-```
-mkdir -p <toolbox_root_dir>/data/testfiles
-get_testfiles.py --outdir=<toolbox_root_dir>/data/testfiles
-```
-
-The script will download all files from the AWS `imos-toolbox` bucket and you will be ready to run all tests. 
-
-Please note that you don't need any special permissions to download the files and already downloaded files are skipped by the script above.
 
 
 ## Adding/Removing test files
