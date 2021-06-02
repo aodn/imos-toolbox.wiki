@@ -59,22 +59,33 @@ Now, all instrument files are now kept outside of the codebase within an AWS buc
 The developers are responsible to maintain and keep files in the bucket so they can be fetched and further used for testing.
 Developers (and users) that wish to run *all* unit tests will need to obtain these files first, via the python script `get_testfiles.py`. See [how to obtain the test files](https://github.com/aodn/imos-toolbox/wiki/UnitTests/_edit#how-to-obtain-the-test-files) below.
 
+The testing code that uses hard files assumes the developer/user will first fetch/store these files in the ```<toolbox_root_path>/data/testfiles``` folder.
+
+To obtain all files, use the `get_testfiles.py` Python script. The folder hierarchy follows a `Instrument_Maker/Instrument_Model/InstrumentVersion/filename.extension` style.
+
+This style was created given the typical testing workflow. For example, after a long-time, the Star_Oddi manufacturer updated their processing software and `Mini` model text files were affected. Previous files for testing are stored in `Star_Oddi/mini/v000/` while new files are in `Star_Oddi/mini/v001`. See also `<toolbox_root_path>/test/Parser/testStartoddi.m`
+
 ## How to obtain the test-files
 
-To obtain the files, you will need to run the get_testfiles.py script. The requirements for this script are a python3 environment with two external packages - ```boto3``` and ```docopt```. They are easily installed with pip:
+The `get_testfiles.py` python script requires a python3 environment with two external packages - ```boto3``` and ```docopt```. They are easily installed with pip:
 
 ```bash
 pip install boto3 docopt
 ```
 
-After that, you may want to run the get_testfiles.py script within the IMOS Matlab Toolbox root folder:
+Most test scripts assumes all tests are found within the `data/test_files` folder in the `toolbox_root_folder`. Since tests are not distributed with the code, you may need to create this folder before running the `get_testfiles.py` script:
 
 ```bash
 cd <toolbox_root_folder>
+mkdir data/testfiles/
 ./get_testfiles.py 
 ```
 
-This will download/sync the ```data``` folder within the current s3 bucket holding all the test files. At the moment, we currently hold test files for the following manufacturers/instruments:
+The python script will download all files from the AWS `imos-toolbox` bucket and you will be ready to run all tests. Please note that you don't need any special permissions to download the files. 
+
+The script will also sync the test folder within the current s3 bucket if further execution is made, avoiding repeated downloads. This is so because we store the md5sum of each file in the s3 bucket, fetch these metadata entries, and compare them with local files. The script will only download data that is missing or with mismatched md5sum (corrupted/incomplete).
+
+At the moment, we currently hold test files for the following manufacturers/instruments:
 
 1. Sea Bird Scientific
    * SBE
@@ -103,6 +114,25 @@ This will download/sync the ```data``` folder within the current s3 bucket holdi
    * mini
    * DST Tilt
    * DST CTD
+
+6. FSI
+   * NXIC CTD 
+
+8. Nortek
+   * aquadopp profiler
+   * aquadopp velocity
+   * Awac wave
+   * continental ADCPs
+   * Signature (1000,500,250) ADCPs
+
+9. Teledyne RDI
+   * workhorse
+
+10. matlab
+   * Nortek OceanContour
+
+11. Netcdf
+   * IMOS Netcdf convention files
 
 ## GUI tests
 
