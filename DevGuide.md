@@ -366,9 +366,19 @@ To add new files, you will need AODN Project Officer permissions. This is so bec
 
 Both methods require AODN Project Officer permissions. To use `send_testfile.sh`, the user needs to install the `aws` python API and a properly configured role configuration and credentials (the `~/.aws/`).
 
-Be aware that some manual or automatic testing may leave some temporary files within the test folders (e.g. the `pqc` session files). Thus, using the `send_testfile.sh` recursively on the `data/testfiles` directory may cause the upload of unnecessary files to the bucket.
+Also, be aware that some manual or automatic testing may leave some temporary files within the test folders (e.g. the `mqc,ppp,pqc` session files). Although some tests were updated to ignore these session files, extra tests may be created against these session files and, as such, fail.
 
-This is important since the removal of files from the bucket is done manually.
+It is for this reason that `send_testfile.sh` only accept one argument - the path of the file. For your convenience, the script assumes that the path of the file will be the s3 prefix at the bucket. Hence:
+
+```
+cd <imos_toolbox_root>
+md5sum
+./send_testfiles.sh data/testfiles/ECOTriplet/v000/FLSB-3201IENGR.raw
+```
+with store a file named `FLSB-3201IENGR.raw`, at the S3Prefix `data/testfiles/ECOTriplet/v000/', with a hashed md5sum attribute stored at the s3 metadata table of that particular file.
+
+Removal of files from the bucket is a manual process.
+
 
 # The release process
 
