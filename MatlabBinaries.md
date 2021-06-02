@@ -1,3 +1,9 @@
+The toolbox can be used within a Matlab environment or as a stand-alone app.
+
+To run the toolbox as a stand-alone app, please see our [installation instructions](https://github.com/aodn/imos-toolbox/wiki/ToolboxInstallation#standalone-installation).
+
+The guide below is a description of why we need such binaries and how they are created.
+
 # MATLAB MCR binaries #
 
 The imos-toolbox is distributed both in library form (all code sources) and as a stand-alone matlab app. The process of creating a stand-alone app is what we call creating a Matlab binary. The stand-alone app is currently distributed *together* with the source code and is available in the Github repo.
@@ -9,6 +15,8 @@ The creation of the stand-alone apps or requires compilation/packaging. For that
 The building/packaging will also recompiles by default the Java interface responsible for database communication and queries. Hence, a java development library is required. Updating of the Java connectors is not strictly necessary at every release unless one is doing a major/breaking release update (e.g. update of the runtime or Matlab versions). 
 
 Currently, the **stand-alone app** is compiled with Matlab runtime v95, which is compatible with Matlab R2018b.
+
+
 
 ## Build script ##
 
