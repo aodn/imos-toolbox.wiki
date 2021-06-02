@@ -97,7 +97,18 @@ You will need to provide the root folder of the Matlab Component Runtime as a fi
 ```bash
 ./imosToolbox_Linux64.sh $MCR_ROOT
 ```
-where $MCR_ROOT is the deployed MCR root path (e.g. /home/ggalibert/apps/MATLAB/MATLAB_Compiler_Runtime/v95)
+where `$MCR_ROOT` is the deployed MCR root path (e.g. `/home/ggalibert/apps/MATLAB/MATLAB_Compiler_Runtime/v95`)
+
+
+In newer Linux distributions using intel graphics with the `iris`, you may face a `libGL` error when starting the stand-alone app. You may export a variable to override the OpenGL configuration just for Matlab:
+
+```
+MESA_LOADER_DRIVER_OVERRIDE=i965 ./imosToolbox_Linux64.sh $MCR_ROOT
+```
+
+See also the [this matlab issue](https://www.mathworks.com/matlabcentral/answers/534438-libgl-error-in-linux) and [why you need to do it](https://wiki.archlinux.org/title/intel_graphics#Old_OpenGL_Driver_(i965)).
+
+
 
 
 ## The IMOS Toolbox within Matlab (as a library/GUI) ##
