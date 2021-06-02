@@ -1,12 +1,14 @@
 # MATLAB MCR binaries #
 
-Binaries of the Toolbox codebase are available in the GitHub repo. They are created by the developer every time a new official version is released.
+The imos-toolbox is distributed both in library form (all code sources) and as a stand-alone matlab app. The process of creating a stand-alone app is what we call creating a Matlab binary. The stand-alone app is currently distributed *together* with the source code and is available in the Github repo.
 
-Compilation of the binaries requires the use of the Matlab Compiler. The building process also recompiles by default the Java interface responsible for database communication and queries. In Linux, the Java code is compiled with OpenJDK (11.0.3+). In Windows, the Java code is compiled with Java Development Kit, version 1.6.0\_45.
+The app need to be created for individual architectures - currently only Linux and Windows - and is generated every time a new official/tagedd version is released (see the https://github.com/aodn/imos-toolbox/releases). Here and elsewhere we refer to these Binaries as the imos-toolbox app, and/or stand-alone binary. 
 
-The update to the have interface is not strictly necessary at every release, unless one is doing a major/breaking release update (e.g. update of the runtime or matlab versions).
+The creation of the stand-alone apps or requires compilation/packaging. For that, we use the Matlab compiler (`mcc`), which is included as a  Matlab toolbox (`matlab compiler toolbox`). Hence, both MATLAB, the matlab compiler toolbox, and other libraries are required. This is so because the stand-alone app needs all graphical libraries, java connectors (e.g. databases), and related source code in a single executable file.
 
-Currently, the **stand-alone application** is compiled with Matlab runtime v95, which is compatible with Matlab R2018b.
+The building/packaging will also recompiles by default the Java interface responsible for database communication and queries. Hence, a java development library is required. Updating of the Java connectors is not strictly necessary at every release unless one is doing a major/breaking release update (e.g. update of the runtime or Matlab versions). 
+
+Currently, the **stand-alone app** is compiled with Matlab runtime v95, which is compatible with Matlab R2018b.
 
 ## Build script ##
 
@@ -18,14 +20,21 @@ The script to build the binaries - `build.py` - supports the following platforms
 ### runtime requirements
 
   * Matlab R2018b
-  * Matlab runtime v95
-  * A Java Development Kit, usually already provided by windows/Matlab (OpenJDK in Linux).
+     * The Matlab compiler toolbox
+     * the statistics toolbox
+     * the image processing toolbox
+     * the signal processing toolbox 
+  * A Java Development Kit (usually already provided by windows/Matlab (OpenJDK in Linux). 
   * Git 2.22+
   * Python 3.6+ and extra libraries installed via ```pip``` (`docopt,boto3,botocore,gitPython`).
 
+
+The current development uses OpenJDK (`1.8.0_252`) in Linux, and the Java Development Kit in windows (`1.6.0_45`). You may use any compatible java kit.
+
+
 ### creating a binary
 
-The binary is created by executing the `build.py` script within the architecture arguments within the toolbox root folder.
+The binary is created by executing the `build.py` within the toolbox root folder and with architecture arguments. 
 
 You may need to configure some environment variables so the script can easily find your MATLAB folders and the matlab compiler. For example, you may need to add the Matlab bin folder (which contains `mcc`) to your path. Check the [toolbox installation instructions](https://github.com/aodn/imos-toolbox/wiki/ToolboxInstallation/#the-matlab-component-runtime) section. Otherwise, the build script also accept some file-path arguments. See `build.py --help`. 
 
@@ -44,3 +53,11 @@ build.py --arch=win64
 ```
 
 The script is very verbose and will output some git status, the Matlab compiler (```mcc```) call, and other information. Please note that it will also **overwrite** by default the binary at the root folder of the toolbox.
+
+#### Caveats
+
+The matlab compiler will do some checks for all files packaged into the stand-alone app. This includes a syntax checker and if some functions are missing.
+
+Files with the wrong syntax will abort the compiler. Missing functions, however, will not and a binary file may be created with incomplete sources, which will trigger missing library bugs.
+
+
