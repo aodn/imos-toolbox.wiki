@@ -32,17 +32,19 @@ The script to build the binaries - `build.py` - supports the following platforms
      * the statistics toolbox
      * the image processing toolbox
      * the signal processing toolbox 
-  * A Java Development Kit (usually already provided by windows/Matlab (OpenJDK in Linux). 
+  * Java Runtime Environment (Windows/Linux)
+     * ant-1.10.5+
+     * java-1.8.0_221+
   * Git 2.22+
   * Python 3.6+ and extra libraries installed via ```pip``` (`docopt,boto3,botocore,gitPython`).
 
+The current development uses OpenJDK (`1.8.0_252`) in Linux and the Oracle JRE 1.8.0_221 in Windows. Note that `ant` is part of the JRE in both platforms. 
 
-The current development uses OpenJDK (`1.8.0_252`) in Linux, and the Java Development Kit in windows (`1.6.0_45`). You may use any compatible java kit.
-
+These java packages are required for rebuilding the java components - mostly the ddb.jar interface - which is used to talk with several databases. Note that building this `jar` is usually only required when these components are changed or when matlab (or the MCR) is updated. This `jar` is also cross-platform, so you should be able to build on Linux (windows) and use the same files in windows (Linux).
 
 ### creating a binary
 
-The binary is created by executing the `build.py` within the toolbox root folder and with architecture arguments. 
+The binary is created by executing the `build.py` within the toolbox root folder. You will need to provide an architecture flag.
 
 You may need to configure some environment variables so the script can easily find your MATLAB folders and the matlab compiler. For example, you may need to add the Matlab bin folder (which contains `mcc`) to your path. Check the [toolbox installation instructions](https://github.com/aodn/imos-toolbox/wiki/ToolboxInstallation/#the-matlab-component-runtime) section. Otherwise, the build script also accept some file-path arguments. See `build.py --help`. 
 
