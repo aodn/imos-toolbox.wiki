@@ -485,7 +485,8 @@ This same methodology has been applied for the Quality Control of the mooring da
 
 <h3>Surface Detection By Depth Test - <a href='https://github.com/aodn/imos-toolbox/blob/2.6/AutomaticQC/imosSurfaceDetectionByDepthSetQC.m'>imosSurfaceDetectionByDepthSetQC</a> - Optional</h3>
 
-This test detects the bottom or sea surface based on the deployment metadata and the beam length.
+This test detects the bottom or sea surface based on the deployment metadata and the beam length, by comparing the beam length of the ADCP, the instrument depth, and site depth. The marking is based on simple length comparison against the "visible water column" at a given time for the adcp instrument. Both upward/downward looking instruments are supported. See also `IMOS.adcp.bin_in_water`.
+
 
 <br><h3>Vertical velocity test - <a href='https://github.com/aodn/imos-toolbox/blob/2.5/AutomaticQC/imosVerticalVelocityQC.m'>imosVerticalVelocityQC</a> - Compulsory</h3></br>
 
@@ -503,13 +504,17 @@ This test is part of a procedure implemented by the U.S. National Data Buoy Cent
 This same methodology has been applied for the Quality Control of the mooring data collected during the INSTANT (International Nusantara STratification ANd Transport program) deployments in the outflow straits - Lombok Strait and Timor Passage. In addition, the determination of the parameters used in this methodology has been described by Janet Sprintal (2007) in this <a href='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/documents/QC/ADCP/INSTANTdataQC_v5.pdf'>document</a> (see Appendix 2). Its result specified the default parameters values used in the QC procedure.<br>
 <br>
 
+<h3>ADCP echo intensity test - <a href='https://github.com/aodn/imos-toolbox/blob/2.6/AutomaticQC/imosEchoIntensitySetQC.m'>imosEchoIntensitySetQC</a> - Optional</h3>
 
+imosEchoIntensitySetQC looks at the difference in echo intensity between adjacent vertical bins. When this difference is greater than a certain threshold, the bin is marked as bad.
 
+The test is more flexible than the original EchoIntensityVelocitySetQC (see below), in the sense that the test can be executed only from a pre-defined bin-number - `bound_by_index` (e.g. mark only from bin number=10), be clipped to depth levels - `bound_by_depth` (mark only above/below =100m), and if we should expand/propagate a bad bin flag to other bins further away from the instrument - `propagate` flag.
 
+This test is available at one's discretion who is fully aware of the algorithm and <b>demands expertise to set relevant thresholds for each dataset</b>.<be>
 
 <h3>ADCP echo intensity test - <a href='https://github.com/aodn/imos-toolbox/blob/2.5/AutomaticQC/imosEchoIntensityVelocitySetQC.m'>imosEchoIntensityVelocitySetQC</a> - Optional</h3>
 
-imosEchoIntensityVelocitySetQC looks at the difference in echo intensity between adjacent vertical bins. When this difference is greater than a certain threshold for at least 3 beams, this means an obstacle (surface or bottom) is detected and from there, any further bin is flagged bad. This test is available at ones discretion who is fully aware of the algorithm and <b>demands expertise to set relevant thresholds for each dataset</b>.<br>
+imosEchoIntensityVelocitySetQC looks at the difference in echo intensity between adjacent vertical bins. When this difference is greater than a certain threshold for at least 3 beams, this means an obstacle (surface or bottom) is detected and from there, any further bin is flagged bad. This test is also available at ones discretion who is fully aware of the algorithm and <b>demands expertise to set relevant thresholds for each dataset</b>.<br>
 <br>
 This test raises a warning if applied without ABSICn being vertically bin-mapped.<br>
 <br>
