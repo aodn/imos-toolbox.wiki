@@ -69,7 +69,7 @@ In order to have consistency over processed data files and to make results easie
 
 <li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#adcp-echo-intensity-test---imosechointensitysetqc---optional'>imosEchoIntensitySetQC</a> (optional)<br></li>
 
-<li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#adcp-echo-intensity-velocity-test---imosechointensityvelocitysetqc---optional'>imosEchoIntensityVelocitySetQC</a> (optional)<br></li>
+<li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#adcp-echo-intensity-test---imosechointensityvelocitysetqc---optional'>imosEchoIntensityVelocitySetQC</a> (optional)<br></li>
 
 <li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#adcp-correlation-magnitude-test---imoscorrmagvelocitysetqc---compulsory'>*imosCorrMagVelocitySetQC*</a> (compulsory)<br></li>
 
