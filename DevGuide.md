@@ -36,9 +36,9 @@ For development, it is recommended to install Matlab R2018b with at least the fo
 
 * [statistics](https://www.mathworks.com/products/statistics.html)
 * [signal processing](https://www.mathworks.com/products/signal.html)
-* [robust control](https://www.mathworks.com/products/signal.html)
+* [parallel computing](https://www.mathworks.com/products/parallel-computing.html) - if you plan to run the tests in parallel.
 
-Both statistics and signal processing are required if you wish to run some SpikeQC tests and functions. The Robust Control is required only for a single test and it should be deprecated soon. None of the above toolboxes is required for the stand-alone binary to run, but they are required for the build process.
+Both statistics and signal processing are required if you wish to run some SpikeQC tests and functions. THe parallel computing toolbox is used to run some unit-tests in parallel (Linux). None of the above toolboxes is required for the stand-alone binary to run, but they are required for the build process.
 
 ## 3. Matlab runtime v95
 
@@ -48,7 +48,7 @@ The matlab runtime is a sandboxed/minimal Matlab library collection to allow use
 
 A toolbox release includes a stand-alone binary application that is an IMOS-toolbox "self"-contained application. This stand-alone binary requires only that the user have the Matlab runtime installed.  See [here](https://github.com/aodn/imos-toolbox/wiki/MatlabBinaries#matlab-mcr-binaries) for more details about the stand-alone binary release.
 
-The build task did evolve since the earlier versions of 2.6, and now is done completely with a `python` script driver, that will call the matlab and java compilers (`mcc/java`). Please check our [build-script](https://github.com/aodn/imos-toolbox/wiki/MatlabBinaries#build-script) instructions on how to create a stand-alone binary file with our `python` script.
+The build task evolve since the earlier versions of 2.6, and now is done completely with a `python` script driver, that will call the matlab and java compilers (`mcc/java`). Please check our [build-script](https://github.com/aodn/imos-toolbox/wiki/MatlabBinaries#build-script) instructions on how to create a stand-alone binary file with our `python` script.
 
 ## 5. Tests and imos-toolbox bucket management
 
