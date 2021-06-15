@@ -414,11 +414,13 @@ The above mistakes are quite common given the number and manual nature of some p
 It is not unusual that 1-4 is part of the development process, so these steps are usually repeated as a double check before a release. It is also a good idea to double-check the binaries before sending the commits to the origin since this is quite a common error (wrong versions/binaries).
 
 
-## Step 1. Run all tests
+## Step 1. Run all tests in Linux.
 
 To run all `xunit` tests, you can execute the `test/runAllTests.m` function. `runAllTests` will run all files under the `test` directory.
 
-TO run all docstring tests, you can execute the `test/checkDocstrings.m` function. `checkDocstrings` will accept a folder to scan and execute all docstring tests.
+To run all docstring tests, you can execute the `test/checkDocstrings.m` function. `checkDocstrings` will accept a folder to scan and execute all docstring tests.
+
+Alternatively, it is possible to use the bash script ```./runalltests.sh``` which will, by default, run the tests in parallel (High CPU consumption) in non-interactive mode.
 
 ## Step 2. Bump version
 
