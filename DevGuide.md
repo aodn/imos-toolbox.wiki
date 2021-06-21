@@ -37,8 +37,12 @@ For development, it is recommended to install Matlab R2018b with at least the fo
 * [statistics](https://www.mathworks.com/products/statistics.html)
 * [signal processing](https://www.mathworks.com/products/signal.html)
 * [parallel computing](https://www.mathworks.com/products/parallel-computing.html) - if you plan to run the tests in parallel.
+* Control System Toolbox
+* Image Processing Toolbox
+* MATLAB Compiler
+* Robust Control Toolbox
 
-Both statistics and signal processing are required if you wish to run some SpikeQC tests and functions. THe parallel computing toolbox is used to run some unit-tests in parallel (Linux). None of the above toolboxes is required for the stand-alone binary to run, but they are required for the build process.
+Both statistics and signal processing are required if you wish to run some SpikeQC tests and functions. The parallel computing toolbox is used to run some unit-tests in parallel (Linux). None of the above toolboxes is required for the stand-alone binary to run, but they are required for the build process.
 
 ## 3. Matlab runtime v95
 
