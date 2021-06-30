@@ -426,6 +426,39 @@ To run all docstring tests, you can execute the `test/checkDocstrings.m` functio
 
 Alternatively, it is possible to use the bash script ```./runalltests.sh``` which will, by default, run the tests in parallel (High CPU consumption) in non-interactive mode.
 
+### Errors explanation
+#### A.Error #1
+```
+Error occurred in testSignature/testReadSignature1000(s1000_file=S100287A003_HAIFA_buoy_00_ad2cp_ppp,mode=timeSeries
+
+>testVoltageParameters/testBatVoltageSignature(signature_file=S100287A003_HAIFA_buoy_00_ad2cp_ppp,mode=timeSeries)
+```
+These errors are because some other test created a “.ppp” file in the test folder. The file name is a bit garbage because matlab didn’t accept dots in structure names, so they were substitute for “_”. 
+
+Several solutions here: 
+1. Update the tests and filter/avoid picking up the “.ppp” files (see FilesInFolder function in other tests), 
+2. Set the tests to create these files in a different place (the “tmp” directory) by setting the “toolbox_input_file” to some other path, or 
+3. Clean-up the test folder of any .ppp, .mqc or .pqc files before the run.
+
+solution 1 is recommanded, which was what Hugo was doing before the latest release (early 2021)
+
+#### B.Error #2
+```
+>     test_imosTiltVelocitySetQC/test_below_secondThreshold_ui(interactive=value1)              X       Filtered by assumption.
+
+>   ---------------------------------------------------------------------------------------------------------------------------
+
+>     test_imosTiltVelocitySetQC/test_above_secondThreshold_ui(interactive=value1)              X       Filtered by assumption.
+
+>     testDepthPP/testDepthPPOverwriteDepth(mode=profile,interactive=value1)                                                         X       Filtered by assumption.
+
+>    
+...
+```
+The above are skipped tests. To run them, you need to set a global variable `interactive` and then run the tests in the matlab command window.
+
+The global variable can have any value, the script will check if a global variable exist to run these tests.
+
 ## Step 2. Bump version
 
 Modify the version number in `<toolbox_root_dir>/imosToolbox.m`. Note that, although we use the same moniker of `semVer` protocol, the numbering rule is not the same.
