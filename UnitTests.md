@@ -6,7 +6,7 @@ If you are developing for the toolbox, It is highly recommended that you write t
 
 To trigger all tests in the imos toolbox repository you need:
 
-1. [Obtain all testfiles](https://github.com/aodn/imos-toolbox/wiki/UnitTests/_edit#how-to-obtain-the-test-files)
+1. [Obtain all testfiles](https://github.com/aodn/imos-toolbox/wiki/UnitTests#how-to-obtain-the-test-files)
 2. If on windows, run the `runalltests.bat` script
 3. If on Linux, run the `runalltests.sh` script.
 
