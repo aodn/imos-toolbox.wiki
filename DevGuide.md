@@ -356,7 +356,7 @@ Since version 2.6, development is mostly test driven. For every new functionalit
 
 One important part of testing is to ensure instrument files are read and store in memory in the toolbox expected way (a `dataset`). For that, individual instrument files are required. At the moment, these files are *NOT* kept in the repository, given their size and most binary characteristics.
 
-In particular, you will need to download some files to fully test the toolbox. These instructions can be found in the [how to obtain the test files](https://github.com/aodn/imos-toolbox/wiki/UnitTests/_edit#how-to-obtain-the-test-files).
+In particular, you will need to download some files to fully test the toolbox. These instructions can be found in the [how to obtain the test files](https://github.com/aodn/imos-toolbox/wiki/UnitTests/#how-to-obtain-the-test-files).
 
 
 
