@@ -12,7 +12,7 @@ Before starting the toolbox, keep in mind that you will need to [[configure|Tool
 
   * The standalone version of the toolbox is started by running the relevant `.bat` or `.sh` file depending on your operating system. These files are preferred to the `.exe` or `.bin` since they will keep the console open at the end of any crash so that you can read any error message.
     * On Windows you can just double click on the relevant `.bat` file. 
-    * On Linux you need to run `./imosToolbox.sh $MCR` in a terminal where `$MCR` is your Matlab Component Runtime root directory (e.g. `/home/ggalibert/Matlab/MATLAB_Compiler_Runtime/v80/`).
+    * On Linux you need to run `./imosToolbox_Linux64.sh $MCR_ROOT` in a terminal where `$MCR_ROOT` is your Matlab Component Runtime root directory (e.g. `/home/ggalibert/Matlab/MATLAB_Compiler_Runtime/v80/`).
 
   * If you are using the toolbox within Matlab, the toolbox is started via the `imosToolbox` function when positioned in the toolbox root directory:
 ```
