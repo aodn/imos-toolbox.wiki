@@ -29,7 +29,7 @@ You may also need some information located in the wiki pages, particularly [[con
 
 Finally, you may also be required to know a bit of the [IMOS NetCDF Conventions](https://s3-ap-southeast-2.amazonaws.com/content.aodn.org.au/Documents/IMOS/Conventions/IMOS_NetCDF_Conventions.pdf). The toolbox repository also holds several information regarding IMOS facility, platform codes and instrument details.
 
-If something goes wrong, send [Laurent](mailto:info@aodn.org.au) an email or [submit an issue](https://github.com/aodn/imos-toolbox/issues).
+If something goes wrong, send [AODN](mailto:info@aodn.org.au) an email or [submit an issue](https://github.com/aodn/imos-toolbox/issues).
 
 ## Going further ##
 
