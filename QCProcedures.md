@@ -441,7 +441,7 @@ The samples that pass the test are the ones with HEIGHT_ABOVE_SENSOR values veri
 <br>
 <img src='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/sideLobeEffect.png' />
 
-Adding 1/2 of the size of a bin to the theoretical contaminated depth enables us to be conservative in order to make sure that the data in the first bin below the contaminated depth hasn't been computed from any contaminated signal.<br>
+Subtracting 1/2 of the size of a bin to the non-contaminated height enables us to be conservative in order to make sure that the data in the first bin below the contaminated depth hasn't been computed from any contaminated signal.<br>
 <br>
 <h3>ADCP tilt test - <a href='https://github.com/aodn/imos-toolbox/blob/2.5/AutomaticQC/imosTiltVelocitySetQC.m'>imosTiltVelocitySetQC</a> - Compulsory</h3>
 
