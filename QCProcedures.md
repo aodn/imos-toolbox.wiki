@@ -430,14 +430,14 @@ imosSalinityFromPTQC checks that any salinity measurement has its flag equals or
 
 <h3>ADCP side lobe contamination test - <a href='https://github.com/aodn/imos-toolbox/blob/2.5/AutomaticQC/imosSideLobeVelocitySetQC.m'>imosSideLobeVelocitySetQC</a> - Compulsory</h3>
 
-imosSideLobeVelocitySetQC finds for each timestamp what is the HEIGHT_ABOVE_SENSOR from which any data sample is contaminated by side lobes effect (close to the surface or bottom). Impacted data samples are then flagged accordingly. This test can be applied on any ADCP data providing we know the beam angle of the ADCP transducer. It is based on Nortek's <a href='http://www.nortekusa.com/usa/knowledge-center/table-of-contents/doppler-velocity#Sidelobes'>documentation</a>.<br>
+imosSideLobeVelocitySetQC finds for each timestamp what is the HEIGHT_ABOVE_SENSOR from which any data sample is contaminated by side lobes effect (close to the surface or bottom). Impacted data samples are then flagged accordingly. This test can be applied on any ADCP data providing we know the beam angle of the ADCP transducer. It is based on Nortek's <a href='file:///home/ecougnon/Documents/IMOS/imos-toolbox/manuals/Nortek3015-031ComprehensiveManual_ADCP_0322-compressed.pdf'>documentation</a>.<br>
 <br>
 In the case of upward looking ADCPs, the measured depth at the instrument is the distance to surface, while with downward looking ones the distance to surface is global attribute site_nominal_depth or site_depth_at_deployment - measured depth at the instrument.<br>
 <br>
 <table><thead><th> <b>Parameters checked</b> </th><th> <b>Pass test flag</b> </th><th> <b>Fail test flag</b> </th></thead><tbody>
 <tr><td>UCUR, VCUR, WCUR, CSPD, CDIR</td><td>1-Good data            </td><td>4-Bad data             </td></tr></tbody></table>
 
-The samples that pass the test are the ones with HEIGHT_ABOVE_SENSOR values verifying <code>depth of bin &gt; contaminated depth</code> with <code>contaminated depth = instrument depth - (instrument depth * cos(beam angle) + 1/2 * bin size)</code>. The following figure illustrates the case of an ADCP set on the sea bottom :<br>
+The samples that pass the test are the ones with HEIGHT_ABOVE_SENSOR values verifying <code>depth of bin &gt; contaminated depth</code> with <code>contaminated depth = instrument depth - (instrument depth * cos(beam angle) - 1/2 * bin size)</code>. The following figure illustrates the case of an ADCP set on the sea bottom :<br>
 <br>
 <img src='https://raw.githubusercontent.com/wiki/aodn/imos-toolbox/images/sideLobeEffect.png' />
 
