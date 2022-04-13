@@ -430,7 +430,7 @@ imosSalinityFromPTQC checks that any salinity measurement has its flag equals or
 
 <h3>ADCP side lobe contamination test - <a href='https://github.com/aodn/imos-toolbox/blob/2.5/AutomaticQC/imosSideLobeVelocitySetQC.m'>imosSideLobeVelocitySetQC</a> - Compulsory</h3>
 
-imosSideLobeVelocitySetQC finds for each timestamp what is the HEIGHT_ABOVE_SENSOR from which any data sample is contaminated by side lobes effect (close to the surface or bottom). Impacted data samples are then flagged accordingly. This test can be applied on any ADCP data providing we know the beam angle of the ADCP transducer. It is based on Nortek's <a href='file:///home/ecougnon/Documents/IMOS/imos-toolbox/manuals/Nortek3015-031ComprehensiveManual_ADCP_0322-compressed.pdf'>documentation</a>.<br>
+imosSideLobeVelocitySetQC finds for each timestamp what is the HEIGHT_ABOVE_SENSOR from which any data sample is contaminated by side lobes effect (close to the surface or bottom). Impacted data samples are then flagged accordingly. This test can be applied on any ADCP data providing we know the beam angle of the ADCP transducer. It is based on Nortek's <a href='https://support.nortekgroup.com/hc/en-us/article_attachments/4528530265372/N3015-031_ComprehensiveManual_ADCP_0322-compressed.pdf'>documentation</a>.<br>
 <br>
 In the case of upward looking ADCPs, the measured depth at the instrument is the distance to surface, while with downward looking ones the distance to surface is global attribute site_nominal_depth or site_depth_at_deployment - measured depth at the instrument.<br>
 <br>
