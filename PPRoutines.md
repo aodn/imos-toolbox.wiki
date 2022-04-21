@@ -21,8 +21,8 @@ The following routines are available in the Toolbox version 2.6:
 <li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#variable-transformation---transformpp'>transformPP</a> (optional)<br></li>
 <li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#correction-for-magnetic-declination---magneticdeclinationpp'>*magneticDeclinationPP*</a> (compulsory)<br></li>
 <li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#basic-acoustic-backscatter-intensity-calculation---absidecibelbasicpp'>*absiDecibelBasicPP*</a> (compulsory)<br></li>
-<li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#coordinate-transformation-from-enu-to-beam-of-nortek-adcp-velocity-data---adcpnortekvelocityenu2beampp'>*adcpNortekVelocityEnu2BeamPP*</a> (compulsory)<br></li>
 <li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#vertical-bin-mapping-tilt-correction-of-adcp-data-in-beam-coordinates---adcpbinmappingpp'>*adcpBinMappingPP*</a> (compulsory)<br></li>
+<li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#coordinate-transformation-from-enu-to-beam-of-nortek-adcp-velocity-data---adcpnortekvelocityenu2beampp'>*adcpNortekVelocityEnu2BeamPP*</a> (compulsory)<br></li>
 <li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#coordinate-transformation-from-beam-to-enu-of-nortek-adcp-velocity-data---adcpnortekvelocitybeam2enupp'>*adcpNortekVelocityBeam2EnuPP*</a> (compulsory)</li>
 <li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#coordinate-transformation-from-beam-to-enu-of-teledyne-adcp-velocity-data---adcpworkhorsevelocitybeam2enupp'>*adcpWorkhorseVelocityBeam2EnuPP*</a> (recommended)</li>
 <li><a href='https://github.com/aodn/imos-toolbox/wiki/PPRoutines#create-polar-velocity-variables---velocitymagdirpp'>*velocityMagDirPP*</a> (recommended)</li>
