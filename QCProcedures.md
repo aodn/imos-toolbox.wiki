@@ -87,7 +87,7 @@ In order to have consistency over processed data files and to make results easie
 
 <h3>Profiles</h3>
 
-In addition to the IMOS <a href='http://imos.org.au/fileadmin/user_upload/shared/IMOS%20General/documents/Facility_manuals/NRS_sampling_Manual_Data_Processing_Guide_Draftv1_5b_IngletonMorris.pdf'>ANMN standardised profiling CTD data post-processing procedures</a>, IMOS recommends applying the following tests to any CTD profile data which is imported in the toolbox:<br>
+In addition to the IMOS <a href='https://s3-ap-southeast-2.amazonaws.com/content.aodn.org.au/Documents/IMOS/Facilities/national_mooring/anmn_ctd_processing_procedures.pdf'>ANMN standardised profiling CTD data post-processing procedures</a>, IMOS recommends applying the following tests to any CTD profile data which is imported in the toolbox:<br>
 <br>
 <ol><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#impossible-date-test---imosimpossibledateqc---compulsory'>*imosImpossibleDateQC*</a> (compulsory)<br>
 </li><li><a href='https://github.com/aodn/imos-toolbox/wiki/QCProcedures#impossible-location-test---imosimpossiblelocationsetqc---compulsory'>*imosImpossibleLocationSetQC*</a> (compulsory)<br>
