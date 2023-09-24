@@ -562,6 +562,8 @@ This is pretty much dumping your changelog in the release page of GitHub and ass
 
 The tag version should match the `imosToolbox.m` version.
 
+When creating the tag, GitHub will automatically create the two `Code Source` assets (`.zip` and `.tar.gz`) necessary for the release, no need to attach any files.
+
 Be aware that a tag created in the GitHub web interface is synced directly to master, and such, quite hard to undo. You may use draft view/release options to avoid creating a tag straight away.
 
 
